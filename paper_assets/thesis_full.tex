@@ -1,0 +1,1869 @@
+% =============================================================================
+% MASTER'S THESIS — full document, standard structure, for supervisor review.
+%
+% Compile:  pdflatex thesis_full  ->  pdflatex thesis_full  (twice, for the ToC/refs)
+% All numeric results are taken verbatim from results/metrics/*.json and
+% reports/thesis_final.md (machine-checked by scripts/verify_thesis_numbers.py,
+% currently 45/45). Figures are \includegraphics'd directly from results/.
+% Replace the bracketed [ ... ] placeholders (university, supervisor, date)
+% before submission — see the checklist at the end of this file.
+% =============================================================================
+\documentclass[12pt,a4paper]{report}
+
+% ---- Packages ---------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=1.5in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\makeatletter
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\*}
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\usepackage{tocloft}
+
+\graphicspath{
+  {../results/figures/}
+  {../results/roc_curves/}
+  {../results/confusion_matrices/}
+  {../results/gradcam/}
+}
+
+% ---- Formatting ---------------------------------------------------------------
+\onehalfspacing
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+\newcommand{\code}[1]{\path{#1}}
+
+% =============================================================================
+\begin{document}
+
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\large\bfseries TRIBHUVAN UNIVERSITY\par}
+{\large INSTITUTE OF SCIENCE AND TECHNOLOGY\par}
+{\large PATAN MULTIPLE CAMPUS\par}
+\vspace{2cm}
+
+{\Huge\bfseries Memory-Efficient and Explainable Deep Learning Framework for Pneumonia Detection from Chest X-Ray Images Using a Quantized EfficientNet-B0\par}
+
+\vspace{1.5cm}
+{\large A thesis submitted to\par}
+{\large\bfseries Patan Multiple Campus\par}
+{\large in partial fulfilment of the requirements for the degree of\par}
+{\large\bfseries Master in Information Technology (MIT)\par}
+
+\vspace{2cm}
+{\normalsize\bfseries Submitted By\par}
+{\large\bfseries Sajan Khadka\par}
+
+\vspace{1.2cm}
+{\normalsize\bfseries Supervisor\par}
+{\normalsize Assoc. Prof. Mahesh Kumar Yadav\par}
+
+\vfill
+{\normalsize [Submission Date]\par}
+\end{titlepage}
+
+% -----------------------------------------------------------------------------
+\clearpage
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+
+I hereby declare that this thesis, entitled \textit{``Memory-Efficient and Explainable
+Deep Learning Framework for Pneumonia Detection from Chest X-Ray Images Using a
+Quantized EfficientNet-B0,''} is my own original work, carried out under the
+supervision of Assoc. Prof. Mahesh Kumar Yadav, and has not been submitted, in whole or in part,
+for any other degree or qualification at this or any other institution. All sources
+of information, code, and data used have been acknowledged and cited. The complete
+source code, configurations, tests, and reproducibility artefacts accompanying this
+thesis are released alongside it, and every quantitative result reported here is
+regenerable from raw data with no manual post-processing or hand-edited figures
+(Appendix~A).
+
+\vspace{2cm}
+\noindent Signed: \underline{\hspace{6cm}} \hfill Date: \underline{\hspace{4cm}}
+
+\noindent Sajan Khadka
+
+% -----------------------------------------------------------------------------
+\clearpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\textbf{Background:} Pneumonia is a leading cause of childhood morbidity and
+mortality, with the greatest burden in low- and middle-income countries where
+access to expert chest X-ray (CXR) interpretation is limited. Deep-learning models
+can assist screening, but high-capacity architectures are computationally heavy and
+opaque, which hinders deployment on constrained hardware and limits clinical trust.
+
+\textbf{Objective:} This thesis designs, implements, and rigorously evaluates a
+unified framework that jointly addresses three axes for binary pneumonia detection
+on CXR images: (i)~diagnostic performance, (ii)~computational efficiency for
+resource-constrained deployment, and (iii)~explainability. The emphasis throughout
+is on \emph{measurement rigour and reproducibility} rather than benchmark
+maximisation.
+
+\textbf{Methods:} An ImageNet-pretrained EfficientNet-B0 backbone with a custom
+binary head is trained with a staged transfer-learning schedule, label smoothing,
+cosine learning-rate scheduling, and early stopping. Two baselines, ResNet-18 and
+MobileNetV3-Small, are trained with an identical pipeline for a fair comparison.
+The data pipeline performs automatic integrity checking, including byte-level
+duplicate detection and train/validation/test leakage analysis. The model is
+evaluated on the held-out Kermany test set ($n=624$) with non-parametric bootstrap
+95\% confidence intervals, and corroborated with 5-fold stratified cross-validation
+for all three architectures. Grad-CAM++ generates visual explanations for correctly
+classified, false-positive, and false-negative cases. Two post-training quantization
+schemes, dynamic INT8 and static INT8 (with calibration), are compared, and
+computational efficiency is benchmarked correctly (on-disk model size;
+warm-up-corrected, repeated latency timing; throughput; and kernel high-water-mark
+peak process memory, measured in isolated subprocesses).
+
+\textbf{Results:} On the held-out test set, EfficientNet-B0 attains a ROC-AUC of
+\textbf{0.9678} (95\% CI 0.9504--0.9816), accuracy \textbf{0.9183}, sensitivity
+\textbf{0.9667}, specificity \textbf{0.8376}, and F1 \textbf{0.9366}, with 51/624
+errors (38 false positives, 13 false negatives). Five-fold cross-validation confirms
+this is not an artefact of one split (mean AUC \textbf{0.9707}, std 0.0057). The
+data-integrity check detected and removed 26 byte-identical duplicate images that
+would otherwise have leaked between the train and validation splits. Among
+architectures, all three exceed 0.95 AUC, but EfficientNet-B0 provides the best
+precision/specificity balance (38 false positives versus 72 and 77 for ResNet-18 and
+MobileNetV3-Small) and is the best-calibrated model, a finding reinforced by
+cross-validation, which shows MobileNetV3-Small's single-split AUC advantage is not
+stable across retrains (fold-to-fold std 2.8$\times$ larger). Static INT8
+quantization compresses the model from 17.67~MB to 5.22~MB ($-70.5\%$), reduces CPU
+latency $\sim$8$\times$ ($\approx$133~ms $\to$ $\approx$16~ms per image), and cuts the
+inference-time memory increase $\approx$30$\times$ (1156.1~$\to$~39.2~MB) for a
+2.34-percentage-point AUC cost, whereas dynamic INT8 preserves accuracy but
+compresses by only $\sim$6\% and gives no memory benefit. The lazy streaming data
+pipeline uses $\approx$10.5$\times$ less RAM than naïve full-dataset loading. In an
+exploratory zero-shot test on the independent RSNA dataset (adult patients), the
+model retains a ROC-AUC of 0.889: a modest, expected drop under domain shift,
+providing initial evidence of external generalisation.
+
+\textbf{Conclusion:} Competitive pneumonia screening is achievable within tight
+resource budgets when a lightweight architecture, integrated explainability, and an
+appropriate quantization scheme are combined and measured honestly. The complete
+code, configurations, tests, and reproducibility artefacts are released to support
+replication and extension.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} pneumonia detection, chest X-ray, EfficientNet-B0,
+Grad-CAM++, post-training quantization, edge AI, explainable AI, reproducible
+research.
+
+% -----------------------------------------------------------------------------
+\clearpage
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+I would like to express my sincere gratitude to my supervisor, Assoc.\ Prof.\
+Mahesh Kumar Yadav, Head of Department, Patan Multiple Campus, for his
+invaluable guidance, constructive feedback, and continuous encouragement
+throughout every stage of this research. His insights and direction were
+instrumental in shaping both the rigour and the scope of this work.
+
+I am also sincerely grateful to Patan Multiple Campus, Institute of Science
+and Technology, Tribhuvan University, for providing the academic environment,
+resources, and support that made this thesis possible.
+
+Finally, I extend my heartfelt thanks to my family and friends for their
+patience, encouragement, and support throughout this journey.
+
+% -----------------------------------------------------------------------------
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+
+\clearpage
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{longtable}{@{}ll@{}}
+AI & Artificial Intelligence \\
+AUC & Area Under the (ROC) Curve \\
+CAM & Class Activation Mapping \\
+CI & Confidence Interval \\
+CNN & Convolutional Neural Network \\
+CXR & Chest X-Ray \\
+ECE & Expected Calibration Error \\
+FN & False Negative \\
+FP & False Positive \\
+F1 & F1-score (harmonic mean of precision and recall) \\
+GPU & Graphics Processing Unit \\
+INT8 & 8-bit Integer (quantized representation) \\
+IRB & Institutional Review Board \\
+LMIC & Low- and Middle-Income Country \\
+MCC & Matthews Correlation Coefficient \\
+ML & Machine Learning \\
+MPS & Metal Performance Shaders (Apple GPU backend) \\
+ONNX & Open Neural Network Exchange \\
+PPV & Positive Predictive Value (Precision) \\
+PR & Precision--Recall \\
+PTQ & Post-Training Quantization \\
+QAT & Quantization-Aware Training \\
+ROC & Receiver Operating Characteristic \\
+RSNA & Radiological Society of North America \\
+RSS & Resident Set Size (process memory) \\
+TN & True Negative \\
+TP & True Positive \\
+XAI & Explainable Artificial Intelligence \\
+\end{longtable}
+
+% =============================================================================
+\clearpage
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Background and Motivation}
+
+Pneumonia is among the leading causes of death in children under five, and the
+burden falls disproportionately on low- and middle-income countries (LMICs) where
+radiological expertise is scarce \cite{walker2013,who2022}. Chest X-ray (CXR)
+imaging is the most widely available diagnostic modality for pneumonia, but reliable
+interpretation requires expertise that is frequently unavailable at the point of
+care \cite{callahan2021}. Automated CXR analysis with deep learning is therefore
+attractive for screening, provided the models are \emph{deployable} on the modest
+hardware available in such settings and \emph{transparent} enough to support
+clinician oversight.
+
+Landmark models such as CheXNet, a 121-layer DenseNet, demonstrated strong CXR
+classification performance \cite{rajpurkar2017}. However, three interrelated
+challenges limit the real-world impact of such systems:
+
+\begin{enumerate}
+\item \textbf{Computational burden.} Large models demand substantial memory and
+  compute, making them impractical on standard clinical hardware or edge devices in
+  LMICs \cite{topol2019}.
+\item \textbf{Memory bottlenecks.} Naïve data pipelines that load entire datasets
+  into RAM fail on memory-limited machines, preventing scalable analysis
+  \cite{esteva2019}.
+\item \textbf{Opacity.} The ``black-box'' nature of deep models impedes clinical
+  trust, since practitioners cannot inspect the basis of a prediction
+  \cite{amann2020}.
+\end{enumerate}
+
+\section{Problem Statement}
+
+Three coupled problems prevent current pneumonia-CXR models from being trusted and
+deployed in resource-constrained settings. First, \textbf{high-capacity models are
+accurate but impractical}: architectures such as CheXNet require tens of millions of
+parameters and large memory/compute budgets unsuited to point-of-care or edge
+hardware. Second, \textbf{lightweight and edge-oriented studies typically optimise
+and report accuracy alone}: without confidence intervals, data-leakage control, a
+comparison of quantization schemes, a memory-footprint analysis, or any explanation
+of model decisions, so their reliability and deployment readiness cannot be
+judged. Third, \textbf{medical-imaging results are frequently irreproducible and
+silently contaminated} by duplicate or patient-level data leakage, which inflates
+reported performance.
+
+The problem this thesis addresses is therefore: \emph{how to detect pneumonia from
+chest X-rays with a model that is simultaneously accurate, memory- and
+compute-efficient, explainable, and evaluated honestly and reproducibly}: closing
+the gap between reported accuracy and genuine, deployable, trustworthy performance.
+
+\section{Research Objectives}
+
+This thesis pursues four objectives, framed as \emph{measurable targets}, not
+assumed outcomes:
+
+\begin{enumerate}
+\item \textbf{Diagnostic performance.} Train and rigorously evaluate a lightweight
+  CXR pneumonia classifier, reporting metrics with confidence intervals rather than
+  point estimates alone. The primary, threshold-independent acceptance target is
+  ROC-AUC $\geq 0.95$; sensitivity and specificity figures are reported as secondary
+  operating-point characteristics whose values depend on the chosen deployment
+  threshold (Section~\ref{sec:operating-point}), not as fixed pass/fail criteria.
+\item \textbf{Computational efficiency.} Quantify model size, peak memory (RAM),
+  inference latency, and throughput, and reduce them via post-training quantization
+  suitable for edge deployment (reference targets: model size $<$ 50~MB; CPU latency
+  $<$ 100~ms/image; peak inference RAM $<$ 2~GB).
+\item \textbf{Explainability.} Integrate Grad-CAM++ to visualise the regions driving
+  each prediction, including failure cases, to support qualitative error analysis.
+\item \textbf{Reproducibility.} Provide a fully scripted, seed-controlled,
+  configuration-driven pipeline whose every reported number is regenerable from raw
+  data.
+\end{enumerate}
+
+\section{Research Questions}
+
+The objectives are addressed through four research questions (RQ), each mapped to
+an objective and answered in the indicated chapter section:
+
+\begin{itemize}[leftmargin=2.2em]
+\item[\textbf{RQ1}] (Performance). Can a lightweight EfficientNet-B0, evaluated with
+  bootstrap confidence intervals and explicit leakage control, achieve ROC-AUC
+  $\geq 0.95$ for binary pneumonia detection on a held-out test set, and how does it
+  compare with ResNet-18 and MobileNetV3-Small trained under an identical pipeline?
+  \emph{(Sections~\ref{sec:diagnostic-performance}--\ref{sec:model-comparison})}
+\item[\textbf{RQ2}] (Efficiency). To what extent can post-training INT8 quantization
+  (dynamic vs.\ static) reduce model size, inference latency, and peak memory, and
+  at what cost to diagnostic accuracy? \emph{(Sections~\ref{sec:quantization-results}--\ref{sec:efficiency-results})}
+\item[\textbf{RQ3}] (Explainability). Do Grad-CAM++ explanations highlight
+  clinically plausible regions for correct and incorrect predictions, supporting
+  error analysis and human-in-the-loop oversight?
+  \emph{(Sections~\ref{sec:explainability-results}--\ref{sec:error-analysis})}
+\item[\textbf{RQ4}] (Reproducibility). Can the complete pipeline be made fully
+  reproducible (seeded, tested, and regenerable from raw data) with no
+  fabricated or simulated results? \emph{(Chapter~\ref{ch:methodology}, Appendix~A)}
+\end{itemize}
+
+\section{Scope and Delimitations}
+
+This study is deliberately bounded so that every claim is measurable:
+\begin{enumerate}[label=(\roman*)]
+\item the task is \textbf{binary} pneumonia-vs-normal classification (not
+  multi-disease or lesion localisation);
+\item evaluation uses the \textbf{Kermany pediatric} dataset, with external datasets
+  left to future work (an exploratory zero-shot probe on RSNA is included as
+  supplementary evidence, Section~\ref{sec:external-validation});
+\item compression uses \textbf{post-training quantization} (dynamic and static
+  INT8), not quantization-aware training;
+\item efficiency is measured on \textbf{workstation CPU/GPU as an edge proxy}, not
+  on physical Raspberry Pi / Jetson hardware; and
+\item explainability is assessed \textbf{qualitatively}, without a radiologist
+  reader study.
+\end{enumerate}
+The corresponding limitations are discussed in Section~\ref{sec:limitations}.
+
+\section{Significance of the Study}
+
+Accurate pneumonia screening can run within a small, predictable memory and
+storage budget, which matters directly where specialist radiology is scarce:
+that is the \textbf{practical} case for this work. The \textbf{methodological}
+case is broader: duplicate/leakage checking, confidence intervals, correct memory
+benchmarking, and a transparent quantization trade-off are offered as a template
+for \emph{honest} medical-AI evaluation, in a field where accuracy-only,
+often-irreproducible reporting is still common. \textbf{For open science}, the
+released code, tests, and reproducibility manifests let others
+replicate and extend the results, establishing the foundation for the doctoral
+directions in Chapter~\ref{ch:conclusion}.
+
+\section{Research Contributions}
+
+The overarching contribution of this thesis is \textbf{not a new pneumonia
+classifier} but a \textbf{reproducible, integrity-checked, deployment- and
+memory-oriented methodology} for medical image classification, demonstrated on
+pneumonia CXR. It comprises five explicit, independently useful contributions:
+
+\begin{enumerate}
+\item \textbf{Data-integrity contribution.} An automatic check that detects
+  byte-identical duplicate images and quantifies train/validation/test leakage by
+  path and content hash; on this dataset it removed 26 duplicates causing
+  train$\leftrightarrow$validation leakage and confirmed no cross-split duplicate
+  leakage after training-set deduplication (Section~\ref{sec:dataset-integrity}),
+  rigour most CXR studies omit.
+\item \textbf{Reproducibility contribution.} A fully scripted, seed-controlled,
+  configuration-driven pipeline with unit/integration tests (40 tests across 9 test
+  modules) and per-run manifests, so every reported number and figure is
+  regenerable from raw data with one command (\code{make reproduce}).
+\item \textbf{Explainability contribution.} Integrated Grad-CAM++ explanations for
+  correctly classified, false-positive, and false-negative cases, used for genuine
+  error analysis, with \textbf{no simulated survey or trust score} anywhere
+  (Section~\ref{sec:xai-methodology}, Sections~\ref{sec:explainability-results}--\ref{sec:error-analysis}).
+\item \textbf{Quantization contribution.} A transparent dynamic-versus-static INT8
+  comparison, including the practical finding that \textbf{per-channel} (not
+  per-tensor) weight quantization is required to keep EfficientNet-B0 from
+  collapsing (Section~\ref{sec:quantization-results}).
+\item \textbf{Deployment-efficiency contribution.} A correct efficiency
+  methodology, on-disk size, warm-up-corrected latency, throughput, and
+  \textbf{kernel high-water-mark peak memory (RSS, not \code{tracemalloc}), median
+  of 5 isolated-process runs per measurement}, quantifying a 70.5\% smaller,
+  $\sim$8$\times$ faster model with a $\sim$30$\times$ lower inference-time memory
+  increase, and a $\sim$10.5$\times$ lower-RAM data pipeline
+  (Section~\ref{sec:efficiency-results}).
+\end{enumerate}
+
+Together these support a fair three-architecture comparison (EfficientNet-B0 vs.\
+ResNet-18 vs.\ MobileNetV3-Small) under an identical pipeline, corroborated by
+5-fold cross-validation for all three (Section~\ref{sec:kfold-results}), and frame the
+work as a template for honest, deployable medical AI rather than a single-model
+accuracy result.
+
+\section{Thesis Structure}
+
+Chapter~\ref{ch:litreview} reviews related work; Chapter~\ref{ch:methodology}
+details the methodology; Chapter~\ref{ch:results} reports results;
+Chapter~\ref{ch:discussion} discusses clinical implications and limitations;
+Chapter~\ref{ch:conclusion} concludes and outlines future work.
+
+% =============================================================================
+\clearpage
+\chapter{Literature Review}
+\label{ch:litreview}
+
+\section{Deep Learning for Chest X-Ray Analysis}
+
+Convolutional neural networks (CNNs) with ImageNet pretraining have driven rapid
+progress in medical image analysis \cite{deng2009}. For CXR, Rajpurkar et al.\
+introduced CheXNet, a 121-layer DenseNet trained on the ChestX-ray14 dataset
+\cite{rajpurkar2017}; subsequent work explored ensembles \cite{wang2017chestxray8},
+multi-task learning \cite{irvin2019chexpert}, and self-supervised pretraining
+\cite{chaves2023}. These approaches generally prioritise accuracy over efficiency,
+yielding models with tens of millions of parameters and multi-gigabyte memory
+footprints that are ill-suited to constrained deployment \cite{topol2019}.
+
+\section{Lightweight Architectures for Medical Imaging}
+
+To address computational constraints, efficient CNNs have been adapted for medical
+tasks. MobileNetV2/V3 \cite{sandler2018mobilenetv2} and EfficientNet
+\cite{tan2019efficientnet} use depthwise-separable convolutions and compound
+scaling to reduce parameters while retaining accuracy. EfficientNet-B0 in
+particular offers a strong accuracy/efficiency trade-off with roughly five million
+parameters, making it a compelling backbone for resource-constrained applications
+\cite{wang2022lightweight}. Recent pneumonia-specific work confirms this: Benmalek
+et al.\ \cite{benmalek2025} benchmark five lightweight CNNs (ResNet-18, MobileNet,
+ShuffleNet, SqueezeNet, EfficientNet-B0) on the same pediatric CXR data and deploy
+the best model on an NVIDIA Jetson Nano, reporting F1-scores of $\sim$94--96\%
+(MobileNet 95.7\%, EfficientNet-B0 95.1\%, ResNet-18 94.4\%); custom efficient
+designs such as PneuNet \cite{pneunet2026} reach comparable accuracy with fewer
+parameters, and Nettur et al.\ \cite{nettur2025} report 98.63\% accuracy with a
+MobileNetV2/NASNetMobile weighted-average ensemble on pediatric CXR, at the cost
+of running (and storing) two networks per prediction. These results, consistent
+with the present study's measured F1 of 0.937, establish that lightweight
+backbones are already sufficient for this task; the open question is therefore no
+longer \emph{whether} a small model works, but \textbf{how honestly it is evaluated
+and how efficiently it can be deployed} (Section~\ref{sec:research-gap}).
+
+\section{Explainable AI in Clinical Decision Support}
+
+The opacity of deep models has motivated explainable-AI (XAI) techniques. Class
+Activation Mapping (CAM) \cite{zhou2016cam}, gradient-weighted CAM (Grad-CAM)
+\cite{selvaraju2017gradcam}, and Grad-CAM++ \cite{chattopadhay2018gradcampp}
+produce saliency maps localising the evidence behind a prediction. In medical
+imaging these maps support error analysis and clinician oversight, but rigorous
+benchmarking has shown that saliency methods must be \emph{validated}, not assumed,
+before any claim of clinical alignment \cite{saporta2022saliency,tonekaboni2021}.
+Accordingly, this thesis treats Grad-CAM++ outputs as model-derived visualisations
+for qualitative analysis and makes \textbf{no claim of radiologist-validated
+alignment} (Section~\ref{sec:limitations}).
+
+\section{Quantization and Edge Deployment}
+
+Post-training quantization (FP32 $\to$ INT8) reduces model size and can accelerate
+CPU inference \cite{jacob2018quantization}. \emph{Dynamic} quantization typically
+targets linear layers only, while \emph{static} post-training quantization (PTQ)
+with a calibration pass also quantizes convolutions, important for
+convolution-heavy backbones. Cross-platform runtimes such as ONNX Runtime and
+TensorFlow Lite enable inference on ARM edge devices \cite{david2021tflite}. A
+practical but under-reported subtlety, which this thesis documents empirically, is
+that the choice of quantization observer (per-tensor versus per-channel) is
+decisive for architectures such as EfficientNet.
+
+\section{Identified Research Gap}
+\label{sec:research-gap}
+
+Individual ingredients, lightweight architectures, XAI, and quantization, are
+well studied in isolation. What remains uncommon is an \emph{integrated},
+\emph{correctly benchmarked}, and \emph{fully reproducible} pipeline that jointly
+reports diagnostic performance, efficiency, and explainability for constrained CXR
+deployment, while being explicit about data integrity and measurement methodology.
+Notably, even recent edge-deployment studies on this dataset (e.g.\ Benmalek et al.\
+\cite{benmalek2025}) report accuracy/F1 alone: without confidence intervals,
+data-leakage control, a dynamic-versus-static quantization comparison, or any
+measurement of memory footprint or whether compression preserves the model's
+explanations. This thesis targets that gap.
+
+\section{Summary}
+
+Table~\ref{tab:litreview-position} (reproduced in full in Section~\ref{sec:comparison-prior-work})
+previews how this work differs from the closest prior studies; the detailed
+comparison, informed by the results of Chapter~\ref{ch:results}, is given in
+Section~\ref{sec:comparison-prior-work}.
+
+% =============================================================================
+\clearpage
+\chapter{Methodology}
+\label{ch:methodology}
+
+\section{Overview of the Experimental Pipeline}
+
+The complete pipeline is implemented as a sequence of scripted, independently
+testable stages, each writing its outputs (metrics as JSON, figures as PNG/PDF, and
+a reproducibility manifest) to a fixed results directory. In order: (1)~data
+validation (integrity checking, Section~\ref{sec:dataset-integrity}); (2)~training of the
+three architectures (Section~\ref{sec:training-protocol}); (3)~test-set evaluation
+(Section~\ref{sec:statistical-methodology}); (4)~efficiency benchmarking
+(Section~\ref{sec:efficiency-methodology}); (5)~post-training quantization
+(Section~\ref{sec:quantization-methodology}); (6)~Grad-CAM++ explanation generation
+(Section~\ref{sec:xai-methodology}); (7)~memory-footprint profiling
+(Section~\ref{sec:memory-methodology}); (8)~extended statistical analysis: calibration,
+significance tests (Section~\ref{sec:statistical-methodology}); (9)~5-fold
+cross-validation (Section~\ref{sec:kfold-methodology}); (10)~exploratory external
+validation on RSNA (Section~\ref{sec:external-methodology}); and (11)~report generation.
+The entire sequence is exposed as a single reproducible command,
+\code{make reproduce} (Appendix~A).
+
+\section{Dataset and Data Integrity}
+\label{sec:dataset-integrity}
+
+\textbf{Dataset.} This study uses the Kermany pediatric chest X-ray dataset
+\cite{kermany2018}. The training folder contains 5,216 images (Normal~=~1,341;
+Pneumonia~=~3,875) and the official test folder contains 624 images (Normal~=~234;
+Pneumonia~=~390); the dataset is class-imbalanced toward pneumonia ($\sim$73\%).
+The dataset also ships a 16-image official validation split, which is too small for
+reliable model selection and is \textbf{not used}.
+
+\textbf{Splitting.} Rather than rely on the tiny official validation split, a
+\textbf{stratified 20\% validation split} is carved from the training folder, and
+the \textbf{official test set is kept untouched} for final evaluation.
+
+\textbf{Integrity checking.} Before training, the pipeline computes per-split class
+balance, detects \textbf{byte-identical duplicate images} (MD5 content hashing),
+and checks \textbf{train/validation/test leakage} by both path and content hash.
+On this dataset the naïve stratified split was \emph{not} clean: the training
+folder contains 16 within-train duplicate groups, and 9 image contents appeared in
+\textbf{both} the training and validation partitions: content leakage that would
+optimistically bias model selection. The pipeline therefore \textbf{deduplicates
+the training pool} (removing 26 byte-identical duplicate files) before splitting;
+after deduplication no cross-split duplicate leakage remains (verified by content
+hash). The official test set is retained at its canonical 624 images; its 6
+intrinsic within-test duplicate groups are disclosed but not removed, so results
+remain comparable to the standard benchmark. After deduplication the working
+splits are \textbf{train~=~4,152} (Normal~1,072; Pneumonia~3,080),
+\textbf{validation~=~1,038} (Normal~268; Pneumonia~770), and \textbf{test~=~624}
+(Normal~234; Pneumonia~390).
+
+\textbf{Preprocessing.} Images are resized and normalised with ImageNet statistics
+(mean~$=[0.485, 0.456, 0.406]$, std~$=[0.229, 0.224, 0.225]$). Training
+augmentation comprises resize-then-random-crop to $224\times224$, random horizontal
+flip ($p=0.5$), small rotation ($\pm10^{\circ}$), and brightness/contrast jitter
+($\pm0.2$). Validation and test use deterministic resize $+$ normalise only (no
+augmentation), ensuring unbiased, reproducible evaluation. All transform parameters
+are configuration-driven (Table~\ref{tab:hyperparams}).
+
+\textbf{Memory-safe loading.} A custom lazy, path-based \code{Dataset} reads and
+preprocesses one image at a time, so the full training set never resides in RAM,
+a prerequisite for low-memory environments and the basis of the memory-efficiency
+measurement in Section~\ref{sec:memory-methodology}.
+
+\section{Model Architectures}
+\label{sec:model-architectures}
+
+\textbf{Backbone.} EfficientNet-B0 \cite{tan2019efficientnet}, pretrained on
+ImageNet, serves as the primary feature extractor (feature dimension 1,280). Its
+ImageNet classifier is replaced by a shared, custom binary head applied identically
+to all three architectures studied:
+\[
+\begin{aligned}
+\text{BatchNorm1d}(d) &\to \text{Dropout}(0.3) \to \text{Linear}(d{\to}256) \to \text{ReLU} \\
+&\to \text{Dropout}(0.2) \to \text{Linear}(256{\to}1),
+\end{aligned}
+\]
+where $d$ is the backbone's native feature dimension (1,280 for EfficientNet-B0,
+512 for ResNet-18, and the MobileNetV3-Small classifier's input dimension for that
+network). Linear layers are Xavier-uniform initialised. A single logit is trained
+with binary cross-entropy; a sigmoid at inference yields a probability.
+
+\textbf{Controlled comparison.} The \emph{identical} head, training protocol, data
+splits, and augmentation are applied to two baselines, ResNet-18 and
+MobileNetV3-Small, so that any performance difference between the three models
+reflects the backbone alone.
+
+\begin{table}[h]
+\centering
+\caption{Architectures compared under an identical pipeline.}
+\label{tab:architectures}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Model & Parameters (M) & Grad-CAM++ target layer \\
+\midrule
+EfficientNet-B0 (primary) & 4.34 & final block of \code{features} \\
+ResNet-18 & 11.31 & final block of \code{layer4} \\
+MobileNetV3-Small & 1.08 & final block of \code{features} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Transfer-learning schedule.} Early epochs freeze the leading backbone
+stages (the first 5 stages/blocks) and train only the head; from a configured
+epoch (epoch~8) the full backbone is unfrozen and fine-tuned at a reduced learning
+rate ($10\times$ smaller), which stabilises early training and adapts pretrained
+ImageNet features to the CXR domain.
+
+\section{Training Protocol}
+\label{sec:training-protocol}
+
+\begin{table}[h]
+\centering
+\caption{Training hyperparameters (identical across all three architectures).}
+\label{tab:hyperparams}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Hyperparameter & Value \\
+\midrule
+Optimiser & AdamW \\
+Initial learning rate (head-only phase) & $3\times10^{-4}$ \\
+Learning rate after unfreezing (epoch 8) & $3\times10^{-5}$ ($10\times$ reduction) \\
+Minimum learning rate (cosine floor) & $1\times10^{-6}$ \\
+Weight decay & $1\times10^{-4}$ \\
+LR schedule & 3-epoch linear warm-up, then cosine annealing \\
+Loss & Binary cross-entropy with label smoothing ($\alpha=0.05$) \\
+Batch size & 32 \\
+Gradient clipping (max-norm) & 1.0 \\
+Early-stopping patience & 7 epochs (monitored on validation AUC) \\
+Maximum epochs & 20 \\
+Mixed precision & Enabled on CUDA only (not active for the MPS run reported here) \\
+Random seed & 42 (all RNGs) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The label-smoothed binary cross-entropy loss softens the hard $\{0,1\}$ targets
+toward $0.5$ by a factor $\alpha=0.05$, regularising the classifier against
+over-confident predictions on noisy or borderline images. Reproducibility is
+enforced throughout: all random-number generators are seeded, DataLoaders use a
+seeded generator with deterministic worker initialisation, and every training run
+writes a \code{metadata.json} manifest recording the timestamp, git commit, seed,
+library versions, full configuration, dataset statistics, and best epoch
+(Appendix~A).
+
+\section{Statistical Evaluation Methodology}
+\label{sec:statistical-methodology}
+
+\subsection{Point Metrics}
+
+Following standard practice for the statistical evaluation of medical
+classification tests \cite{pepe2003}, for a decision threshold $t$ and predicted
+probability $p$, a case is classified
+positive (Pneumonia) if $p \geq t$. From the resulting confusion-matrix counts
+(true positives $TP$, true negatives $TN$, false positives $FP$, false negatives
+$FN$), the following are computed:
+\begin{align*}
+\text{Sensitivity (Recall)} &= \frac{TP}{TP+FN}, \\
+\text{Specificity} &= \frac{TN}{TN+FP}, \\
+\text{Precision (PPV)} &= \frac{TP}{TP+FP}, \\
+F_1 &= \frac{2\cdot\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}}, \\
+\text{Balanced accuracy} &= \frac{\text{Sensitivity}+\text{Specificity}}{2}, \\
+\text{MCC} &= \frac{TP\cdot TN - FP\cdot FN}{\sqrt{(TP{+}FP)(TP{+}FN)(TN{+}FP)(TN{+}FN)}}.
+\end{align*}
+ROC-AUC is computed from the full ranking of predicted probabilities and is
+therefore \textbf{threshold-independent}. Cohen's $\kappa$ is computed via the
+standard chance-corrected agreement formula. Two metrics are designated
+\textbf{primary}: ROC-AUC (discrimination) and MCC (an imbalance-robust summary
+statistic, given the dataset's $\sim$73/27 class split); the remaining metrics
+characterise the operating point at the default threshold ($t=0.5$) and are
+reported for completeness.
+
+\subsection{Bootstrap Confidence Intervals}
+
+Point estimates alone can be misleading on a modest test set ($n=624$). Non-parametric
+\textbf{percentile bootstrap} confidence intervals \cite{efron1993bootstrap} are
+computed for accuracy and ROC-AUC (and, in the extended statistical analysis, for
+every metric in the panel): $B=1{,}000$ resamples are drawn with replacement from
+the $(y_{\text{true}}, y_{\text{prob}})$ pairs, the metric is recomputed on each
+resample, and the 2.5th/97.5th percentiles of the resulting distribution form the
+95\% CI. Resamples that draw only one class (undefined AUC) are discarded; if fewer
+than $\max(50, B/10)$ valid resamples remain, the CI is reported as undefined rather
+than computed from too few samples.
+
+\subsection{Youden's Optimal Threshold}
+
+The Youden-$J$ statistic, $J(t) = \text{Sensitivity}(t) + \text{Specificity}(t) - 1$,
+is maximised over the empirical ROC curve to identify the threshold that jointly
+optimises sensitivity and specificity without weighting either preferentially;
+it is reported as a deployment-relevant alternative operating point to the default $t=0.5$
+(Section~\ref{sec:operating-point}).
+
+\subsection{Pairwise Model Comparison}
+\label{sec:pairwise-comparison}
+
+Three complementary, paired significance tests compare the three architectures on
+\emph{identical} test-set predictions (the same 624 images in the same order), as
+each test requires:
+
+\begin{itemize}
+\item \textbf{Paired bootstrap of $\Delta$AUC.} For $2{,}000$ resamples of shared
+  bootstrap indices, $\Delta\text{AUC} = \text{AUC}_A - \text{AUC}_B$ is computed on
+  each resample; the 95\% CI is the 2.5th/97.5th percentile of the resulting
+  distribution.
+\item \textbf{DeLong's test} \cite{delong1988}. A non-parametric test for the
+  difference between two \emph{correlated} ROC-AUCs (correlated because both models
+  are evaluated on the same patients), based on the structural-components /
+  mid-rank formulation of the Mann--Whitney $U$-statistic. The test statistic is
+  $z = (\text{AUC}_A - \text{AUC}_B)/\sqrt{\widehat{\mathrm{Var}}}$, where the
+  variance estimate accounts for the covariance induced by the shared test set; a
+  two-sided $p$-value is obtained from the standard normal distribution.
+\item \textbf{McNemar's test} \cite{mcnemar1947} on paired errors. Given the
+  discordant-pair counts $n_{01}$ (model $A$ wrong, $B$ right) and $n_{10}$ ($A$
+  right, $B$ wrong), an exact binomial test on $\min(n_{01},n_{10})$ against $n_{01}
+  + n_{10}$ trials at $p=0.5$ evaluates whether the two models' \emph{error
+  patterns} differ, independent of whether their overall AUCs differ.
+\end{itemize}
+DeLong's test addresses \emph{discrimination}; McNemar's test addresses
+\emph{operating-point error pattern}: the two answer different questions and are
+both required to fully characterise a comparison (Section~\ref{sec:model-comparison}).
+
+\subsection{Calibration}
+\label{sec:calibration-methodology}
+
+A model can rank cases correctly (high AUC) while its predicted probabilities are
+systematically over- or under-confident. Three complementary calibration
+diagnostics are used, interpreted \emph{jointly}:
+
+\begin{itemize}
+\item \textbf{Expected Calibration Error (ECE).} Predictions are grouped into 10
+  equal-width confidence bins, where confidence is $\max(p, 1-p)$. ECE is the
+  sample-weighted mean absolute gap between each bin's accuracy and its mean
+  confidence: $\text{ECE} = \sum_{b=1}^{10} \frac{n_b}{n}\left|\text{acc}(b) -
+  \text{conf}(b)\right|$.
+\item \textbf{Brier score.} The mean squared error between predicted probability
+  and the binary outcome, $\text{Brier} = \frac{1}{n}\sum_i (p_i - y_i)^2$, a
+  strictly proper scoring rule sensitive to both calibration and discrimination.
+\item \textbf{Calibration slope and intercept.} A logistic regression of the
+  binary outcome on $\text{logit}(p)$ is fit; a slope of 1 and intercept of 0
+  indicate perfect calibration. Slope alone is insufficient: a slope near 1 with
+  a large intercept can still signal systematic bias, so both are always reported
+  together.
+\end{itemize}
+
+\subsection{Effect Sizes and Error-Distribution Diagnostics}
+
+Cohen's $d$ quantifies the standardised mean difference between the predicted
+probabilities of the two true classes (or of the two error types), computed from
+the pooled standard deviation of the two groups. The overlap coefficient between
+two probability distributions is estimated from 20-bin histograms as $\sum_b
+\min\!\big(\hat f_A(b), \hat f_B(b)\big)$, giving a bounded $[0,1]$ measure of
+distributional overlap (0~=~no overlap).
+
+\section{Explainability Methodology}
+\label{sec:xai-methodology}
+
+Grad-CAM++ \cite{chattopadhay2018gradcampp} is applied to the predicted class for
+cases sampled from the \emph{real} test predictions across three diagnostically
+meaningful categories: correctly classified, false-positive, and false-negative
+(4 examples per category, 12 total). The target layer is the final convolutional
+block of each architecture (Table~\ref{tab:architectures}). Grad-CAM++ generalises
+Grad-CAM \cite{selvaraju2017gradcam} by using a weighted combination of the
+positive partial derivatives of the target class score with respect to the
+activation maps, which better localises multiple or small regions of interest than
+the coarser Grad-CAM weighting. Overlays are saved with metadata (true/predicted
+label, predicted probability) for auditability. \textbf{No radiologist survey,
+trust score, or clinical-validation metric is produced or simulated} anywhere in
+this work (Section~\ref{sec:limitations}).
+
+\section{Post-Training Quantization Methodology}
+\label{sec:quantization-methodology}
+
+Two post-training INT8 schemes are compared, both applied to the trained FP32
+checkpoint with no retraining:
+
+\begin{enumerate}
+\item \textbf{Dynamic INT8.} Quantizes \code{nn.Linear} weights; activations are
+  quantized per-batch at inference time. Trivial to apply, but yields only modest
+  compression on a convolution-heavy backbone, since the bulk of the parameters lie
+  in convolutional (not linear) layers.
+\item \textbf{Static INT8 (post-training quantization, PTQ).} FX graph-mode static
+  quantization with a calibration pass that also quantizes convolutions, the
+  scheme that actually delivers deployment-relevant size and latency reduction.
+  Weights use \textbf{per-channel symmetric INT8} quantization
+  (\texttt{PerChannel\allowbreak MinMax\allowbreak Observer}) and activations use a \textbf{histogram
+  observer}; calibration runs 16 batches of the \emph{clean, non-augmented}
+  validation loader (never the augmented training loader, and never the test set).
+  The quantization backend is \code{qnnpack}, the supported engine on the ARM host
+  platform used for this study.
+\end{enumerate}
+
+This per-channel/histogram configuration is not the PyTorch backend default (which
+is per-tensor); the choice is empirically essential and is documented as a
+methodological finding in Section~\ref{sec:quantization-results}: the backend-default
+per-tensor configuration collapses EfficientNet-B0 to near-chance discrimination.
+The FP32 model is additionally exported to \textbf{ONNX} and verified with ONNX
+Runtime, providing a cross-platform deployment artefact independent of the PyTorch
+quantization backend.
+
+\section{Computational Efficiency and Memory Benchmarking Methodology}
+\label{sec:efficiency-methodology}
+
+Efficiency is characterised along four axes, each measured correctly rather than
+approximated:
+
+\begin{itemize}
+\item \textbf{On-disk model size.} Measured from the \emph{actual serialized
+  artefact} that would be deployed (the saved \code{.pth} state-dict file for FP32
+  and dynamic INT8, or the TorchScript archive, \code{torch.jit.save}, for static
+  INT8), not from an in-memory re-serialization, which understates the
+  TorchScript archive's real overhead.
+\item \textbf{Inference latency.} Single-image (batch~=~1) wall-clock timing on
+  CPU, with 10 warm-up iterations discarded and 50 timed repeats summarised as
+  mean, standard deviation, median, and 95th percentile.
+\item \textbf{Throughput.} Images processed per second at batch size 32.
+\item \textbf{Peak process memory (RSS).} Measured with the operating system's own
+  high-water-mark resident-set-size counter (\code{getrusage().ru_maxrss}), which
+  the kernel updates directly and therefore cannot miss a short transient spike,
+  unlike a fixed-interval polling thread, which was found empirically to miss
+  spikes (identical measurements repeated on the same configuration swung from
+  0.2~MB to over 400~MB before this fix; Section~\ref{sec:memory-methodology}).
+  \code{tracemalloc} is deliberately \emph{not} used, since it tracks only
+  Python-level allocations and grossly understates true tensor/library memory.
+\end{itemize}
+
+\subsection{Memory-Footprint Measurement Protocol}
+\label{sec:memory-methodology}
+
+Two memory-efficiency claims are substantiated, each with an isolation protocol
+designed to avoid the specific measurement artefacts uncovered during this project:
+
+\begin{enumerate}
+\item \textbf{Streaming vs.\ naïve data loading.} Peak RSS is compared between (a)
+  iterating the lazy, path-based training \code{DataLoader} for one full pass, and
+  (b) pre-loading the entire training set into a single in-RAM \code{float32}
+  tensor (the common non-streaming anti-pattern). Each scenario is measured in its
+  own fresh subprocess to avoid one scenario's allocator state contaminating the
+  other's baseline, and each scenario is repeated 5 times, with the \textbf{median}
+  (and full range) reported.
+\item \textbf{Runtime memory by precision.} For each of the three model variants
+  (FP32, dynamic INT8, static INT8), a fresh subprocess builds and (if applicable)
+  quantizes the model, reads the RSS high-water mark once (the baseline, which
+  therefore already includes build/quantization overhead), runs a full test-set
+  inference pass, and reads the high-water mark again; the reported quantity is
+  the \textbf{inference-pass-only RSS increase}. Each variant is measured 5 times
+  in independent subprocesses, and the median is reported with its range. This
+  subprocess isolation avoids the cross-contamination risk of measuring all three
+  variants sequentially within one long-lived process, where an earlier variant's
+  freed memory could be reused by the allocator for a later one, biasing the
+  comparison.
+\end{enumerate}
+All raw per-run samples (not just the summary median) are retained in
+\code{results/metrics/memory_profile.json} for full transparency.
+
+\section{Cross-Validation Protocol}
+\label{sec:kfold-methodology}
+
+To assess whether headline results depend on the particular stratified
+train/validation split used in Section~\ref{sec:dataset-integrity}, each architecture is
+additionally retrained on \textbf{5 independent stratified folds}
+(\code{StratifiedKFold}, shuffled, seed~42) of the deduplicated training pool. For
+each fold, the model is trained from scratch with the identical hyperparameters and
+early-stopping criterion as the primary run (Section~\ref{sec:training-protocol}, with a
+fold-specific seed offset for weight initialisation and augmentation), and the
+resulting checkpoint is evaluated on the \textbf{same untouched official test set}
+used throughout this thesis (never used for fold assignment, training, or early
+stopping in any fold). This is repeated independently for EfficientNet-B0,
+ResNet-18, and MobileNetV3-Small (5 folds $\times$ 3 architectures~=~15 full
+training runs). The mean, standard deviation, minimum, and maximum of each test-set
+metric across the 5 folds are reported alongside the original single-split result.
+
+\section{A Priori Model-Selection Criterion}
+\label{sec:model-selection-criterion}
+
+To avoid post-hoc bias, the rule for choosing the deployed backbone is fixed
+\textbf{before} viewing test results, and is explicitly \textbf{multi-objective}
+(raw AUC is \emph{not} the sole objective). Models are selected by a
+lexicographic rule:
+
+\begin{quote}
+\textbf{(i) Discrimination floor}: ROC-AUC must be statistically
+indistinguishable from the best model (no significant DeLong difference).
+\textbf{(ii) Operating-point quality}: among those, prefer the
+screening-appropriate profile: higher specificity at comparable sensitivity (fewer
+false positives) and better probability calibration. \textbf{(iii) Resource
+budget}: subject to model size $<$ 50~MB and peak inference RAM $<$ 2~GB.
+\end{quote}
+
+Equivalently, this is a constrained score $S = \text{AUC} - \lambda\cdot(\text{false
+positive rate}) - \gamma\cdot\text{ECE}$ evaluated under the resource budget. The
+final choice is insensitive to the exact weights $\lambda, \gamma$, because (as
+Section~\ref{sec:pairwise-comparison-results} shows) the AUC differences between the
+candidate models are \emph{not} statistically significant, so selection is
+decided entirely by the operating-point and calibration terms. This criterion is
+applied, unchanged, in Section~\ref{sec:model-comparison}.
+
+\section{External Validation Protocol}
+\label{sec:external-methodology}
+
+The purpose of this experiment is \textbf{not to establish clinical validity}, but
+to evaluate whether the trained model exhibits any degree of generalisation on an
+independent external dataset collected under different conditions. It is
+\textbf{supplementary evidence only}: the primary evaluation remains the Kermany
+held-out test set, and no primary result is altered by it.
+
+The EfficientNet-B0 checkpoint trained on Kermany is applied \textbf{as-is}
+(inference only; no retraining, fine-tuning, or threshold re-optimisation) to a
+balanced subset of the \textbf{RSNA Pneumonia Detection Challenge} dataset, a
+different population (adult vs.\ Kermany's pediatric), institution, and
+acquisition pipeline, with expert-adjudicated labels. A deliberately simple,
+exploratory binary mapping is used: RSNA ``Normal'' $\to$ Normal; RSNA ``Lung
+Opacity'' $\to$ Pneumonia; the ambiguous ``No Lung Opacity / Not Normal'' class is
+excluded. The subset is balanced at 6,012 images per class (12,024 total; seed 42)
+and evaluated at the same fixed 0.5 threshold used throughout. \textbf{No
+probability recalibration} (Platt scaling, isotonic regression, or temperature
+scaling) and \textbf{no threshold re-optimisation} were applied on RSNA: the
+model is evaluated exactly as trained, so the reported figures reflect raw
+transfer.
+
+\section{Experimental Setup and Reproducibility}
+\label{sec:experimental-setup}
+
+\textbf{Hardware.} Apple-silicon workstation; training on the Metal/MPS GPU
+backend; quantization, CPU latency, and memory benchmarking on CPU (an edge proxy;
+no CUDA GPU was used, and quantized-model inference in PyTorch is CPU-only
+regardless of platform).
+
+\textbf{Software.} Python 3.12.13, PyTorch 2.12.0, torchvision 0.27.0,
+scikit-learn 1.9.0, grad-cam 1.5.5, onnxruntime 1.26.0.
+
+\textbf{Reproducibility.} The complete code, configurations, tests (40 tests across
+9 modules covering configuration, dataset handling, transforms, models, metrics,
+quantization, utilities, and end-to-end integration), and environment pins are
+provided. Every training run writes a machine-readable manifest, and a dedicated
+verification script (\code{scripts/verify_thesis_numbers.py}) programmatically
+asserts that every headline number quoted in the written thesis matches the
+corresponding value in the raw results files verbatim (currently 45/45 checks
+pass). The full study, including the cross-validation and memory-profiling
+experiments, is reproduced with \code{make reproduce}; the k-fold experiments are
+run separately via \code{make kfold} given their additional compute cost
+(approximately 2--3 hours per architecture on the hardware described above).
+
+% =============================================================================
+\clearpage
+\chapter{Results and Analysis}
+\label{ch:results}
+
+\section{Diagnostic Performance (Primary Model)}
+\label{sec:diagnostic-performance}
+
+\begin{table}[h]
+\centering
+\caption{Full diagnostic-metric panel on the held-out test set at the default
+decision threshold (0.5), each with a 95\% percentile bootstrap CI (1,000
+resamples). Confusion-matrix counts: TP~=~377, TN~=~196, FP~=~38, FN~=~13.}
+\label{tab:diagnostic-panel}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Metric & Value & 95\% CI & Reference target & Status \\
+\midrule
+ROC-AUC & \textbf{0.9678} & [0.9504, 0.9816] & $\geq$ 0.95 & Met \\
+Sensitivity (recall) & 0.9667 & [0.9484, 0.9826] & $\geq$ 0.93 & Met \\
+Specificity & 0.8376 & [0.7892, 0.8826] & $\geq$ 0.90 (secondary) & Section~\ref{sec:operating-point} \\
+Precision (PPV) & 0.9084 & [0.8816, 0.9346] & --- & Good \\
+F1-score & 0.9366 & [0.9194, 0.9535] & --- & Good \\
+Accuracy & 0.9183 & [0.8958, 0.9391] & --- & Good \\
+Balanced accuracy & 0.9021 & [0.8770, 0.9280] & --- & Good \\
+\textbf{MCC} & \textbf{0.8250} & [0.7787, 0.8698] & --- & Good \\
+Cohen's $\kappa$ & 0.8218 & [0.7751, 0.8679] & --- & Good \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Every metric, not only AUC and accuracy, is reported with its uncertainty
+interval. The two imbalance-robust measures are included deliberately: the
+Matthews correlation coefficient (MCC~=~0.825) and Cohen's $\kappa$ (0.822), both
+well above the 0.8 ``strong agreement'' mark, confirm that performance is not an
+artefact of the 73/27 class imbalance. For reference, the majority-class baseline
+(always predicting Pneumonia, 62.5\% of the test set) achieves only 0.625 accuracy;
+the model improves on it by \textbf{+29.3 percentage points}. The AUC objective is
+met with margin (the 95\% CI lower bound, 0.9504, itself clears 0.95), as is the
+sensitivity objective at the default threshold.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{efficientnet_b0_confusion_matrix}
+\caption{Confusion matrix, EfficientNet-B0, held-out test set ($n=624$).}
+\label{fig:cm-effnet}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+\includegraphics[width=\linewidth]{efficientnet_b0_roc_curve}
+\caption{ROC curve.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+\includegraphics[width=\linewidth]{efficientnet_b0_pr_curve}
+\caption{Precision--recall curve.}
+\end{subfigure}
+\caption{EfficientNet-B0 discrimination on the held-out test set.}
+\label{fig:roc-pr-effnet}
+\end{figure}
+
+\subsection{Operating-Point Analysis}
+\label{sec:operating-point}
+
+At the default 0.5 threshold the model is sensitivity-leaning
+(Sens~=~0.9667, Spec~=~0.8376), appropriate for screening where missed pneumonia is
+costlier than a false alarm. The threshold-independent ROC-AUC (0.9678) shows
+strong overall discrimination. Tuning the threshold to the Youden-optimal point
+(0.918) rebalances the operating point to \textbf{sensitivity 0.9410 and
+specificity 0.9188}, which \emph{meets} the 0.90 specificity target at a modest
+sensitivity cost. The appropriate operating point is therefore a deployment
+choice; both are reported transparently.
+
+\subsection{Cross-Validation Robustness}
+\label{sec:cv-robustness}
+
+The result above comes from a single stratified 80/20 train/validation split (plus
+the fixed official test set). To confirm it is not an artefact of that particular
+split, EfficientNet-B0 was retrained from scratch on 5 independent stratified
+folds of the training pool (Section~\ref{sec:kfold-methodology}), with every fold's
+checkpoint evaluated on the same untouched official test set.
+
+\begin{table}[h]
+\centering
+\caption{5-fold cross-validation, EfficientNet-B0, tested on the fixed held-out set
+each time.}
+\label{tab:kfold-effnet}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Metric & Mean & Std & Range (5 folds) & Single-split result \\
+\midrule
+ROC-AUC & \textbf{0.9707} & 0.0057 & [0.9623, 0.9796] & 0.9678 \\
+Accuracy & 0.9192 & 0.0185 & [0.8830, 0.9311] & 0.9183 \\
+Sensitivity & 0.9764 & 0.0086 & [0.9667, 0.9923] & 0.9667 \\
+Specificity & 0.8239 & 0.0623 & [0.7009, 0.8675] & 0.8376 \\
+F1 & 0.9382 & 0.0125 & [0.9138, 0.9466] & 0.9366 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cross-validated mean AUC (0.9707) sits within 0.003 of the single-split result
+(0.9678) and well inside its bootstrap CI, confirming the headline number is not a
+lucky split. \textbf{Specificity is the metric that moves most across folds}
+(range 0.70--0.87, std 0.062); the lowest-specificity fold (0.701) stopped early
+(best epoch 5) and, like the static-INT8 model in Section~\ref{sec:quantization-results},
+exhibits a calibration shift at the fixed 0.5 threshold rather than a loss of
+discrimination: its own test AUC, 0.9724, is still among the best of the five
+folds. This reinforces that a fixed 0.5 threshold, not the model's discrimination
+ability, is the source of specificity variability across training runs, model
+precisions, and now training splits.
+
+\section{Model Comparison (Baselines)}
+\label{sec:model-comparison}
+
+\begin{table}[h]
+\centering
+\caption{Architecture comparison under an identical pipeline. Best value per column
+in bold. Latency is single-image CPU inference (mean of repeated, warm-up-corrected
+runs); size is the serialised FP32 state dict.}
+\label{tab:model-comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & Params (M) & AUC & Acc. & Sens. & Spec. & F1 & FP/FN & Size (MB) \\
+\midrule
+\textbf{EfficientNet-B0} & 4.34 & 0.9678 & 0.9183 & 0.9667 & \textbf{0.8376} & \textbf{0.9366} & \textbf{38/13} & 17.66 \\
+ResNet-18 & 11.31 & 0.9594 & 0.8798 & 0.9923 & 0.6923 & 0.9117 & 72/3 & 45.32 \\
+MobileNetV3-Small & 1.08 & \textbf{0.9743} & 0.8750 & 0.9974 & 0.6709 & 0.9089 & 77/1 & 4.44 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Key insights.} (1)~All three architectures exceed 0.95 AUC, confirming the
+task is well within the reach of lightweight models on this dataset. (2)~MobileNetV3-Small
+attains the highest AUC (0.9743) at the smallest size (4.44~MB, 1.08~M parameters),
+an important, honest result: the most compact model is competitive on raw
+discrimination. (3)~However, the baselines achieve their high sensitivity by
+over-predicting pneumonia: ResNet-18 and MobileNetV3-Small produce 72 and 77 false
+positives (specificity 0.69 and 0.67), versus 38 for EfficientNet-B0
+(specificity 0.84). EfficientNet-B0 gives the best precision/specificity balance
+and highest F1, making it the most clinically usable operating point and the
+proposed backbone.
+
+\subsection{Statistical Comparison and Calibration of Models}
+\label{sec:pairwise-comparison-results}
+
+\begin{table}[h]
+\centering
+\caption{Discrimination (95\% bootstrap CIs) and calibration.}
+\label{tab:calibration}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & ROC-AUC (95\% CI) & ECE $\downarrow$ & Brier $\downarrow$ & Slope & Intercept \\
+\midrule
+\textbf{EfficientNet-B0} & 0.9678 [0.9504, 0.9816] & \textbf{0.0354} & \textbf{0.0633} & \textbf{0.987} & $-0.804$ \\
+ResNet-18 & 0.9594 [0.9414, 0.9752] & 0.0529 & 0.0944 & 1.249 & $-2.481$ \\
+MobileNetV3-Small & 0.9743 [0.9632, 0.9843] & 0.0559 & 0.0945 & 1.415 & $-2.949$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+EfficientNet-B0 is the best-calibrated model: lowest ECE/Brier, a calibration
+slope nearest the ideal of 1.0 (0.987 vs.\ 1.25 / 1.42) \emph{and} the
+smallest-magnitude intercept ($-0.80$ vs.\ $-2.48$ / $-2.95$); judged jointly, its
+probabilities are the least biased and neither over- nor under-confident.
+
+\begin{table}[h]
+\centering
+\caption{Pairwise model comparison. $\Delta$AUC by paired bootstrap; DeLong tests
+the AUC difference; McNemar tests whether the two models' error patterns differ.
+n.s. = not significant at $\alpha=0.05$.}
+\label{tab:pairwise}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Comparison (A $-$ B) & Bootstrap $\Delta$AUC [95\% CI] & DeLong $p$ & McNemar $p$ \\
+\midrule
+EfficientNet-B0 $-$ ResNet-18 & $+0.0082$ [$-0.0050$, $+0.0216$] & 0.230 (n.s.) & \textbf{0.0015} \\
+EfficientNet-B0 $-$ MobileNetV3-Small & $-0.0066$ [$-0.0177$, $+0.0034$] & 0.209 (n.s.) & \textbf{0.0003} \\
+ResNet-18 $-$ MobileNetV3-Small & $-0.0148$ [$-0.0269$, $-0.0044$] & \textbf{0.010} & 0.711 (n.s.) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\linewidth]{calibration_reliability}
+\caption{Reliability diagrams for all three models.}
+\label{fig:calibration}
+\end{figure}
+
+\textbf{Statistical takeaway (a key, nuanced result).} On \emph{discrimination},
+EfficientNet-B0 is not significantly different from either baseline (bootstrap
+$\Delta$AUC CIs span zero; DeLong $p=0.23$ and $0.21$); only MobileNetV3-Small
+$>$ ResNet-18 reaches AUC significance (DeLong $p=0.010$). On \emph{error pattern},
+however, McNemar is highly significant ($p=0.0015$ and $0.0003$): EfficientNet-B0
+is right where the baselines are wrong far more often than the reverse. In other
+words, the models \emph{rank} cases about equally well, but EfficientNet-B0 makes
+significantly better operating-point decisions (its $\sim$38 vs.\ 72--77 false
+positives), and its probabilities are the best-calibrated (slope 0.987). This is
+the rigorous answer to ``why not the higher-AUC MobileNet?'': the AUC gap is
+statistical noise, while EfficientNet-B0's significantly superior error profile
+and calibration are what matter clinically.
+
+Applying the a-priori multi-objective selection criterion of
+Section~\ref{sec:model-selection-criterion}: because the AUC difference is not
+statistically significant, criterion (i) treats the two models as tied on
+discrimination, so the choice falls to criterion (ii), operating-point quality
+and calibration, which favours EfficientNet-B0. MobileNetV3-Small is retained
+as the \textbf{minimum-footprint alternative} for the most storage-constrained
+settings where a higher false-positive rate is acceptable.
+
+\subsection{Threshold Robustness}
+
+\begin{table}[h]
+\centering
+\caption{Threshold sweep (EfficientNet-B0).}
+\label{tab:threshold-sweep}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Threshold & Sensitivity & Specificity & F1 & Accuracy \\
+\midrule
+0.30 & 0.977 & 0.795 & 0.930 & 0.909 \\
+0.50 (default) & 0.967 & 0.838 & 0.937 & 0.918 \\
+0.70 & 0.959 & 0.863 & 0.940 & 0.923 \\
+0.90 & 0.944 & 0.902 & 0.942 & 0.928 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.7\linewidth]{threshold_robustness}
+\caption{Sensitivity/specificity/F1 across decision thresholds 0.1--0.9.}
+\label{fig:threshold}
+\end{figure}
+
+Sensitivity stays $\geq 0.94$ and F1 $\in [0.93, 0.94]$ across the entire range
+while specificity rises smoothly with the threshold: the model is robust to
+threshold choice, not balanced on a knife-edge, and the sensitivity/specificity
+trade-off is a smooth, predictable deployment knob.
+
+\subsection{Cross-Validated Model Comparison}
+\label{sec:kfold-results}
+
+Section~\ref{sec:cv-robustness} cross-validated the primary model alone. To check whether
+the single-split AUC \emph{ranking between models} also holds up, all three
+architectures were retrained on the same 5 stratified folds and evaluated on the
+same held-out test set each time.
+
+\begin{table}[h]
+\centering
+\caption{5-fold cross-validated AUC per model.}
+\label{tab:kfold-all-models}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Model & Single-split AUC & 5-fold mean AUC & Std & Range \\
+\midrule
+\textbf{EfficientNet-B0} & 0.9678 & \textbf{0.9707} & \textbf{0.0057} & [0.9623, 0.9796] \\
+ResNet-18 & 0.9594 & 0.9608 & 0.0084 & [0.9467, 0.9730] \\
+MobileNetV3-Small & 0.9743 & 0.9700 & 0.0159 & [0.9393, 0.9827] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This adds a second, independent line of evidence for the model-selection decision
+above. Under a single split, MobileNetV3-Small's AUC (0.9743) edges out
+EfficientNet-B0 (0.9678) by 0.0065, a gap already shown to be not
+statistically significant. Under cross-validation, that ordering is \textbf{not
+stable}: MobileNetV3-Small's mean AUC (0.9700) is now marginally \emph{below}
+EfficientNet-B0's (0.9707), and its \textbf{fold-to-fold standard deviation is
+2.8$\times$ larger} (0.0159 vs.\ 0.0057): one MobileNetV3-Small fold scores as
+low as 0.9393, a spread none of EfficientNet-B0's folds approach. This is
+consistent with, and strengthens, the statistical case above: not only is
+EfficientNet-B0's single-split AUC deficit against MobileNetV3-Small not
+significant, MobileNetV3-Small's own AUC is the least reproducible of the three
+across different training splits, another reason, beyond calibration and
+false-positive rate, to prefer EfficientNet-B0 as the deployment candidate.
+
+\section{Quantization Results}
+\label{sec:quantization-results}
+
+\begin{table}[h]
+\centering
+\caption{Quantization comparison (backend: qnnpack). ``Acc.\ drop'' is measured at
+a fixed 0.5 threshold; ``AUC drop'' is threshold-independent.}
+\label{tab:quantization}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Variant & Size (MB) & Size $\downarrow$ & Accuracy & Acc.\ drop & ROC-AUC & AUC drop & Latency (ms) \\
+\midrule
+FP32 (baseline) & 17.67 & --- & 0.9183 & --- & 0.9678 & --- & 133.4 \\
+INT8 dynamic & 16.69 & 5.5\% & 0.9199 & $-0.16\%$ & 0.9682 & $-0.04\%$ & 135.5 \\
+\textbf{INT8 static (PTQ)} & \textbf{5.22} & \textbf{70.5\%} & 0.8109 & 10.74\% & \textbf{0.9444} & \textbf{2.34\%} & \textbf{16.3} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{quantization_comparison}
+\caption{Size/accuracy/AUC/latency trade-off across quantization variants.}
+\label{fig:quant-comparison}
+\end{figure}
+
+\textbf{Findings.} (1)~Dynamic INT8 preserves accuracy and AUC essentially exactly
+(changes within $\pm0.2\%$) but compresses by only $\sim$6\%, because it quantizes
+only the linear head while the convolutional body (the bulk of the parameters)
+remains FP32; it also yields no latency benefit here. (2)~Static INT8 PTQ
+compresses the model by \textbf{70.5\%} (17.67~$\to$~5.22~MB) and reduces
+single-image CPU latency by roughly \textbf{8$\times$} ($\approx$133~$\to$~$\approx$16~ms), for a
+\textbf{2.34-percentage-point AUC reduction} (0.9678~$\to$~0.9444). The larger drop
+in fixed-threshold accuracy (to 0.8109) reflects a shift in probability calibration
+after quantization rather than a loss of discrimination; re-tuning the decision
+threshold recovers most of the accuracy, consistent with the comparatively small
+AUC change. Concretely, at the fixed 0.5 threshold the static-INT8 model's
+specificity falls to 0.500 (sensitivity rises to 0.997), it over-predicts
+pneumonia, while dynamic INT8 preserves the operating point (sensitivity 0.967,
+specificity 0.842). That a 0.50-vs-0.84 specificity swing coincides with only a
+2.34-point AUC change is direct evidence that quantization shifts probability
+\emph{calibration}, not class separability.
+
+\textbf{Methodological finding.} The backend-default \emph{per-tensor} static
+configuration collapsed EfficientNet-B0 to near-chance discrimination (AUC
+0.40--0.60 across calibration settings). The collapse was observed repeatedly
+across calibration runs (not a single anomaly) and is consistent with the
+documented sensitivity of depthwise-separable / squeeze-excite architectures
+(EfficientNet, MobileNet) to per-tensor activation scaling, where a single scale
+per activation tensor cannot cover the wide, channel-dependent ranges these blocks
+produce. Switching to per-channel symmetric INT8 weights with histogram activation
+observers, and calibrating on clean (non-augmented) data, recovered AUC to 0.9444.
+This observer/qconfig choice is decisive for EfficientNet-class networks and is an
+under-emphasised practical detail in applied CXR-quantization literature.
+
+\textbf{Quantization caveats.} These static-PTQ results carry standard, important
+caveats: (i)~\textbf{calibration-set dependence}: the activation ranges are
+estimated from a finite calibration set, and accuracy can vary with its size and
+representativeness; (ii)~\textbf{operator handling}: BatchNorm folding and the
+per-channel vs.\ per-tensor observer choice materially change the outcome (the
+per-tensor collapse to AUC~$\approx$~0.40 is direct evidence); (iii)~\textbf{hardware/backend
+variability}: INT8 kernels are backend-specific (\code{qnnpack} on the
+Apple/ARM host); latency and even accuracy can differ on other backends (e.g.\
+fbgemm/x86) and devices, so the reported speed-ups are indicative of, not
+identical to, on-device behaviour. Quantization-aware training would likely narrow
+the static-PTQ accuracy gap and is identified as future work
+(Section~\ref{sec:future-work}).
+
+\section{Computational Efficiency}
+\label{sec:efficiency-results}
+
+\begin{table}[h]
+\centering
+\caption{Speed and storage, measured with warm-up-corrected repeated timing.}
+\label{tab:speed-storage}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & FP32 & INT8 static (PTQ) \\
+\midrule
+Model size on disk & 17.66 MB & 5.22 MB \\
+Inference latency (mean) & 119.7 ms/image & 16.3 ms/image \\
+Inference latency (95th pct) & 120.6 ms/image & --- \\
+Throughput (batch~=~32) & 19.0 images/s & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+FP32 single-image CPU latency ($\approx$120~ms) exceeds the 100~ms reference target
+on this general-purpose CPU, but static INT8 quantization reduces it to
+$\approx$16~ms ($\sim$7--8$\times$, depending on which FP32 baseline it is compared
+against), comfortably meeting the target, precisely the deployment motivation
+for quantization.
+
+\subsection{Memory-Footprint Analysis}
+\label{sec:memory-results}
+
+Because memory, not raw compute, is typically the binding constraint on
+resource-constrained hardware, peak process resident-set size (RSS) is measured
+directly (Section~\ref{sec:memory-methodology}), never \code{tracemalloc}.
+
+\textbf{Measurement-reliability note.} An earlier version of this analysis sampled
+RSS from a background thread polling every 10~ms. Repeating that measurement
+revealed it can miss a short-lived memory spike that falls between polls: the same
+configuration, measured twice, swung from 0.2~MB to over 400~MB. The results below
+instead use the operating system's own high-water-mark counter, with each scenario
+measured 5 times in a fresh, isolated process and reported as a median with its
+full range, never a single, possibly-lucky sample.
+
+\textbf{(a) Streaming vs.\ naïve loading.} Iterating the lazy, path-based
+DataLoader for one pass over the training set peaks at a median \textbf{322.4~MB}
+(range 316.9--360.8~MB across 5 runs), whereas pre-loading the same 5,216 images
+into a single in-RAM float32 tensor peaks at a median \textbf{3,378.1~MB} (range
+3,369.1--3,385.9~MB), a \textbf{10.5$\times$ reduction}. The naïve figure is
+close to the nominal tensor size (3,140.6~MB), as expected. This lazy pipeline is
+the core enabler of operation on low-memory hardware.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{memory_footprint}
+\caption{Memory footprint: streaming vs.\ naïve loading, and per-precision runtime
+memory.}
+\label{fig:memory}
+\end{figure}
+
+\textbf{(b) Runtime memory by precision.} Each variant is built in its own fresh
+process, and the RSS high-water mark is read once right after that
+build/quantization step (the baseline) and once more after a full test-set
+inference pass; the reported number is the median inference-only \emph{increase}
+over 5 such runs.
+
+\begin{table}[h]
+\centering
+\caption{Model and runtime memory by precision (EfficientNet-B0, CPU).}
+\label{tab:memory-precision}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Variant & Weights (MB) & Median RSS increase (MB) & Range (5 runs, MB) \\
+\midrule
+FP32 & 17.67 & 1156.1 & 1150.8--1171.2 \\
+INT8 dynamic & 16.69 & 1165.7 & 1152.3--1169.8 \\
+\textbf{INT8 static (PTQ)} & \textbf{5.23} & \textbf{39.2} & 30.7--47.6 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Static INT8 quantization reduces not only the stored model (3.4$\times$) but the
+inference-time memory increase by $\approx$30$\times$ (1156.1~$\to$~39.2~MB),
+because activations as well as weights are represented in INT8, so the inference
+pass itself allocates far less; dynamic INT8 (linear-only) shows essentially
+\textbf{no} inference-time memory benefit (1156.1~$\to$~1165.7~MB), consistent with
+it quantizing only the linear head while the convolutional activations, the
+bulk of runtime memory traffic, stay FP32. Combined with the streaming loader,
+the deployed static-INT8 configuration operates within a small, predictable memory
+budget appropriate for resource-constrained healthcare settings.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{accuracy_efficiency_tradeoff}
+\caption{Accuracy--efficiency deployment frontier across all model/precision
+variants.}
+\label{fig:tradeoff}
+\end{figure}
+
+\section{Explainability}
+\label{sec:explainability-results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{efficientnet_b0_gradcam_grid}
+\caption{Grad-CAM++ overlays for correctly classified, false-positive, and
+false-negative test cases (EfficientNet-B0).}
+\label{fig:gradcam-grid}
+\end{figure}
+
+Grad-CAM++ overlays were generated for twelve test cases (four correctly
+classified, four false positives, and four false negatives) using the model's
+final convolutional stage as the target layer. Qualitatively, correctly classified
+pneumonia cases concentrate activation over opacified lung regions, while several
+false negatives correspond to subtle or peripheral findings with low predicted
+probability. These are model-derived visualisations for qualitative error analysis
+only; no radiologist-rating study was performed or simulated, and clinician
+validation is identified as future work.
+
+\section{Error Analysis}
+\label{sec:error-analysis}
+
+On the test set the model makes \textbf{51 errors out of 624 (8.2\%)}: \textbf{38
+false positives} (Normal $\to$ Pneumonia) and \textbf{13 false negatives}
+(Pneumonia $\to$ Normal). The strong sensitivity (few false negatives) is
+desirable for screening. Examining predicted probabilities, false positives have a
+mean predicted pneumonia probability of \textbf{$0.85\pm0.15$} and false negatives
+\textbf{$0.24\pm0.13$}: most errors are confident rather than borderline,
+indicating genuinely difficult or atypical radiographs rather than threshold
+ambiguity.
+
+\textbf{Statistical separation of error types.} For the false-positive and
+false-negative predicted-probability distributions, no empirical overlap was
+observed in this test set (overlap coefficient~=~0.00). This is an observation on
+a small error sample (only 51 errors), not a claim of guaranteed separation in
+general. The predicted-probability separation between the true Normal and true
+Pneumonia classes is large (Cohen's $d=3.45$). Together these suggest the two
+error modes are distinct and confident rather than a smear of borderline cases,
+consistent with the high MCC (0.825) and the threshold robustness of
+Section~\ref{sec:operating-point}.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\linewidth]{error_distribution}
+\caption{Predicted-probability distributions for correct predictions and each
+error type.}
+\label{fig:error-dist}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Per-class performance (EfficientNet-B0, test set).}
+\label{tab:per-class}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class & Precision & Recall & F1 & Support \\
+\midrule
+Normal & 0.938 & 0.838 & 0.885 & 234 \\
+Pneumonia & 0.908 & 0.967 & 0.937 & 390 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Recall for Pneumonia is the sensitivity (0.967) and recall for Normal is the
+specificity (0.838). The model is stronger on the majority (Pneumonia) class; the
+lower Normal recall reflects the false positives discussed above and the class
+imbalance.
+
+\section{Exploratory External Validation on RSNA Pneumonia Dataset}
+\label{sec:external-validation}
+
+The purpose of this experiment is \textbf{not to establish clinical validity}, but
+to evaluate whether the trained model exhibits any degree of generalisation on an
+independent external dataset (Section~\ref{sec:external-methodology}). It is
+supplementary evidence only.
+
+\begin{table}[h]
+\centering
+\caption{Zero-shot external validation on RSNA vs.\ internal Kermany performance.
+RSNA figures use the Kermany-trained checkpoint with no tuning.}
+\label{tab:rsna}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & RSNA (external, $n=12{,}024$) & Kermany (internal) \\
+\midrule
+ROC-AUC & \textbf{0.8892} (95\% CI 0.8825--0.8954) & 0.9678 (95\% CI 0.9504--0.9816) \\
+Accuracy & 0.7806 (95\% CI 0.7733--0.7887) & 0.9183 \\
+Sensitivity & 0.9553 & 0.9667 \\
+Specificity & 0.6060 & 0.8376 \\
+F1 & 0.8132 & 0.9366 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+\includegraphics[width=\linewidth]{rsna_external_roc_curve}
+\caption{ROC curve on RSNA.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+\includegraphics[width=\linewidth]{rsna_external_confusion_matrix}
+\caption{Confusion matrix on RSNA.}
+\end{subfigure}
+\caption{Zero-shot performance on the external RSNA dataset.}
+\label{fig:rsna}
+\end{figure}
+
+\textbf{Interpretation.} Under a substantial domain shift (pediatric $\to$ adult;
+different institutions and scanners), performance drops as expected, and crucially
+\textbf{the two error axes do not transfer equally: sensitivity transfers far
+better than specificity} (sensitivity 0.955 vs.\ internal 0.967, but specificity
+falls to 0.606 from 0.838). The model still detects most pneumonia but produces
+substantially more false positives on adult normal radiographs, a real
+specificity degradation, not a benign result. The $\sim$0.08 AUC reduction
+(0.968~$\to$~0.889) is the expected consequence of domain shift and is reported
+as-is; no attempt was made to optimise the external score. Part of the specificity
+loss is a \textbf{calibration} effect rather than lost ranking ability:
+calibration degrades sharply off-distribution (ECE 0.035~$\to$~0.119, slope
+0.99~$\to$~0.79), and a threshold of 0.927 computed on RSNA \emph{for context only
+and not applied} would rebalance to sensitivity 0.879 / specificity 0.826,
+i.e.\ deployment on a new population would require re-calibration and threshold
+re-selection. The overall pattern is clear: domain shift degrades
+decision-boundary calibration more than it degrades feature separability: the
+model still \emph{ranks} cases well (AUC~0.889), but the probability scale and the
+fixed operating point transfer poorly. This exploratory result provides initial,
+supplementary evidence that the model generalises to an independent dataset;
+rigorous external and clinical validation remain future work
+(Section~\ref{sec:future-work}).
+
+\section{Key Findings (Chapter Summary)}
+
+\begin{enumerate}
+\item \textbf{The best model is not the highest-AUC model.} The three
+  architectures are statistically indistinguishable on AUC (DeLong,
+  Section~\ref{sec:pairwise-comparison-results}); EfficientNet-B0 is selected a priori
+  (Section~\ref{sec:model-selection-criterion}) for its significantly fewer false
+  positives (McNemar $p<0.01$) and best calibration (slope 0.987), a finding
+  reinforced, not merely repeated, by cross-validation
+  (Section~\ref{sec:kfold-results}).
+\item \textbf{Quantization's cost is a calibration shift, not lost
+  separability.} Static INT8 keeps discrimination (AUC $-$2.3~pt) while the
+  fixed-threshold operating point moves; per-channel quantization is required
+  (per-tensor collapses).
+\item \textbf{Memory is the deployment bottleneck that is actually solved.}
+  Static INT8 $\to$ 5.22~MB and a $\approx$39~MB inference-time memory increase
+  (median of 5 isolated runs); the streaming loader uses $\approx$10.5$\times$
+  less RAM than naïve loading.
+\item \textbf{External generalisation is partial and calibration-limited.} On
+  RSNA, sensitivity transfers (0.955) but specificity and calibration degrade
+  under domain shift: discrimination survives, the probability scale does not.
+\end{enumerate}
+
+% =============================================================================
+\clearpage
+\chapter{Discussion}
+\label{ch:discussion}
+
+\section{Summary of Key Findings}
+
+A unified framework integrating a lightweight backbone, integrated explainability,
+and post-training quantization can deliver strong, well-calibrated pneumonia
+screening within tight resource budgets, when each axis is measured rigorously.
+Concretely: EfficientNet-B0 attains test AUC 0.9678 (95\% CI 0.9504--0.9816) with
+the best precision/specificity balance among the evaluated models, corroborated by
+5-fold cross-validation (mean AUC 0.9707); static INT8 quantization yields a
+70.5\% smaller, $\sim$8$\times$ faster model for a 2.3-point AUC cost; and the
+data-integrity tooling removed real train$\leftrightarrow$validation leakage
+before it could bias model selection.
+
+\section{Clinical Implications}
+
+The framework is positioned as a \textbf{screening / decision-support} tool, not
+a standalone diagnostic. Its probability outputs and Grad-CAM++ overlays enable a
+human-in-the-loop workflow in which low-confidence or flagged cases are routed to
+expert review. The operating point is a deployment parameter: the default
+threshold favours sensitivity (suited to screening), while the Youden-optimal
+threshold gives a balanced sensitivity/specificity profile that meets a 0.90
+specificity requirement.
+
+\section{Limitations}
+\label{sec:limitations}
+
+These limitations are stated explicitly and are not hidden:
+
+\begin{enumerate}
+\item \textbf{Single-dataset evaluation.} All data come from the
+  single-institution Kermany pediatric cohort; results may not transfer to other
+  scanners, protocols, age groups, or hospitals.
+\item \textbf{Limited external validation.} The model was evaluated zero-shot on a
+  single independent dataset (RSNA, Section~\ref{sec:external-validation}) as an
+  exploratory probe with a simple label mapping; it has not been validated on
+  further datasets (e.g.\ NIH ChestX-ray14, CheXpert), nor with
+  patient-level/multi-centre protocols or a clinical reader study.
+\item \textbf{No clinical / reader-study validation.} No prospective study or
+  radiologist reader study was conducted. Grad-CAM++ outputs are model-derived and
+  were \textbf{not} validated against expert annotations; no trust or alignment
+  scores are claimed or simulated.
+\item \textbf{No edge-hardware validation.} Efficiency was measured on a
+  general-purpose CPU as an edge proxy; latency, memory, energy, and thermal
+  behaviour on actual Raspberry Pi / Jetson hardware were not measured.
+\item \textbf{Dataset bias and imbalance.} The cohort is pediatric and
+  pneumonia-heavy ($\sim$73\%); subgroup performance (age, sex, ethnicity,
+  comorbidity) was not assessed.
+\item \textbf{Static-quantization calibration sensitivity.} Static PTQ accuracy
+  depends on the observer/qconfig and calibration data; the reported recipe is
+  robust on this platform but is backend-dependent.
+\item \textbf{Cross-validation scope.} The 5-fold protocol assigns folds at the
+  image level, not a verified patient level (patient identifiers are not reliably
+  recoverable from the dataset's filenames), and only a single cross-validation
+  seed was used; a multi-seed $\times$ multi-fold study remains future work.
+\end{enumerate}
+
+\section{Comparison with Prior Work}
+\label{sec:comparison-prior-work}
+
+\begin{table}[h]
+\centering
+\caption{Qualitative positioning. ROC-AUC values are intentionally omitted from
+cross-study comparison because they are reported on different datasets and splits
+and are therefore not directly comparable.}
+\label{tab:litreview-position}
+\begin{tabular}{@{}p{2.6cm}p{2.6cm}p{1.3cm}p{2.4cm}p{2.2cm}p{1.6cm}@{}}
+\toprule
+Study & Model & Params & Explainability & Quantization & Edge focus \\
+\midrule
+Rajpurkar et al.\ \cite{rajpurkar2017} & CheXNet (DenseNet-121) & $\sim$28~M & No & No & No \\
+Wang et al.\ \cite{wang2022lightweight} & EfficientNet-B0 & $\sim$5.3~M & Post-hoc Grad-CAM & No & Partial \\
+Benmalek et al.\ \cite{benmalek2025} & 5 lightweight CNNs & $\sim$1--11~M & No & TensorRT (uncompared) & Yes (Jetson) \\
+PneuNet \cite{pneunet2026} & Custom lightweight CNN & $<$5~M & No & No & Partial \\
+Nettur et al.\ \cite{nettur2025} & MobileNetV2 + NASNetMobile ensemble & 2 networks & No & No & No \\
+\textbf{This work} & \textbf{EfficientNet-B0 (+ResNet-18, MobileNetV3-Small)} & \textbf{4.34~M} & \textbf{Integrated Grad-CAM++} & \textbf{Dynamic + static INT8} & \textbf{Yes (size/latency/RSS)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This work's distinguishing features are the \emph{combination} of integrated
+explainability, a real dynamic-versus-static quantization study, correct
+efficiency benchmarking (including memory), 5-fold cross-validation, and a
+reproducible, integrity-checked pipeline, rather than any single record metric.
+The closest prior study, Benmalek et al.\ \cite{benmalek2025}, shares the backbone
+set and edge motivation and additionally provides on-device (Jetson) timing that
+this work approximates with a CPU proxy; conversely, the present study adds the
+data-leakage control, confidence intervals, quantization-scheme comparison,
+explainability, memory analysis, and cross-validation that it does not report.
+The two are therefore complementary, and on-device benchmarking is the natural
+next step (Section~\ref{sec:future-work}).
+
+\subsection{Comparative Analysis Across Settings}
+
+Pulling the results together, four comparisons frame what was actually achieved:
+
+\begin{enumerate}
+\item \textbf{Model vs.\ model (statistical).} All three backbones are
+  statistically comparable on discrimination: the EfficientNet-B0-vs-MobileNetV3-Small
+  $\Delta$AUC 95\% CI spans zero, so the apparent 0.007 AUC gap is sampling noise,
+  confirmed, not merely assumed, by cross-validation. The decisive,
+  significant differences are in the operating point: EfficientNet-B0 halves
+  the false positives of either baseline and is the best-calibrated model.
+  Conclusion: for screening, calibration and specificity, not a fractional AUC,
+  should drive the choice.
+\item \textbf{Cross-precision (FP32 $\to$ INT8).} Dynamic INT8 is ``free'' but
+  barely compresses ($\sim$6\%) and gives no inference-time memory benefit; static
+  INT8 is the deployment lever ($-70.5\%$ size, $\sim$30$\times$ lower
+  inference-time memory increase, $\sim$8$\times$ faster) at a 2.3-point AUC cost.
+  The fixed-threshold specificity collapse ($0.84\to0.50$) with near-unchanged AUC
+  shows the cost is re-calibratable, not lost separability.
+\item \textbf{Cross-dataset (internal $\to$ external).} Generalisation to RSNA is
+  reasonable on discrimination (AUC $0.968\to0.889$) and sensitivity is largely
+  retained ($0.967\to0.955$), but calibration degrades sharply (ECE
+  $0.035\to0.119$, Brier $0.063\to0.173$): under domain shift the \emph{ranking}
+  of cases survives better than the \emph{probabilities}, which is exactly why a
+  fixed threshold transfers poorly and why deployment would require
+  re-calibration.
+\item \textbf{Vs.\ literature.} Our internal F1 (0.937) and AUC (0.968) are in
+  line with recent lightweight CXR work (Benmalek et al.\ 2025: EfficientNet-B0
+  F1 0.951; PneuNet 2026), confirming the model is competitive; this
+  work's distinguishing value is the \emph{rigour around} the model (leakage
+  control, statistical comparison, calibration, cross-validation, honest
+  quantization and memory accounting, external validation), not a record metric.
+\end{enumerate}
+
+\section{Ethical Considerations}
+
+\textbf{Bias and fairness.} The pediatric, single-source cohort may not
+generalise; subgroup evaluation and, if needed, fairness-aware training are
+future work. \textbf{Clinical responsibility.} The system is decision support,
+not a diagnostic device; uncertainty (probability) and explanation (Grad-CAM++)
+outputs are provided to support oversight and discourage over-reliance.
+\textbf{Data privacy.} Only publicly available, de-identified data were used; any
+clinical deployment must comply with applicable regulation (e.g.\ HIPAA, GDPR).
+
+% =============================================================================
+\clearpage
+\chapter{Conclusion and Future Work}
+\label{ch:conclusion}
+
+\section{Conclusion}
+
+This thesis presents a memory-efficient and explainable deep-learning framework
+for pneumonia detection from chest X-rays, built around a quantized
+EfficientNet-B0 and evaluated with deliberate measurement rigour. On the held-out
+Kermany test set the model achieves ROC-AUC 0.9678 (95\% CI 0.9504--0.9816),
+sensitivity 0.9667, and the best precision/specificity balance among three
+architectures trained under an identical pipeline, a result corroborated, not
+merely asserted, by 5-fold cross-validation across all three architectures
+(mean AUC 0.9707 for EfficientNet-B0). Static INT8 quantization produces a
+5.22~MB ($-70.5\%$) model with $\sim$8$\times$ faster CPU inference and
+$\approx$30$\times$ lower inference-time memory increase (1156.1~$\to$~39.2~MB)
+for a 2.3-point AUC cost; together with a lazy streaming data pipeline that uses
+$\approx$10.5$\times$ less RAM than naïve full-dataset loading, the system
+operates within a small, predictable memory budget. An exploratory zero-shot test
+on the independent RSNA dataset (AUC 0.889) gives initial evidence of external
+generalisation under domain shift. Grad-CAM++ provides prediction-level visual
+explanations. Crucially, the accompanying pipeline detected and removed real
+train$\leftrightarrow$validation data leakage, benchmarks efficiency correctly,
+and produces every result through a reproducible pipeline with no manual
+post-processing or hand-edited metrics, making the findings defensible and
+reproducible. The central lesson generalises beyond this one model: once a
+lightweight architecture's discrimination is adequate, the decisive levers for
+trustworthy deployment are \textbf{calibration, operating-point behaviour, and
+memory}, not a further fraction of a point of AUC.
+
+\section{Future Work}
+\label{sec:future-work}
+
+\begin{enumerate}
+\item \textbf{External validation} on NIH ChestX-ray14 and CheXpert to quantify
+  domain shift and generalisation at greater scale.
+\item \textbf{Clinician reader study} (IRB-approved) to validate Grad-CAM++
+  explanations against expert annotations.
+\item \textbf{Edge-hardware deployment} on Raspberry Pi 4 / Jetson Nano to
+  measure real latency, memory, energy, and thermal behaviour.
+\item \textbf{TinyML optimisation}: quantization-aware training (to close the
+  static-PTQ gap), structured pruning, and knowledge distillation.
+\item \textbf{Federated learning} across institutions to improve generalisation
+  while preserving privacy.
+\item \textbf{Multi-disease extension} from binary pneumonia detection to
+  calibrated, explainable multi-label thoracic-disease classification.
+\item \textbf{Multi-seed $\times$ multi-fold cross-validation} and
+  patient-level fold assignment, extending the current single-seed, image-level
+  5-fold protocol.
+\end{enumerate}
+
+These directions extend naturally into a doctoral research programme on
+trustworthy, resource-efficient medical AI.
+
+\section{Final Remarks}
+
+High diagnostic value need not require high-resource infrastructure, but the
+claim must be earned through honest measurement. By releasing a fully
+reproducible, integrity-checked pipeline that refuses to fabricate results, this
+work aims to support the responsible translation of medical AI to underserved
+settings.
+
+% =============================================================================
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{walker2013} Walker CLF, et al. Global burden of childhood pneumonia and diarrhoea. \textit{Lancet}. 2013;381(9875):1405--1416.
+\bibitem{who2022} World Health Organization. Pneumonia in children. Fact sheet. 2022.
+\bibitem{callahan2021} Callahan A, et al. Artificial intelligence in global health: defining a collective path forward. \textit{NPJ Digit Med}. 2021;4:34.
+\bibitem{rajpurkar2017} Rajpurkar P, et al. CheXNet: Radiologist-Level Pneumonia Detection on Chest X-Rays with Deep Learning. \textit{arXiv:1711.05225}. 2017.
+\bibitem{topol2019} Topol EJ. High-performance medicine: the convergence of human and artificial intelligence. \textit{Nat Med}. 2019;25(1):44--56.
+\bibitem{esteva2019} Esteva A, et al. A guide to deep learning in healthcare. \textit{Nat Med}. 2019;25(1):24--29.
+\bibitem{amann2020} Amann J, et al. Explainability for artificial intelligence in healthcare: a multidisciplinary perspective. \textit{BMC Med Inform Decis Mak}. 2020;20:310.
+\bibitem{deng2009} Deng J, et al. ImageNet: A large-scale hierarchical image database. \textit{CVPR}. 2009.
+\bibitem{wang2017chestxray8} Wang X, et al. ChestX-ray8: Hospital-scale Chest X-ray Database and Benchmarks. \textit{CVPR}. 2017.
+\bibitem{irvin2019chexpert} Irvin J, et al. CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison. \textit{AAAI}. 2019.
+\bibitem{chaves2023} Chaves J, et al. Self-supervised learning for medical image analysis: a review. \textit{Med Image Anal}. 2023;84:102714.
+\bibitem{sandler2018mobilenetv2} Sandler M, et al. MobileNetV2: Inverted Residuals and Linear Bottlenecks. \textit{CVPR}. 2018.
+\bibitem{tan2019efficientnet} Tan M, Le Q. EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks. \textit{ICML}. 2019.
+\bibitem{wang2022lightweight} Wang G, et al. Lightweight Deep Learning for Pneumonia Detection on Chest X-rays. \textit{IEEE JBHI}. 2022;26(5):2105--2114.
+\bibitem{zhou2016cam} Zhou B, et al. Learning Deep Features for Discriminative Localization. \textit{CVPR}. 2016.
+\bibitem{selvaraju2017gradcam} Selvaraju RR, et al. Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization. \textit{ICCV}. 2017.
+\bibitem{chattopadhay2018gradcampp} Chattopadhay A, et al. Grad-CAM++: Generalized Gradient-based Visual Explanations. \textit{WACV}. 2018.
+\bibitem{saporta2022saliency} Saporta A, et al. Benchmarking saliency methods for chest X-ray interpretation. \textit{Nat Mach Intell}. 2022;4:867--878.
+\bibitem{tonekaboni2021} Tonekaboni S, et al. What Clinicians Want: Contextualizing Explainable Machine Learning for Clinical End Users. \textit{arXiv:2108.04838}. 2021.
+\bibitem{jacob2018quantization} Jacob B, et al. Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference. \textit{CVPR}. 2018.
+\bibitem{david2021tflite} David R, et al. TensorFlow Lite Micro: Embedded Machine Learning for TinyML Systems. \textit{MLSys}. 2021.
+\bibitem{kermany2018} Kermany DS, et al. Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning. \textit{Cell}. 2018;172(5):1122--1131.e9.
+\bibitem{pepe2003} Pepe MS. \textit{The Statistical Evaluation of Medical Tests for Classification and Prediction}. Oxford University Press; 2003.
+\bibitem{efron1993bootstrap} Efron B, Tibshirani RJ. \textit{An Introduction to the Bootstrap}. Chapman \& Hall; 1993.
+\bibitem{delong1988} DeLong ER, DeLong DM, Clarke-Pearson DL. Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach. \textit{Biometrics}. 1988;44(3):837--845.
+\bibitem{mcnemar1947} McNemar Q. Note on the sampling error of the difference between correlated proportions or percentages. \textit{Psychometrika}. 1947;12(2):153--157.
+\bibitem{benmalek2025} Benmalek E, Rhalem W, Jbabi A, et al. Edge-based real-time diagnosis of pediatric pneumonia using lightweight CNNs and chest X-rays. \textit{Research on Biomedical Engineering}. 2025;41:Art.~60. doi:10.1007/s42600-025-00437-z.
+\bibitem{pneunet2026} Saranyaraj D, Shrinaath V, Nayak A, Vishal R. PneuNet: a lightweight convolutional neural network with multiscale feature fusion for automated pneumonia detection from chest X-rays. \textit{Frontiers in Medicine}. 2026.
+\bibitem{nettur2025} Nettur SB, Karpurapu S, Nettur U, et al. Lightweight Weighted Average Ensemble Model for Pneumonia Detection in Chest X-Ray Images. \textit{arXiv:2501.16249}. 2025.
+
+\end{thebibliography}
+\addcontentsline{toc}{chapter}{References}
+
+% =============================================================================
+\appendix
+\clearpage
+\chapter{Reproducibility Manifest}
+
+\begin{footnotesize}
+\begin{verbatim}
+make setup          # create environment, install pinned deps
+make validate-data  # class balance, duplicate + leakage check
+make reproduce      # validate -> train (x3) -> evaluate ->
+                     #   benchmark -> quantize -> explain ->
+                     #   memory -> stats -> tradeoff -> report
+                     #   -> render
+make kfold          # 5-fold CV on primary model (~2-3h per
+                     #   architecture; run per-config for the
+                     #   two baselines)
+make verify-numbers # assert every headline number matches
+                     #   results/metrics/*.json
+\end{verbatim}
+\end{footnotesize}
+
+Each training run writes a \code{metadata.json} manifest recording timestamp, git
+commit, seed, library versions, full configuration, dataset statistics, and best
+epoch. Seeds are fixed (seed~=~42) and data loading is deterministic. Minor
+numeric differences may arise across hardware/driver/library versions; the
+manifest records the exact environment of each run. The committed run used
+EfficientNet-B0 best epoch 11 (validation AUC 0.9961; early-stopped at epoch 18),
+ResNet-18 best epoch 6, and MobileNetV3-Small best epoch 7.
+
+\clearpage
+\chapter{Repository Structure}
+
+\begin{footnotesize}
+\begin{verbatim}
+pneumonia-edge-xai/
+|-- configs/      # base + per-model YAML
+|-- src/          # config, dataset, transforms, models,
+|                 #   metrics, train, evaluate, inference,
+|                 #   quantize, benchmarking, memory_profile,
+|                 #   memory_worker, explainability,
+|                 #   visualization, statistical_analysis,
+|                 #   reporting
+|-- scripts/      # run_kfold_cv.py, render_report.py,
+|                 #   verify_thesis_numbers.py, ...
+|-- tests/        # 40 unit + integration tests, 9 modules
+|-- results/      # figures, tables, metrics (JSON), gradcam
+|-- reports/      # thesis, limitations, future work,
+|                 #   literature comparison
+|-- paper_assets/ # this document, IEEE paper skeleton
+`-- models/       # checkpoints, weights, ONNX (not in git)
+\end{verbatim}
+\end{footnotesize}
+
+\clearpage
+\chapter{Ethics Statement}
+
+All experiments used the publicly available, de-identified Kermany chest X-ray
+dataset \cite{kermany2018} and the publicly available, expert-adjudicated RSNA
+Pneumonia Detection Challenge dataset for exploratory external validation. This
+software is a research artefact and \textbf{not} a medical device; it is not
+approved for standalone diagnostic use. Clinical deployment would require
+regulatory approval, prospective validation, and integration with clinical
+workflows under appropriate oversight. Subgroup fairness evaluation is identified
+as future work.
+
+\clearpage
+\chapter{Statistical Formulas Reference}
+
+For convenient reference, this appendix collects the formulas used throughout
+Chapter~\ref{ch:methodology} and Chapter~\ref{ch:results}.
+
+\begin{align*}
+\text{Sensitivity} &= \frac{TP}{TP+FN} \\
+\text{Specificity} &= \frac{TN}{TN+FP} \\
+\text{Precision} &= \frac{TP}{TP+FP} \\
+F_1 &= \frac{2\,\text{Precision}\cdot\text{Recall}}{\text{Precision}+\text{Recall}} \\
+\text{Balanced Acc.} &= \tfrac{1}{2}(\text{Sens}+\text{Spec}) \\
+\text{MCC} &= \frac{TP\cdot TN - FP\cdot FN}{\sqrt{(TP{+}FP)(TP{+}FN)(TN{+}FP)(TN{+}FN)}} \\
+J_{\text{Youden}} &= \text{Sens} + \text{Spec} - 1 \\
+\text{Brier} &= \tfrac{1}{n}\textstyle\sum_i (p_i - y_i)^2 \\
+\text{ECE} &= \textstyle\sum_{b=1}^{10}\tfrac{n_b}{n}\left|\text{acc}(b)-\text{conf}(b)\right| \\
+\text{Cohen's } d &= \frac{\bar a - \bar b}{s_{\text{pooled}}}
+\end{align*}
+
+\end{document}
