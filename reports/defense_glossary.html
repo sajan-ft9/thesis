@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thesis Defense Glossary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600;700&display=swap">
+<style>
+/* Layout: sticky slide index on the left, one long study column on the right, one block per slide, in deck order. */
+:root{
+  --bg:#F2F5F8; --surface:#FFFFFF; --ink:#14213D; --muted:#4D5B76; --line:#D3DBE6;
+  --accent:#0B6E6A; --accent-soft:#DCEFED; --warm:#A63B08; --warm-soft:#FBE8DC;
+  --font-display:'Source Serif 4', Georgia, serif;
+  --font-body:'IBM Plex Sans', system-ui, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1525; --surface:#161F35; --ink:#E7ECF6; --muted:#A5B2CB; --line:#2A3654;
+    --accent:#5EC8C0; --accent-soft:#143339; --warm:#F5A074; --warm-soft:#3A2519; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1525; --surface:#161F35; --ink:#E7ECF6; --muted:#A5B2CB; --line:#2A3654;
+  --accent:#5EC8C0; --accent-soft:#143339; --warm:#F5A074; --warm-soft:#3A2519; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;padding-inline:16px;padding-block:24px}
+a{color:var(--accent)}
+.shell{max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media (min-width:960px){.shell{grid-template-columns:270px minmax(0,1fr);gap:40px}}
+header.top{grid-column:1/-1;display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--font-display);font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0;text-wrap:balance}
+.lede{margin:0;max-width:68ch;color:var(--muted)}
+nav.index{min-width:0}
+nav.index details{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+nav.index summary{padding:12px 14px;font-weight:600;cursor:pointer}
+@media (min-width:960px){
+  nav.index{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto}
+  nav.index summary{display:none}
+}
+nav.index ol{list-style:none;margin:0;padding:6px 8px 10px;display:flex;flex-direction:column}
+nav.index a{display:flex;gap:10px;padding:4px 8px;border-radius:6px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.35}
+nav.index a:hover,nav.index a:focus-visible{background:var(--accent-soft)}
+nav.index .n{min-width:2ch;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.index .grp{padding:10px 8px 2px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+main{min-width:0;display:flex;flex-direction:column;gap:28px}
+.howto{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.howto h2,.partline,.az h2{font-family:var(--font-display);margin:0}
+.howto h2{font-size:24px}
+.howto ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.eg{margin:0;padding:12px 14px;background:var(--accent-soft);border-radius:8px}
+.search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search input{flex:1 1 260px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.search input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.count{color:var(--muted);font-size:14px}
+.partline{font-size:15px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);padding-top:12px;border-top:2px solid var(--accent)}
+article.slide{display:flex;flex-direction:column;gap:14px;padding-block:20px;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+article.slide header{display:flex;gap:14px;align-items:center}
+.pg{flex:none;min-width:3.2ch;padding:4px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+article.slide h3{margin:0;font-family:var(--font-display);font-size:clamp(21px,3vw,27px);line-height:1.2;text-wrap:balance}
+.lab{font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
+.plain{margin:0;max-width:72ch}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media (min-width:760px){dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+dl>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+dt{font-weight:600;margin:0 0 2px}
+dd{margin:0;font-size:15.5px;color:var(--ink)}
+.th{display:block;margin-top:6px;font-size:14.5px;color:var(--muted)}
+.th b{color:var(--accent);font-weight:600}
+.qa{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.qa li{border-left:3px solid var(--warm);padding:4px 0 4px 14px;max-width:76ch}
+.q{font-weight:600}
+.q::before{content:"They ask: ";color:var(--warm)}
+.a{display:block;margin-top:2px}
+.a::before{content:"You say: ";font-weight:600;color:var(--accent)}
+.az{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.az h2{font-size:26px}
+.az ul{list-style:none;margin:0;padding:0;columns:2 280px;column-gap:28px}
+.az li{break-inside:avoid;padding:4px 0;font-size:15px}
+.az .pp{color:var(--muted);font-variant-numeric:tabular-nums}
+.az .pp a{color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+
+</head>
+<body>
+<div class="shell">
+<header class="top">
+  <h1>Thesis Defense Glossary</h1>
+  <p class="lede">One block for each of the 67 slides, in the same order and with the same page numbers as the deck. Each block says what the slide shows, explains its words the way you would to a ten-year-old, and gives you a ready answer for the questions people are likely to ask about it.</p>
+</header>
+
+<nav class="index" aria-label="Slide index">
+  <details id="navdet" open>
+    <summary>Jump to a slide</summary>
+    <ol id="navlist"></ol>
+  </details>
+</nav>
+
+<main>
+  <section class="howto" aria-labelledby="howh">
+    <h2 id="howh">How to answer a question about a word</h2>
+    <ol>
+      <li><b>Say it like a child would understand.</b> One short sentence with an everyday picture.</li>
+      <li><b>Tie it to your own thesis.</b> Give the number or the step where you used it.</li>
+      <li><b>Say why it matters.</b> What would go wrong without it?</li>
+      <li><b>Say its limit.</b> One honest sentence about what it does not prove. Committees trust people who say this first.</li>
+      <li><b>If you blank, rebuild it from the slide.</b> Read the title, point at the numbers, and explain what you see. You do not need the textbook name to explain the idea.</li>
+    </ol>
+    <p class="eg"><b>Example, for “What is AUC?”</b> “Imagine I pick one sick X-ray and one healthy X-ray at random. AUC is how often my model gives the sick one the higher score. Mine is 0.97, so it almost always ranks them right. It does not tell you where to draw the line, so I also report sensitivity and specificity.”</p>
+  </section>
+
+  <div class="search">
+    <input id="q" type="search" placeholder="Search a word or slide, for example “threshold” or “fold”" aria-label="Search the glossary" autocomplete="off">
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+
+  <div id="slides"></div>
+
+  <section class="az" id="az" aria-labelledby="azh">
+    <h2 id="azh">Every word, A to Z</h2>
+    <p class="lede">The slide numbers after each word show where it appears.</p>
+    <ul id="azlist"></ul>
+  </section>
+</main>
+</div>
+
+<script>
+/*DATA*/
+var D={
+cnn:["CNN (convolutional neural network)","A computer program that learns to look at pictures. It slides small ‘magnifying windows’ over the picture to spot edges first, then shapes, then whole objects.","All three of my models are CNNs."],
+deeplearning:["Deep learning","Teaching a computer by showing it thousands of examples instead of writing rules. Like learning to spot a cat by seeing many cats, not by reading a definition.","I showed it thousands of labelled X-rays."],
+pneumonia:["Pneumonia","A lung infection. The tiny air sacs in the lungs fill with fluid or pus, so breathing gets hard.","It is the thing my model tries to spot."],
+chestxray:["Chest X-ray (CXR)","A picture of the inside of the chest, taken with a small dose of X-rays. Healthy lungs look dark and clear. Infected parts look whiter and cloudier.","Every image in my data is one."],
+radiologist:["Radiologist","A doctor whose job is to read X-rays and scans.","There are few of them in poor regions, which is why a helper tool is useful."],
+lmic:["Low- and middle-income countries (LMICs)","Countries with less money for hospitals, machines and specialist doctors.","The pneumonia problem is biggest there, and so is the shortage of radiologists."],
+screening:["Screening","A quick first check on many people to find who needs a closer look. Like a teacher glancing over everyone’s homework to pick out the ones to read carefully.","My tool is meant for screening, not for the final diagnosis."],
+deploy:["Deploy / deployable","To put something into real use. A deployable model is small and fast enough to run on the machines people actually have.","The whole thesis is about making the model deployable."],
+memeff:["Memory-efficient","Uses very little of the computer’s working space. Like packing a small bag instead of a huge suitcase.","Shown by the 5.22 MB model and the low memory growth."],
+explainable:["Explainable AI (XAI)","A computer that can show why it gave its answer, like a student who shows their working instead of only writing the answer.","I use Grad-CAM++ heatmaps for this."],
+blackbox:["Black box","A machine you can see the answer from, but not the reasoning inside. Like a magic hat: a rabbit comes out and you do not know how.","Deep networks are black boxes, which makes doctors slow to trust them."],
+parameters:["Parameters","The numbers inside a model that it learns, like the dials on a huge radio. More dials means a bigger, heavier model.","EfficientNet-B0 has 4.34 million, ResNet-18 has 11.31 million, MobileNetV3-Small has 1.08 million."],
+ram:["RAM (memory)","The computer’s short-term working space, like the desk you spread homework on. A small desk means you cannot lay out much at once.","Small machines have little RAM, so memory is a main limit."],
+edge:["Edge device","A small computer that works right where the data is, such as a Raspberry Pi in a clinic, instead of a big computer far away.","I could not test on one. I used a normal CPU as a stand-in."],
+edgeproxy:["Proxy (stand-in)","Something you measure because you cannot measure the real thing. Like testing a bike on a treadmill because the road is closed.","My CPU timings stand in for real edge hardware. I say so as a limitation."],
+densenet:["DenseNet","A very deep type of network where every layer talks to many earlier layers. CheXNet is built on a 121-layer one.","It is accurate but heavy."],
+chexnet:["CheXNet","A famous 2017 model from Stanford that read chest X-rays at about a specialist’s level. It is large, 121 layers.","I use it as the example of ‘accurate but too heavy’."],
+researchgap:["Research gap","The thing nobody has done properly yet. Like noticing every shop sells shoes but nobody sells laces.","Mine: nobody had combined leakage checks, intervals, quantization comparison, memory and explanations in one rerunnable study."],
+objective:["Objective","A goal you set at the start that you can later check off or fail.","I set four, such as AUC of 0.95 or higher."],
+rq:["Research question (RQ)","The exact question your study sets out to answer.","I have four: performance, efficiency, explainability, reproducibility."],
+scope:["Scope / delimitation","The fence around your project that says what is in and what is deliberately out.","For example, I did not test on a Raspberry Pi."],
+methodology:["Methodology","The ‘how’ of the project: exactly what you did, step by step, so someone else could repeat it.","Part 2 of the talk."],
+baseline:["Baseline","A simple or standard thing you compare against, so you can tell whether your idea is actually better.","ResNet-18 and MobileNetV3-Small are baselines for EfficientNet-B0."],
+architecture:["Architecture","The design of a network, like the blueprint of a building: how many layers and how they connect.","ResNet-18, MobileNetV3-Small and EfficientNet-B0 are three architectures."],
+efficientnet:["EfficientNet-B0","A small, clever network that gets good accuracy with few parameters because it is scaled up in a balanced way.","My chosen model: 4.34 M parameters, 17.66 MB."],
+resnet:["ResNet-18","A classic network with 18 layers and ‘shortcut’ links that help it learn. The biggest of my three.","11.31 M parameters, 45.32 MB."],
+mobilenet:["MobileNetV3-Small","A very small network designed for phones. It uses cheaper building blocks to save space and power.","1.08 M parameters, 4.44 MB. The smallest of my three."],
+backbone:["Backbone","The main part of a network that does the heavy looking, like the engine of a car. You attach a small custom end to it for your task.","The three models differ only in backbone."],
+head:["Head","The small last part of the network that turns what the backbone saw into the final answer.","Mine ends in one number: the chance of pneumonia."],
+pretrained:["Pretrained / ImageNet","The backbone has already learned to see by looking at millions of ordinary photos (ImageNet). It starts as a good looker, not a newborn.","I started from ImageNet-pretrained weights."],
+transfer:["Transfer learning, freezing, fine-tuning","Borrowing what the model already knows. First you freeze the old part (do not change it) and train only the new head. Later you unfreeze everything and nudge it gently.","Head first, then everything at a lower learning rate."],
+batchnorm:["Batch normalization","A tidy-up step that keeps the numbers flowing through the network at a sensible size, which makes learning steadier.","It is the first layer of my head."],
+dropout:["Dropout","During training you randomly switch off some connections. This stops the model from leaning on one trick and memorizing.","0.3 and 0.2 in my head."],
+logit:["Logit and sigmoid","The model first makes one raw score (the logit). The sigmoid squeezes it into a number between 0 and 1 that we read as a probability.","Close to 1 means ‘probably pneumonia’."],
+bce:["Binary cross-entropy (loss)","A score for how wrong the model is on yes/no questions. Training tries to make it small.","It is my loss."],
+loss:["Loss","A number that says how wrong the model is right now. Learning means making it go down.","I use binary cross-entropy."],
+labelsmooth:["Label smoothing","Telling the model ‘nothing is 100% certain’. Instead of the answer being exactly 1 or 0, it is a hair away from that. This stops over-confidence.","0.05 in my training."],
+adamw:["AdamW (optimizer)","The rule that decides how to adjust the dials after each mistake. Like a coach who tweaks your technique after every attempt.","Weight decay 1e-4."],
+lr:["Learning rate","How big a step the model takes when it adjusts. Too big and it overshoots, too small and it crawls.","3e-4 for the head, 3e-5 after unfreezing."],
+warmcos:["Warm-up and cosine schedule","Start with tiny steps (warm-up), then gradually make the steps smaller along a smooth curve (cosine), like slowing down as you reach the finish line.","3 warm-up epochs, then cosine."],
+clipping:["Gradient clipping","A safety limit on how big one adjustment can be, so a single odd batch cannot throw the model off.","Limit of 1.0."],
+batch:["Batch","A small handful of images looked at together before adjusting. You do not read the whole library in one go.","32 images per batch."],
+epoch:["Epoch","One complete pass through all the training pictures, like reading the whole textbook once.","Up to 20 epochs, with early stopping."],
+earlystop:["Early stopping","Stop training when the model stops getting better on the validation set. Like stopping revision once your practice scores stop improving.","Patience of 7 epochs."],
+bestepoch:["Best epoch","The round of training where the model scored best on validation. We keep that version.","It ranged from 3 to 19 across my 18 runs."],
+seed:["Seed","A starting number for the computer’s ‘random’ choices. Same seed means same ‘random’ result every time, so others can repeat it.","42."],
+overfit:["Overfitting / regularization","When a model memorizes the practice questions instead of learning the idea, so it fails on new ones. Regularization is anything that discourages that.","Augmentation, dropout and label smoothing all help."],
+augmentation:["Data augmentation","Making extra training examples by lightly changing pictures, such as flipping or tilting them. The model learns that a lung is still a lung when tilted.","Flip, small rotation, brightness and contrast jitter. Only on training images."],
+normalization:["Normalization","Rescaling pixel values to a standard range so every picture ‘speaks the same units’.","ImageNet mean and standard deviation."],
+dataset:["Dataset","The collection of examples used for learning and testing.","Kermany for the main work, RSNA for the outside test."],
+kermany:["Kermany dataset","A well-known public set of children’s chest X-rays labelled Normal or Pneumonia.","5,216 training and 624 test images."],
+imbalance:["Class imbalance","When one answer is far more common than the other. Here about 73% of training X-rays are pneumonia, so a lazy model that always says ‘pneumonia’ looks good.","This is why I also report MCC, kappa and balanced accuracy."],
+trainvaltest:["Train, validation, test","Three piles of pictures with three jobs. Train is for learning. Validation is for practice exams and decisions. Test is the final exam, opened once.","4,152 / 1,038 / 624."],
+validation:["Validation set","The practice exam. You use it to decide when to stop and what settings to use, so you must not also use it to prove how good you are.","1,038 images."],
+testset:["Test set","The final exam, kept sealed until the end. It tells you how the model does on pictures it truly has never seen.","The official 624 images."],
+stratified:["Stratified split","Splitting so each pile has the same mix as the whole. If 27% are normal overall, each pile is about 27% normal.","Used for the 80/20 split and the 5 folds."],
+majority:["Majority-class baseline","The score of a lazy guesser who always says the most common answer. It is the bar any real model has to beat.","On the test set it is 0.625 accuracy. Mine is +29.3 points above."],
+leakage:["Data leakage","When a picture the model learned from also shows up in its exam. Like seeing the exam questions the night before. The score looks great but means little.","I found 9 images in both train and validation."],
+duplicate:["Duplicate images","Exact copies of the same file stored twice.","26 removed from training."],
+md5:["MD5 hash","A short fingerprint computed from a file. Two identical files always have the same fingerprint, so we can find copies quickly.","How I found the duplicates."],
+lazyloader:["Lazy loader","Loads one picture at a time, only when needed, instead of carrying the whole library in your arms.","Peak memory 322.4 MB instead of 3,378.1 MB."],
+crossval:["Cross-validation (5-fold)","Doing the whole experiment several times with different training/validation splits to check the result is not a lucky accident. Like taking five different practice papers, not one.","5 folds, for all three models."],
+fold:["Fold","One of the five slices of the data. Each run trains on four slices and validates on the fifth.","Each fold: 4,152 train, 1,038 validate."],
+auc:["ROC-AUC","A score from 0.5 (coin flip) to 1.0 (perfect) for how well the model ranks sick above healthy. Pick one sick and one healthy image at random: AUC is how often the sick one gets the higher score.","0.9678 on the main run. It does not depend on any cut-off."],
+roc:["ROC curve","A graph that shows the trade-off between catching sick people and raising false alarms as you move the cut-off. A curve hugging the top-left corner is excellent.","Figure on slide 36."],
+sens:["Sensitivity (recall)","Of all the truly sick, how many did the model catch? Like a fishing net: how many fish did it catch out of all the fish in the pond.","0.9667, which is 377 of 390."],
+spec:["Specificity","Of all the truly healthy, how many did the model correctly clear? How good it is at not crying wolf.","0.8376, which is 196 of 234."],
+precision:["Precision","When the model says ‘sick’, how often is it right?","0.9084."],
+f1:["F1 score","One number that blends precision and recall. It is high only if both are good.","0.9366."],
+accuracy:["Accuracy","The share of all answers that were right.","0.9183. It can fool you when one class is much bigger."],
+balacc:["Balanced accuracy","The average of sensitivity and specificity, so each group counts equally.","0.9021."],
+mcc:["MCC (Matthews correlation)","A fair single score from −1 to 1 that stays honest when classes are unequal. Above 0.8 is strong.","0.8250."],
+kappa:["Cohen’s kappa","How much the model agrees with the truth beyond what lucky guessing would give.","0.8218."],
+confusion:["Confusion matrix, TP TN FP FN","A 2-by-2 scoreboard. TP: sick and caught. TN: healthy and cleared. FP: healthy but flagged sick (false alarm). FN: sick but cleared (a miss).","TP 377, TN 196, FP 38, FN 13."],
+fpfn:["False positive and false negative","A false positive is a false alarm. A false negative is a miss. In screening a miss is usually the more serious one.","38 false alarms and 13 misses on the main run."],
+threshold:["Threshold (cut-off)","The line where we turn a probability into a decision. Above 0.5 we say ‘pneumonia’. Move the line and the balance of misses and false alarms changes.","Default 0.5."],
+youden:["Youden threshold","The cut-off that gives the best combined sensitivity and specificity.","0.918, giving sensitivity 0.941 and specificity 0.919."],
+opoint:["Operating point","The particular cut-off you actually run with. Choosing it is a decision about how many misses versus false alarms you can live with.","A deployment setting, not a fixed property of the model."],
+bootstrap:["Bootstrap","Re-drawing the test pictures at random many times (with repeats), re-scoring each time, to see how much a number would wobble.","1,000 resamples for intervals, 2,000 for paired AUC differences."],
+ci:["Confidence interval (95% CI)","A range that likely contains the true value. Like saying ‘about 97 out of 100’ instead of claiming exactly 96.78.","AUC 0.9504 to 0.9816."],
+delong:["DeLong test","A test of whether two models’ AUCs really differ or only look different by chance, using the same test pictures.","p = 0.21 and 0.23 against the baselines: no real difference."],
+mcnemar:["McNemar test","Looks only at the pictures where two models disagree and asks whether one wins those fights more than luck allows.","p = 0.0015 and 0.0003: EfficientNet really wins more of them."],
+pvalue:["p-value and ‘not significant’ (n.s.)","The chance of seeing a difference this big if there were really none. Small (under 0.05) means probably real. n.s. means it could easily be luck.","AUC gaps: n.s. Decision gaps: significant."],
+meanstd:["Mean, standard deviation, range","Mean is the average. Standard deviation says how spread out the results are. Range is lowest to highest.","EfficientNet AUC across folds: mean 0.9707, std 0.0057."],
+median:["Median","The middle value when you line results up. It is not thrown off by one odd result like an average can be.","Used for all memory measurements."],
+calib:["Calibration","Whether the model’s stated chance matches reality. If it says ‘90% sure’ on 100 pictures, it should be right about 90 times.","Reported with ECE, Brier, slope and intercept."],
+ece:["ECE (expected calibration error)","The average gap between how sure the model says it is and how often it is actually right. Smaller is better.","EfficientNet 0.035, the other two about 0.053 to 0.056."],
+brier:["Brier score","How far the predicted probabilities are from what truly happened, averaged. Smaller is better.","0.063 versus about 0.094."],
+slope:["Calibration slope and intercept","Slope near 1 means the model is neither over- nor under-confident. The intercept shows a steady bias up or down. Read both together.","EfficientNet slope 0.987, intercept −0.80."],
+discdec:["Ranking versus deciding","Ranking (AUC) is lining cases up from least to most likely sick. Deciding is where you draw the line. Two models can rank equally well and still decide differently.","The main idea of slides 42 and 43."],
+tie:["Statistical tie","When the difference is small enough to be luck, so you cannot say one is better.","EfficientNet and MobileNet on AUC."],
+calibshift:["Calibration shift","The model still separates sick from healthy but its probabilities slide up or down, so the old cut-off no longer fits.","Seen after quantization and on RSNA."],
+fp32:["FP32 and INT8","Ways to store a number. FP32 uses 32 bits and keeps fine detail. INT8 uses 8 bits and keeps whole numbers only, so it takes about a quarter of the space.","17.66 MB as FP32, 5.22 MB as static INT8."],
+quant:["Quantization","Rounding the model’s numbers to simpler ones so it becomes smaller and faster. Like measuring in whole centimetres instead of fractions of a millimetre.","Static INT8 cut size by 70.5%."],
+ptq:["Post-training quantization (PTQ)","Shrinking a model after it has finished training, without teaching it again.","The only kind I did."],
+dynq:["Dynamic quantization","Rounds only the weights of the plain linear layers and rounds the other numbers on the fly. Easy but helps little for image networks.","5.5% smaller, no speed-up."],
+statq:["Static quantization","Rounds almost everything, including convolution layers and the in-between numbers, after a short practice run to learn their sizes.","70.5% smaller, about 8× faster."],
+calpass:["Calibration pass (for quantization)","A short run on sample pictures so the quantizer can see how big the numbers usually get and choose sensible rounding. I used clean validation images, never test.","Used for static INT8."],
+perch:["Per-tensor versus per-channel","Per-tensor uses one ruler for a whole layer. Per-channel uses a separate ruler for each channel. EfficientNet’s channels vary a lot, so one ruler wrecks it.","Per-tensor gave AUC 0.40 to 0.60. Per-channel gave 0.9444."],
+observer:["Observer (histogram)","The part that watches the numbers during calibration and decides the rounding range. A histogram observer ignores freak outliers.","I used histogram observers."],
+qnnpack:["qnnpack and ONNX","qnnpack is the engine that runs INT8 maths on ARM chips like this Mac. ONNX is a common file format that lets other programs run the model.","FP32 model exported to ONNX and checked."],
+latency:["Latency","How long one answer takes, like the wait for one coffee.","119.7 ms FP32, 16.3 ms INT8 on CPU."],
+warmup:["Warm-up runs","A few practice runs thrown away before timing, because the first runs are slower while the machine settles.","Part of fair timing."],
+throughput:["Throughput","How many answers per second when you feed many pictures. The number of coffees made per minute.","19.0 images per second at batch 32 (FP32)."],
+pct:["95th percentile","The time that 95 out of 100 runs beat. It shows the slow cases, not only the average.","120.6 ms for FP32."],
+rss:["Peak memory (RSS)","The most working space the program actually held at any moment, as the operating system reports it.","How I measure memory."],
+highwater:["High-water mark","Like the mark a flood leaves on a wall: the highest level ever reached, even if it was brief. The operating system records this itself so no spike is missed.","getrusage ru_maxrss."],
+tracemalloc:["tracemalloc","A Python tool that only counts memory Python itself allocates, so it misses most of what a model uses. I stopped using it.","It would have given tiny, misleading numbers."],
+isolated:["Isolated fresh process","Each measurement starts a brand-new program, so leftovers from earlier runs cannot change the result.","5 runs per case."],
+memgrowth:["Inference memory growth","How much extra memory the program needs while answering, not counting building the model.","FP32 1,156.1 MB, static INT8 39.2 MB, about 30× less."],
+tradeoff:["Trade-off / frontier","You cannot have everything. Gaining small size costs some accuracy. The frontier is the set of best possible deals.","Slide 53."],
+gradcam:["Grad-CAM++","A method that paints a heat-map over the X-ray to show which spots most influenced the model’s answer. Red-ish means ‘looked here a lot’.","Twelve cases: 4 correct, 4 false positive, 4 false negative."],
+heatmap:["Heat-map / saliency","A coloured overlay on a picture where warmer colours mean more attention.","The Grad-CAM++ images."],
+qualitative:["Qualitative","Judged by looking and describing, not by measuring with numbers.","My explanation results, with no doctor check."],
+overlap:["Overlap coefficient and Cohen’s d","Overlap says how much two groups of scores share the same range. Cohen’s d says how far apart two groups are, in units of spread. Big d means well separated.","Overlap 0.00 between error types, d = 3.45 between classes."],
+hil:["Human in the loop","A person stays part of the decision. The tool suggests, a person checks.","Flagged or uncertain cases go to an expert."],
+decisionsupport:["Decision support","A tool that helps a doctor decide but does not decide for them.","How I frame my model."],
+domainshift:["Domain shift","The new data looks different from the training data (different ages, hospitals, machines), so a model can stumble. Like a footballer playing on a muddy pitch for the first time.","Kermany children to RSNA adults."],
+zeroshot:["Zero-shot","Testing on new data with no retraining and no tweaking at all.","RSNA run exactly as trained."],
+rsna:["RSNA dataset","A large public set of adult chest X-rays from a radiology challenge, from different hospitals.","12,024 images, balanced 6,012 per class."],
+external:["External validation","Testing on data from a different source than you trained on. The real test of whether it travels.","Mine is exploratory, one dataset only."],
+generalize:["Generalization","Doing well on new things, not only on what you studied.","Partial: ranking and sensitivity held, specificity did not."],
+labelmap:["Label mapping","Matching one dataset’s categories to another’s. RSNA’s ‘Lung Opacity’ was treated as ‘Pneumonia’, which is a simple rule.","A limitation of the external test."],
+recal:["Recalibration","Adjusting the cut-off or probability scale so it fits a new place.","Needed before using it at a new hospital."],
+resbudget:["Resource budget","The limits on size, speed and memory the model must fit inside.","Under 50 MB and under 2 GB RAM."],
+apriori:["A priori (decided in advance)","Fixed before looking at the results, so you cannot be accused of picking whatever looks best.","My model-selection rule."],
+cpugpu:["CPU, GPU, MPS, CUDA","A CPU is the general brain of a computer. A GPU is a chip that does many simple sums at once, which suits training. MPS is Apple’s GPU system. CUDA is NVIDIA’s.","I trained on Apple MPS and timed on CPU. No CUDA."],
+repro:["Reproducible","Anyone can run it again and get the same numbers.","One command: make reproduce."],
+verify:["make verify-numbers","A check that compares every headline number in the thesis with the raw result files, so a typing mistake cannot slip through.","21 headline numbers asserted."],
+manifest:["Manifest","A small record saved with every run: when, which code, which settings, which library versions.","So any run can be audited later."],
+unittest:["Unit tests","Little programs that check each part of the code does what it should.","40 tests, offline, on CPU."],
+pinned:["Pinned dependencies","Fixing the exact versions of every software library so it behaves the same later.","Python 3.12.13, PyTorch 2.12.0 and others."],
+benchmark:["Benchmark","A standard test or dataset everyone uses so results can be compared.","Kermany is a standard benchmark."],
+jetson:["Jetson Nano and TensorRT","A small NVIDIA computer for edge AI, and NVIDIA’s tool for speeding up models on it.","Benmalek et al. ran on it. I did not."],
+subgroup:["Subgroup analysis","Checking performance separately for groups such as age or sex, to see whether anyone is treated worse.","Not done."],
+reader:["Reader study and IRB","A study where real radiologists read images and rate the tool. An IRB is the ethics committee that must approve research with people.","Future work."],
+multicentre:["Multi-centre validation","Testing across several hospitals, not just one.","Not done."],
+qat:["Quantization-aware training (QAT)","Teaching the model while it pretends to be rounded, so it learns to cope with rounding.","Future work to close the accuracy gap."],
+pruning:["Pruning and distillation","Pruning cuts away unimportant connections. Distillation has a small ‘student’ model learn from a big ‘teacher’ model.","Future work."],
+federated:["Federated learning","Several hospitals train one shared model without sending patient pictures anywhere. Only the learning travels.","Future work."],
+tinyml:["TinyML","Machine learning made to run on very small, low-power devices.","The direction this work points to."],
+multilabel:["Multi-label classification","Spotting several diseases at once instead of one yes/no question.","Future work."],
+nihchex:["NIH ChestX-ray14 and CheXpert","Two other large public sets of chest X-rays.","Future external tests."],
+hardness:["Instability across folds","How much a model’s score bounces around when you retrain on different slices. A steady model bounces less.","MobileNet’s AUC spread is 2.8× EfficientNet’s."]
+};
+var S=[
+[1,"Cover","The title page. It gives the thesis title, the college, your name and your supervisor, and the logo.",["deeplearning","pneumonia","chestxray","efficientnet","quant","explainable","memeff"],[["What does your title mean?","I built a small deep-learning system that finds pneumonia in chest X-rays. It uses little memory because I shrank it with quantization, it can show where it looked, and I tested it carefully."],["What do you mean by ‘framework’?","A complete recipe, not one model: data checks, three models, tests, explanations, measurements and code anyone can rerun."]]],
+[2,"The whole thesis in four sentences","A summary slide. It tells the full story in four short sentences, with the main numbers: 18 networks trained, AUC 0.968, a 5 MB model that is about 8 times faster, and AUC 0.889 on new data.",["screening","crossval","auc","fp32","zeroshot","threshold"],[["Give me the thesis in one minute.","Pneumonia screening needs small, explainable, properly tested models. I trained 18 networks, checked them in five-fold cross-validation, shrank the best one to 5 MB and about 8 times faster, and found it still ranks cases well on a new dataset but needs recalibrating."],["Why four sentences?","They map to the four parts of the talk: problem, method, results, meaning. If I lose the room I come back to this slide."]]],
+[3,"Roadmap","A map of the talk in four parts: the problem, what you built and ran, what came out, and what it means.",["methodology","crossval","quant"],[["Why is the method part so long?","A result is worth only as much as the way it was produced. I wanted to show every control I used so the numbers can be trusted."]]],
+[4,"Part 1 divider: the problem","A section break. Part 1 covers why this matters, the three obstacles, the gap, objectives and contributions.",["screening","deploy"],[["What is the one thing Part 1 should leave us with?","Accurate models already exist. The missing piece is a small, explainable one that is tested honestly."]]],
+[5,"Pneumonia hits children hard","Four boxes: pneumonia is a leading killer of young children, most of it in poorer countries, chest X-ray is the easiest test, and there are few experts to read the pictures. The bottom line is that automated screening only helps if it is cheap and can show its reasoning.",["pneumonia","lmic","chestxray","radiologist","screening","deploy","explainable"],[["Why chest X-rays and not other tests?","Because X-ray machines are the most widely available way to check for pneumonia, so a helper tool has the most reach there."],["Will this replace doctors?","No. It is a screening and decision-support tool. It points to cases that need an expert’s eyes."]]],
+[6,"Three obstacles","Three reasons good models still fail in clinics: they are heavy, they run out of memory, and they are black boxes.",["chexnet","densenet","ram","edge","blackbox"],[["Why do you stress memory so much?","On small machines, running out of memory stops you before speed does. So I measured memory properly instead of assuming."],["Why is a black box a problem in medicine?","A doctor will not act on an answer they cannot question. Showing where the model looked gives them something to check."]]],
+[7,"Problem statement","Three linked problems: accurate models are too big, small models are barely tested, and results can be quietly inflated by leakage.",["parameters","ci","leakage","quant","repro","accuracy"],[["What exactly is your problem in one line?","Nobody had shown a pneumonia model that is small, explainable and tested in a way I would let a skeptic rerun."],["What do you mean ‘quietly inflated’?","If the same image sits in training and in validation, validation scores look better than the truth. Nobody notices unless they check, so I checked."]]],
+[8,"The research gap","Two columns. On the left, what is already well covered: small networks, explanation methods, quantization. On the right, what is rarely done together: leakage checks, intervals, quantization comparison, memory, explanations, and a rerunnable pipeline.",["researchgap","cnn","gradcam","quant","leakage","ci","repro","benchmark"],[["Is that gap real? Isn’t this all known?","Each piece is known. What is rare is one study that does all of them together on the same model and reports them honestly. Even a recent Jetson study on this dataset reports F1 only."],["Are you criticising Benmalek et al.?","No. They have real device timing that I only approximate. Their work and mine complement each other."]]],
+[9,"Related work","A four-row table: deep chest X-ray models, lightweight CNNs, explainable AI and quantization. Each row says what is known and what you took from it.",["chexnet","cnn","efficientnet","mobilenet","f1","gradcam","fp32","observer","researchgap"],[["Why isn’t beating state-of-the-art accuracy your goal?","Because small models already reach F1 around 94 to 96 percent here. The open question is how carefully they are tested and how cheaply they run."]]],
+[10,"Objectives","Four goals: detect pneumonia well (AUC 0.95 or higher), run on modest hardware, show why it decided, and be rerunnable.",["objective","auc","ci","latency","ram","throughput","gradcam","seed","repro"],[["Why is AUC your main target?","It does not depend on where you put the cut-off, so it is a fair way to judge ranking ability. Sensitivity and specificity depend on the cut-off, so I report them but do not pass or fail on them."],["Where did 50 MB, 100 ms and 2 GB come from?","They are reference targets I set for small deployment. I report them as targets and show which versions meet them."]]],
+[11,"Research questions","Four questions, one per objective: performance, efficiency, explainability, reproducibility.",["rq","resnet","mobilenet","dynq","statq","explainable","repro"],[["Did you answer all four?","Yes, and slide 63 answers each directly. RQ3 is answered qualitatively only, because no doctor checked the heat-maps."]]],
+[12,"Scope","What is in (one task, Kermany, post-training quantization, CPU stand-in, qualitative explanations, one external test) and what is out (multi-disease, QAT, real edge devices, reader study, clinical validation).",["scope","ptq","qat","edgeproxy","reader","multilabel","rsna"],[["Why didn’t you test on a Raspberry Pi?","I did not have the hardware within the project. I used a CPU as a stand-in and listed real-device testing as the first next step."]]],
+[13,"Contributions","Five things the thesis adds: data checks, rerunnable pipeline, explanations on right and wrong cases, the per-channel quantization finding, and honest efficiency numbers.",["leakage","md5","repro","gradcam","perch","rss","median"],[["What is actually new here?","Not the classifier. It is the combined, rerunnable evaluation plus a practical finding: EfficientNet-B0 needs per-channel quantization or it collapses."],["Which contribution would you defend first?","The data check, because it found a real problem: 26 duplicates and 9 images that leaked from train into validation."]]],
+[14,"Part 2 divider: what I built and ran","A section break. Part 2 covers the pipeline, the data checks, the models, the 18 training runs, the statistics and the measurements.",["methodology","crossval"],[["What is the theme of this part?","Control. I controlled the data, the randomness, the selection rule and the measurements."]]],
+[15,"Nine-step pipeline","Nine boxes showing the path: check data, split, train, retrain in five folds, evaluate, quantize, benchmark, explain, then test on RSNA.",["leakage","trainvaltest","crossval","ci","ptq","qnnpack","throughput","gradcam","zeroshot","rsna"],[["Is every step automated?","Yes. Each step is a script and a make target, and each writes its numbers to a file the thesis is checked against."]]],
+[16,"Why the method holds up","A two-column table. Left is a doubt a reviewer might raise. Right is what you did about it: duplicate check, sealed test set, cross-validation, rule fixed in advance, statistical tests, kernel-level memory, and the RSNA test.",["leakage","md5","testset","earlystop","crossval","bootstrap","delong","mcnemar","rss","highwater","zeroshot"],[["How do I know you did not tune on the test set?","Early stopping and quantization calibration used validation data only. The test set is scored once per model, and the five folds are assigned without it."],["How do I know you did not pick the model after seeing results?","The rule was written before I looked at test results, and slide 27 shows it."]]],
+[17,"The data","Kermany children’s X-rays: 5,216 training images (1,341 normal, 3,875 pneumonia), 624 test images (234 normal, 390 pneumonia), about 73% pneumonia in training, and a tiny 16-image validation folder you chose not to use.",["dataset","kermany","imbalance","validation","testset","mcc","kappa","balacc"],[["Why not use the official 16 validation images?","Too few to choose a model reliably. I made a bigger validation split from the training images."],["Doesn’t imbalance bias the model?","It can, which is why I report metrics that stay honest under imbalance and compare against a lazy always-pneumonia guesser."]]],
+[18,"Data check","The big finding in the data: 26 identical files removed, 16 duplicate groups in training, and 9 images found in both training and validation. After the fix, nothing is shared between splits.",["md5","duplicate","leakage","validation","earlystop","testset"],[["What would have happened without this check?","Validation scores would look a bit too good, which would bias early stopping and model choice. Nobody would have known."],["Why did you leave duplicates in the test set?","So my numbers stay comparable with everyone else’s on the standard test set. I disclosed the 6 duplicate groups."]]],
+[19,"Splits","A table of the final piles: train 4,152 (1,072 normal, 3,080 pneumonia), validation 1,038 (268 / 770), test 624 (234 / 390).",["trainvaltest","stratified","validation","testset","majority"],[["How were train and validation made?","From one cleaned pool of 5,190 images, split 80/20 with the class mix kept the same."],["What is the 0.625 about?","On the test set, always saying ‘pneumonia’ gets 0.625 accuracy. That is the bar a real model must beat. Mine gets 0.918."]]],
+[20,"Preprocessing and loading","What happens to each image: training images get random crops, flips, small tilts and brightness changes. Validation and test images are only resized and normalized. A lazy loader reads one image at a time.",["augmentation","normalization","pretrained","lazyloader","ram","overfit"],[["Why augment only the training set?","Augmentation is practice variety. If I changed the test pictures too, my score would change every time I ran it."],["Why does the loader matter?","It keeps memory low. Later I show it uses about ten times less peak memory than loading everything first."]]],
+[21,"The model","EfficientNet-B0 with a custom head: BatchNorm, Dropout 0.3, a layer from 1,280 to 256, ReLU, Dropout 0.2, then one output. 4.34 million parameters, 17.66 MB.",["backbone","head","pretrained","batchnorm","dropout","logit","bce","parameters","fp32"],[["Why is the head so small?","I wanted the backbone to do the work and kept the head simple, so differences between models come from the backbone."],["Why one output and not two?","Pneumonia versus normal is a yes/no question. One probability is enough."]]],
+[22,"The three models","Why these three: ResNet-18 (large, classic), EfficientNet-B0 (middle, mine), MobileNetV3-Small (tiny). Everything except the backbone is identical.",["resnet","efficientnet","mobilenet","parameters","backbone","seed","baseline"],[["Why those two baselines?","They bracket my model: one clearly bigger and well known, one clearly smaller. That tests how small you can go."],["Is the comparison fair?","Yes. Same head, augmentation, optimizer, schedule, loss, stopping, seed, splits and test set. Only the backbone changes."]]],
+[23,"Training recipe","A table of settings: freeze then unfreeze, AdamW, warm-up and cosine schedule, label smoothing, batch 32, gradient clipping, up to 20 epochs with early stopping, seed 42.",["transfer","adamw","lr","warmcos","labelsmooth","clipping","batch","epoch","earlystop","bestepoch","seed","cpugpu"],[["Why two learning rates?","The new head needs bigger steps. Once everything is unfrozen, gentle steps avoid damaging what the backbone already knows."],["Why monitor AUC for early stopping?","AUC does not depend on the cut-off, so it is a steadier signal than accuracy."]]],
+[24,"The work behind the numbers","18 networks trained, 5 folds per model, 624 test images used by every run, 12,024 external RSNA images. A table lists 3 single-split runs, 15 cross-validation runs, 2 quantized variants plus an ONNX export, 5 memory runs per case, and the bootstrap sizes.",["crossval","fold","bootstrap","qnnpack","median","isolated"],[["How many models did you train?","Eighteen networks from scratch: three architectures, each once on a normal split and five times in cross-validation. The two quantized versions are derived from the main EfficientNet-B0, not trained again."],["Were all 18 scored on the same test images?","Yes, the same 624 images, so they are directly comparable."]]],
+[25,"How 5-fold cross-validation works","A flow: 5,216 images, 5,190 after cleaning, split into 5 stratified folds, each run trains on 4,152 and validates on 1,038, then scores on the same 624 test images.",["crossval","fold","stratified","testset","validation"],[["Normally cross-validation rotates the test part. Why didn’t you?","I wanted all 18 networks scored on exactly the same test images so they are comparable. The cost is that fold-to-fold variation reflects different training data, not different test data."],["What does it show?","If the result depended on one lucky split, five different splits would expose it."]]],
+[26,"How results are judged","A table pairing each statistical tool with the question it answers: AUC, MCC and kappa, bootstrap intervals, DeLong, McNemar, calibration measures, threshold sweep.",["auc","mcc","kappa","bootstrap","ci","delong","mcnemar","calib","ece","brier","slope","threshold","youden"],[["Why so many measures?","They answer different questions. AUC is ranking, McNemar compares real decisions, and calibration checks the probabilities. The interesting findings are where they disagree."]]],
+[27,"Model-selection rule","Three ordered steps decided before looking at test results: AUC not significantly worse than the best, then fewer false alarms and better calibration, then fit the size and memory budget.",["apriori","delong","fpfn","ece","resbudget","tie"],[["Isn’t that rule convenient for your model?","It was fixed beforehand, and the outcome does not depend on its exact weights because the AUC differences are not significant. All results for the other models are shown in full."]]],
+[28,"How explanations are made","Grad-CAM++ on twelve real test predictions (four correct, four false positive, four false negative), saved with labels and probabilities. A dark box says what is not claimed.",["gradcam","heatmap","fpfn","explainable","qualitative"],[["Do these maps prove the model reasons like a doctor?","No. They show where the model looked. Nobody has checked them against expert marks, so I use them for error analysis only."],["Why include mistakes?","Explaining only successes is flattering and not very useful. Mistakes are where an explanation earns its keep."]]],
+[29,"How quantization is done","Two methods side by side. Dynamic INT8 rounds only linear layers. Static INT8 rounds convolutions and activations too, with a calibration pass, per-channel weights and histogram observers. Calibrated on validation data.",["quant","ptq","dynq","statq","calpass","perch","observer","qnnpack"],[["Why not calibrate on the test set?","That would quietly tune the quantizer to the exam. Validation is the right place."],["Why per-channel?","Because the default per-tensor setting collapses EfficientNet-B0. I show that on slide 48."]]],
+[30,"How efficiency is measured","A table of how size, latency, throughput and peak memory were measured, plus a dark box on what was thrown out: tracemalloc and a polling thread.",["latency","warmup","throughput","rss","highwater","tracemalloc","isolated","median"],[["What was wrong with your first memory numbers?","I polled memory every 10 ms and it missed short spikes. The same setup read 0.2 MB once and over 400 MB the next time. The operating system’s own high-water mark cannot miss one."],["Why median of five?","One run can be unusually lucky or unlucky. The median with its range is steadier."]]],
+[31,"Setup","Hardware (Apple-silicon workstation, MPS for training, CPU for timing, no CUDA), software versions, and the two rerun commands.",["cpugpu","repro","verify","pinned"],[["Does Apple hardware matter?","It matters for exact timings, which is why I call the CPU a stand-in. The accuracy results do not depend on it."],["How can I check your numbers?","Run make reproduce, then make verify-numbers."]]],
+[32,"Part 3 divider: what came out","A section break. Part 3 covers the main result, the fold-by-fold tables, the comparison, quantization, memory, explanations and the external test.",["auc","crossval"],[["How will you present each result?","I say what it shows, and what it does not show."]]],
+[33,"Results at a glance","Five rows: accuracy (AUC 0.9678 and 0.9707), comparison (a statistical tie, EfficientNet wins on false alarms), shrinking (5.22 MB, about 8× faster, 39 MB memory growth), explanations, and a new hospital (AUC 0.889).",["auc","crossval","fp32","memgrowth","zeroshot","spec"],[["What is the single most important number?","AUC 0.9678 with a confidence interval of 0.9504 to 0.9816. Its lower end already clears the 0.95 target."]]],
+[34,"Main result","Big numbers: AUC 0.9678 (CI 0.9504 to 0.9816), sensitivity 0.9667, specificity 0.8376. Also F1, accuracy, MCC and 51 mistakes: 38 false alarms and 13 misses.",["auc","ci","sens","spec","f1","mcc","fpfn"],[["Isn’t 0.84 specificity weak?","At the default cut-off it is below my 0.90 hope. But moving the cut-off to 0.918 gives 0.919 specificity. It is a setting, not a flaw."],["Why do you lean toward sensitivity?","For screening a missed case costs more than a false alarm, so catching pneumonia comes first."]]],
+[35,"Full panel of metrics","A table of nine metrics with their 95% intervals: AUC, sensitivity, specificity, precision, F1, accuracy, balanced accuracy, MCC and kappa.",["auc","sens","spec","precision","f1","accuracy","balacc","mcc","kappa","ci","majority"],[["Why report so many?","Each has a blind spot. Accuracy can be fooled by imbalance, so MCC, kappa and balanced accuracy back it up."],["Where do the intervals come from?","A bootstrap with 1,000 resamples of the test set."]]],
+[36,"ROC curve and confusion matrix","Left, the ROC curve. Right, the confusion matrix with counts: 377 caught, 196 cleared, 38 false alarms, 13 misses.",["roc","auc","confusion","fpfn","sens","spec"],[["What does the curve tell you?","The closer to the top-left corner, the better. Mine hugs it, which matches an AUC near 0.97."]]],
+[37,"Threshold","A chart of how sensitivity, specificity and F1 change as the cut-off moves from 0.1 to 0.9. The Youden point 0.918 gives sensitivity 0.941 and specificity 0.919.",["threshold","youden","opoint","sens","spec","f1"],[["So which cut-off do you recommend?","It depends on the clinic. Sensitivity stays at 0.94 or higher across the whole range, so a clinic can pick the balance it wants. I report both 0.5 and 0.918."]]],
+[38,"EfficientNet-B0 across 5 folds","A table of the five fold runs: best epoch, test AUC, sensitivity, specificity, false alarms and misses. Mean AUC 0.9707, mean specificity 0.8239. Fold 4 is the weak one: specificity 0.701 and 70 false alarms.",["crossval","fold","bestepoch","meanstd","auc","spec","fpfn","calibshift"],[["Why is fold 4 so different?","Its specificity fell but its AUC (0.9724) is among the best. So the ranking is fine and the 0.5 cut-off simply landed in a worse place. That is calibration, not lost ability."],["Does cross-validation back up your headline?","Yes. The mean AUC of 0.9707 is within 0.003 of the main run’s 0.9678."]]],
+[39,"All 15 runs: AUC","A table of AUC for every fold and model, with mean, standard deviation and who is highest. MobileNet wins three folds, EfficientNet two, ResNet-18 none. Means: 0.9707, 0.9608, 0.9700.",["meanstd","auc","tie","hardness","fold"],[["MobileNet won more folds. Why is it not the winner?","The wins are tiny, the means are 0.0007 apart, and its worst fold (0.9393) is the lowest of all 15 runs. Its spread is 2.8 times larger."],["Is ResNet-18 clearly worse?","On mean AUC, yes, it is third (0.9608)."]]],
+[40,"All 15 runs: specificity and false alarms","A table of specificity and false alarms for each fold and model. EfficientNet has the fewest false alarms in four of five folds. Mean false alarms: 41.2, 55.8 and 50.0. Mean misses: 9.2, 5.2 and 6.4.",["spec","fpfn","sens","meanstd","calibshift"],[["Isn’t it a problem that EfficientNet misses more cases?","It is a real trade-off. The baselines miss fewer because they say ‘pneumonia’ more often. For screening that matters, so a clinic could raise sensitivity by lowering the cut-off."],["Fold 4 is bad for your model. Why show it?","Hiding it would be dishonest. Its AUC is still high, so it is a threshold effect."]]],
+[41,"Three models on the main run","A table: parameters, AUC, sensitivity, specificity, F1, false alarms and misses, size, CPU time. MobileNet has the top AUC (0.9743) and smallest size; EfficientNet has the best specificity and F1; baselines make 72 and 77 false alarms.",["parameters","auc","sens","spec","f1","fpfn","latency"],[["Why don’t you just choose the highest AUC?","Because the AUC difference is not statistically significant, and the false alarms are. See slides 42 to 46."]]],
+[42,"How the comparison turned out","A criterion-by-criterion scoreboard: AUC (tie), stability (EfficientNet), false alarms (EfficientNet), specificity (EfficientNet), calibration (EfficientNet), size (MobileNet).",["tie","hardness","fpfn","spec","ece","discdec"],[["Give me the verdict in a sentence.","EfficientNet-B0 wins on decisions and calibration, MobileNet wins on size, and on AUC they tie."],["When would you pick MobileNet?","When storage is the hard limit. And you can recover specificity by raising the cut-off."]]],
+[43,"Are the differences real?","A table of three tests for each pair of models: bootstrap AUC gap, DeLong p-value, and McNemar p-value. AUC differences with EfficientNet are not significant; McNemar is highly significant (p = 0.0015 and 0.0003).",["bootstrap","delong","mcnemar","pvalue","discdec"],[["What does n.s. mean?","Not significant: the difference could easily be luck."],["If AUC is tied, how can the decisions differ?","AUC checks ranking. McNemar looks at actual yes/no decisions on the same images. Two models can rank equally and still decide differently."]]],
+[44,"Calibration","Reliability diagrams and a table: EfficientNet has ECE 0.035, Brier 0.063, slope 0.987 and intercept −0.80, better than both baselines.",["calib","ece","brier","slope"],[["Why does calibration matter clinically?","A doctor reads ‘85% sure’ and acts on it. If the number is not honest, they are misled."],["Why look at slope and intercept together?","A good slope can hide a constant bias, which shows up in the intercept."]]],
+[45,"Does the ranking survive re-splitting?","A table comparing main-run AUC with the 5-fold mean, standard deviation and range. MobileNet’s lead (0.9743) disappears under cross-validation (0.9700 vs 0.9707).",["crossval","meanstd","tie","hardness"],[["Why run cross-validation on the baselines too?","Otherwise I would be comparing one lucky run of each. With it, I can see MobileNet is the least stable."]]],
+[46,"Why EfficientNet-B0","Three reasons: AUC is a tie, decisions are not, and both fit the size budget. MobileNet stays as the smallest alternative.",["tie","fpfn","calib","resbudget","apriori"],[["What if a missed case is far worse than a false alarm?","Then the trade-off changes. ResNet-18 and MobileNet miss fewer cases. I report this openly."]]],
+[47,"Quantization results","A table: FP32 17.67 MB, AUC 0.9678; dynamic INT8 16.69 MB (5.5% smaller); static INT8 5.22 MB (70.5% smaller), AUC 0.9444, 16.3 ms. Accuracy falls to 0.8109 at the 0.5 cut-off for static.",["fp32","quant","dynq","statq","accuracy","auc","calibshift","latency"],[["Accuracy dropped to 81%. Is it usable?","The big fall is at the fixed 0.5 cut-off. AUC fell only 2.34 points, so most of the loss is a shifted probability scale that a new cut-off recovers."],["Why is dynamic quantization useless here?","It rounds only linear layers, and most of this network’s weights are in convolutions."]]],
+[48,"Two quantization findings","The default per-tensor setting collapsed EfficientNet-B0 to AUC 0.40 to 0.60. Per-channel weights with histogram observers fixed it (0.9444). What remains is a calibration shift.",["perch","observer","calibshift","calpass"],[["Why did per-tensor fail?","One scale for a whole layer cannot cover the very different ranges of EfficientNet’s channels. That is consistent with the literature. I did not run a test that isolates the cause, so I say ‘consistent with’."]]],
+[49,"Quantization at a glance","A chart comparing FP32, dynamic and static INT8 on size, accuracy, AUC and latency.",["fp32","quant","dynq","statq"],[["What does the chart say?","Dynamic looks the same as FP32. Only static changes size and speed."]]],
+[50,"Speed and storage","Size 17.66 to 5.22 MB, CPU latency 119.7 to 16.3 ms. FP32 misses the 100 ms target and INT8 meets it. The speed-up is about 7 to 8 times.",["latency","pct","throughput","edgeproxy","warmup"],[["Why do you say 7 to 8 times?","Two FP32 measurements from separate runs gave 133.4 ms and 119.7 ms. I report a range instead of the flattering one."],["Is this on a real device?","No. It is a CPU stand-in."]]],
+[51,"Memory: data pipeline","Lazy loader peak memory 322.4 MB versus 3,378.1 MB for loading everything first: 10.5 times less.",["lazyloader","ram","rss","median","isolated"],[["How do you know the numbers are sensible?","The naive figure is close to the plain arithmetic size of the images as numbers, about 3.1 GB."]]],
+[52,"Memory: running the model","Memory growth during inference: FP32 1,156.1 MB, dynamic INT8 1,165.7 MB, static INT8 39.2 MB. About 30 times less for static.",["memgrowth","rss","fp32","dynq","statq","median"],[["Why only static?","Because only static rounds the in-between numbers too, which is where most runtime memory goes."],["Earlier you said 6 times. Which is right?","Both, for different things. The older figure counted some model-building cost. This one counts only the extra memory used while answering."]]],
+[53,"The trade-off","A chart of accuracy versus efficiency across variants. The message: memory is the bottleneck that actually gets solved, at a 2.3-point AUC cost.",["tradeoff","auc","memgrowth"],[["Which point do you recommend?","Static INT8 for small devices, with a re-tuned cut-off. FP32 if you have plenty of resources."]]],
+[54,"What the model looked at","A grid of Grad-CAM++ heat-maps for correct, false-positive and false-negative cases.",["gradcam","heatmap","qualitative","fpfn"],[["What do the maps show?","On correct pneumonia cases the heat sits over cloudy lung areas. Some misses are faint or at the edges."],["Is this validated by doctors?","No. It is qualitative and I say so."]]],
+[55,"Error analysis","Mistakes are mostly confident, not borderline. False alarms average 0.85 probability, misses average 0.24. The two error types do not overlap here, and the classes are well separated (d = 3.45).",["fpfn","overlap","hil","threshold"],[["Does zero overlap prove the errors are always distinct?","No. With only 51 errors it is an observation, not a guarantee."],["What follows from confident errors?","Moving the cut-off will not fix them. A person looking at the heat-map is the safety net."]]],
+[56,"Testing on RSNA","The model was applied as-is to 12,024 adult RSNA images. AUC 0.8892, sensitivity 0.9553, specificity 0.6060. The protocol uses no retraining and no tuning.",["rsna","zeroshot","external","domainshift","labelmap","dataset"],[["Why is this only ‘exploratory’?","It is one dataset with a simple label mapping, so it is a first probe, not clinical validation."],["Why not tune it to RSNA?","That would defeat the point. I wanted to see how it travels untouched."]]],
+[57,"What the external result means","Ranking and sensitivity carry over, but specificity and calibration do not. ECE rises from 0.035 to 0.119. A new hospital needs its own cut-off.",["domainshift","ece","slope","recal","threshold","generalize"],[["Is a drop from 0.968 to 0.889 bad?","It is expected when moving from children to adults. The useful point is that the ranking still works, so recalibration can fix much of it."],["You mention 0.927. Did you use it?","No. It was computed for context only, because applying it would be tuning on the external set."]]],
+[58,"Key findings","Four takeaways: the best model is not the top-AUC one; quantization costs calibration, not separability; memory is the bottleneck that gets solved; generalization is partial.",["tie","calibshift","memgrowth","generalize"],[["What links findings 2 and 4?","In both quantization and domain shift, calibration breaks before the model’s ability to separate classes does."]]],
+[59,"Part 4 divider: what it means","A section break. Part 4 covers clinical use, limitations, comparison with prior work, conclusion and future work.",["decisionsupport","hil"],[["What is Part 4 for?","Interpreting the numbers honestly, including what they cannot show."]]],
+[60,"Clinical use","A four-step flow: screen, score, explain, route unclear or flagged cases to an expert. It is a second pair of eyes, not a diagnosis.",["screening","decisionsupport","hil","opoint","recal"],[["Would you deploy it tomorrow?","Not without local recalibration and a clinical study. The RSNA test shows why."]]],
+[61,"Limitations","Six things the work does not show: one main dataset, thin external testing, no clinical validation, no real edge device, no subgroup analysis, and fragile static quantization.",["subgroup","reader","multicentre","edgeproxy","ptq","external"],[["Which limitation worries you most?","No real edge device and no clinician validation. Both make my deployment and trust claims conditional."],["What does your cross-validation not cover?","The test set is fixed, so it measures stability against different training data, not different test data."]]],
+[62,"Compared with prior work","A table comparing CheXNet, Wang et al., Benmalek et al., PneuNet and this work on model, explainability, quantization, edge focus and reproducibility.",["chexnet","benchmark","jetson","ptq","f1"],[["Why not compare AUC numbers with other papers?","Different datasets and splits make them not comparable. I compare features and approach instead."],["How is your work different from Benmalek?","They have real Jetson timing. I add leakage control, intervals, a quantization comparison, explanations and memory analysis."]]],
+[63,"Conclusion","The four research questions answered, plus the key lesson: once a small model ranks well enough, calibration, the operating point and memory decide whether it is safe to deploy.",["rq","auc","statq","explainable","repro","calib"],[["Did you meet your objectives?","Yes for AUC, size, speed and reproducibility. Specificity at the default cut-off is below 0.90 but reaches 0.919 at the Youden cut-off. Explainability is qualitative only."]]],
+[64,"Future work","Six next steps: more external datasets, a clinician reader study, real edge hardware, smarter compression, federated learning, and more diseases.",["nihchex","reader","edge","qat","pruning","federated","multilabel","tinyml"],[["What would you do first?","Real hardware, because it removes my biggest weakness. Then quantization-aware training to fix the calibration shift."]]],
+[65,"Reproducibility","What is in the repository (typed code, configs, 40 tests, pinned versions, a manifest per run) and the two commands: make reproduce and make verify-numbers.",["repro","unittest","pinned","manifest","verify"],[["How can I trust nothing was hand-edited?","The verify-numbers script checks the thesis numbers against the raw files, and every run saves a manifest."]]],
+[66,"Summary and thanks","A closing slide with five numbers: 18 networks, AUC 0.9678, 5.22 MB, about 30 times less memory growth, and 0.889 on RSNA.",["auc","fp32","memgrowth","zeroshot"],[["Anything you want us to remember?","Small, explainable and properly tested. And when a model moves to a new place, plan to recalibrate it."]]],
+[67,"Backup: method questions","Five prepared answers: test set not used for tuning, why the test set is fixed in cross-validation, what the duplicate check changed, why the selection rule is fair, and why only one seed.",["testset","crossval","leakage","apriori","seed"],[["Why only one seed?","The main run uses seed 42, and the 15 cross-validation runs add different training data. A full seed-and-fold study is future work. I accept that it is the weakest point."],["Is the selection rule suspicious?","It was fixed before I looked at test results, and the others’ results are all shown in full."]]]
+];
+/*END*/
+
+(function(){
+  var partOf=function(n){return n<=3?"Opening":n<=13?"Part 1 · The problem":n<=31?"Part 2 · What I built and ran":n<=58?"Part 3 · What came out":"Part 4 · What it means";};
+  var esc=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
+  var nav=document.getElementById("navlist"),box=document.getElementById("slides"),last="",navH="",html="";
+  S.forEach(function(s){
+    var p=partOf(s[0]);
+    if(p!==last){last=p;navH+='<li class="grp">'+esc(p)+'</li>';html+='<h2 class="partline" data-part="1">'+esc(p)+'</h2>';}
+    navH+='<li><a href="#s'+s[0]+'"><span class="n">'+s[0]+'</span><span>'+esc(s[1])+'</span></a></li>';
+    var v=s[3].map(function(k){var d=D[k];return '<div><dt>'+esc(d[0])+'</dt><dd>'+esc(d[1])+'<span class="th"><b>In my thesis:</b> '+esc(d[2])+'</span></dd></div>';}).join("");
+    var q=s[4].map(function(x){return '<li><span class="q">'+esc(x[0])+'</span><span class="a">'+esc(x[1])+'</span></li>';}).join("");
+    html+='<article class="slide" id="s'+s[0]+'"><header><span class="pg">'+s[0]+'</span><h3>'+esc(s[1])+'</h3></header>'
+      +'<p class="lab">In plain words</p><p class="plain">'+esc(s[2])+'</p>'
+      +'<p class="lab">Words on this slide</p><dl>'+v+'</dl>'
+      +'<p class="lab">If they ask</p><ul class="qa">'+q+'</ul></article>';
+  });
+  nav.innerHTML=navH;box.innerHTML=html;
+  // A to Z index with page links
+  var used={};S.forEach(function(s){s[3].forEach(function(k){(used[k]=used[k]||[]).push(s[0]);});});
+  var keys=Object.keys(D).filter(function(k){return used[k];}).sort(function(a,b){return D[a][0].toLowerCase()<D[b][0].toLowerCase()?-1:1;});
+  document.getElementById("azlist").innerHTML=keys.map(function(k){
+    return '<li><b>'+esc(D[k][0])+'</b> <span class="pp">· slide '+used[k].map(function(n){return '<a href="#s'+n+'">'+n+'</a>';}).join(", ")+'</span></li>';
+  }).join("");
+  // search
+  var input=document.getElementById("q"),count=document.getElementById("count");
+  var arts=[].slice.call(box.querySelectorAll("article")),navLis=[].slice.call(nav.querySelectorAll("li:not(.grp)"));
+  var texts=arts.map(function(a){return a.textContent.toLowerCase();});
+  function run(){
+    var t=input.value.trim().toLowerCase(),shown=0;
+    arts.forEach(function(a,i){var ok=!t||texts[i].indexOf(t)>-1;a.hidden=!ok;navLis[i].hidden=!ok;if(ok)shown++;});
+    [].slice.call(box.querySelectorAll("[data-part]")).forEach(function(h){h.hidden=!!t;});
+    count.textContent=t?shown+" of "+arts.length+" slides match":"";
+  }
+  input.addEventListener("input",run);
+  // keep the slide list open on wide screens, collapsed on phones
+  var det=document.getElementById("navdet");
+  if(window.matchMedia&&!window.matchMedia("(min-width:960px)").matches){det.open=false;}
+})();
+</script>
+</body>
+</html>
