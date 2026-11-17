@@ -1,0 +1,88 @@
+05:16:48 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold0_best.pth (best epoch 6)
+/Users/sajan/sajan/thesis/scripts/run_occlusion.py:202: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  [spearmanr(g.ravel(), gf.ravel()).statistic for g, gf in zip(grids[v], grids["FP32"])]))
+05:28:02 | INFO    | inference | Loaded resnet18 checkpoint from models/patient_split/resnet18_kfold0_best.pth (best epoch 10)
+05:55:43 | INFO    | inference | Loaded mobilenetv3_small checkpoint from models/patient_split/mobilenetv3_small_kfold0_best.pth (best epoch 11)
+efficientnet_b0 {
+ "excluded_variants": {
+  "PTQ-default": "collapsed (fold-0 test AUC 0.6113)"
+ },
+ "variants": {
+  "FP32": {
+   "box_energy_median": 0.11624484607545754,
+   "box_energy_mean": 0.1638711251695371,
+   "pointing_hit_rate": 0.21333333333333335,
+   "chance_box_area_median": 0.09510522959183673
+  },
+  "PTQ-perchannel": {
+   "box_energy_median": 0.07012153282974223,
+   "box_energy_mean": 0.11272023053957309,
+   "pointing_hit_rate": 0.06666666666666667,
+   "chance_box_area_median": 0.09510522959183673,
+   "paired_n": 292,
+   "box_energy_median_diff_vs_fp32": -0.03210484638409236,
+   "box_energy_median_diff_ci95": [
+    -0.05169132531043535,
+    -0.020564915804053008
+   ],
+   "wilcoxon_p": 6.055202302318998e-11,
+   "agreement_spearman_median": NaN,
+   "agreement_top10_iou_median": 0.08108108108108109
+  }
+ }
+}
+resnet18 {
+ "excluded_variants": {},
+ "variants": {
+  "FP32": {
+   "box_energy_median": 0.06924952682305391,
+   "box_energy_mean": 0.10642020847528261,
+   "pointing_hit_rate": 0.12666666666666668,
+   "chance_box_area_median": 0.09510522959183673
+  },
+  "PTQ-default": {
+   "box_energy_median": 0.14492304996260214,
+   "box_energy_mean": 0.17610405323562825,
+   "pointing_hit_rate": 0.21333333333333335,
+   "chance_box_area_median": 0.09510522959183673,
+   "paired_n": 300,
+   "box_energy_median_diff_vs_fp32": 0.05319789002388355,
+   "box_energy_median_diff_ci95": [
+    0.033739890047898555,
+    0.06718775973413171
+   ],
+   "wilcoxon_p": 3.5837041958229307e-23,
+   "agreement_spearman_median": 0.41585429019999065,
+   "agreement_top10_iou_median": 0.14285714285714285
+  },
+  "PTQ-perchannel": {
+   "box_energy_median": 0.10488507069892834,
+   "box_energy_mean": 0.13598536900748934,
+   "pointing_hit_rate": 0.14666666666666667,
+   "chance_box_area_median": 0.09510522959183673,
+   "paired_n": 300,
+   "box_energy_median_diff_vs_fp32": 0.017842830988655765,
+   "box_energy_median_diff_ci95": [
+    0.014146106623277916,
+    0.023771967857002446
+   ],
+   "wilcoxon_p": 4.7158822132278624e-20,
+   "agreement_spearman_median": 0.7411873216329863,
+   "agreement_top10_iou_median": 0.3793103448275862
+  }
+ }
+}
+mobilenetv3_small {
+ "excluded_variants": {
+  "PTQ-default": "collapsed (fold-0 test AUC 0.6146)",
+  "PTQ-perchannel": "collapsed (fold-0 test AUC 0.4420)"
+ },
+ "variants": {
+  "FP32": {
+   "box_energy_median": 0.0661420136171619,
+   "box_energy_mean": 0.11056058171975015,
+   "pointing_hit_rate": 0.13666666666666666,
+   "chance_box_area_median": 0.09510522959183673
+  }
+ }
+}

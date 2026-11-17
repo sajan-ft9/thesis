@@ -1,0 +1,484 @@
+03:36:18 | INFO    | kfold | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+03:36:18 | INFO    | ptq_study | Wrote RSNA subset (2000 images) to results/patient_split/rsna_subset_rq1.csv
+03:36:18 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold0_best.pth (best epoch 6)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bf920>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bf920>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bef20>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bef20>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333be520>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333be520>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bdb20>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bdb20>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bd260>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bd260>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bc5e0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1333bc5e0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356b060>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356b060>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356ad40>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356ad40>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356cf40>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356cf40>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356f4c0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356f4c0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356ce00>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356ce00>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356eca0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x13356eca0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133564d60>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133564d60>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133567380>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133567380>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133565440>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133565440>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133566d40>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133566d40>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ast.py:407: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+03:43:55 | INFO    | ptq_study | efficientnet_b0_kfold0 done in 457s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}
+03:43:55 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold1_best.pth (best epoch 11)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133877380>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133877380>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133874900>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133874900>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133970220>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133970220>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133971580>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133971580>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133971e40>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133971e40>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1339732e0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1339732e0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133973740>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133973740>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133d11f80>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133d11f80>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133d127a0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133d127a0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133d10540>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133d10540>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133cc2980>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133cc2980>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133cc13a0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133cc13a0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133cc28e0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x133cc28e0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1335687c0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1335687c0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1335696c0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1335696c0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1327de5c0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1327de5c0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+03:51:33 | INFO    | ptq_study | efficientnet_b0_kfold1 done in 458s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}
+03:51:33 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold2_best.pth (best epoch 13)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f7d440>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f7d440>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f7ca40>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f7ca40>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f7c040>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f7c040>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9f600>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9f600>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9ed40>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9ed40>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9c7c0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9c7c0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9d940>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9d940>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9e5c0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134f9e5c0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fdd1c0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fdd1c0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fdf4c0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fdf4c0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fdca40>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fdca40>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fdede0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fdede0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fc1440>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fc1440>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fc1620>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fc1620>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fc2f20>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fc2f20>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fc3380>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x134fc3380>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+03:59:10 | INFO    | ptq_study | efficientnet_b0_kfold2 done in 457s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}
+03:59:10 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold3_best.pth (best epoch 2)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135461c60>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135461c60>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135461260>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135461260>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135460860>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135460860>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135487e20>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135487e20>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135487560>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135487560>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135484680>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135484680>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135485760>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135485760>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135486520>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135486520>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354c8cc0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354c8cc0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354ca980>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354ca980>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354c8680>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354c8680>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354cb100>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354cb100>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354ac5e0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354ac5e0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354ae480>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354ae480>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354afe20>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354afe20>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354ae200>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354ae200>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+04:06:48 | INFO    | ptq_study | efficientnet_b0_kfold3 done in 457s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}
+04:06:48 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold4_best.pth (best epoch 12)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354636a0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1354636a0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135463b00>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135463b00>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135400720>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135400720>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135403100>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135403100>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1356ce700>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1356ce700>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1356cf7e0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1356cf7e0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135ac7420>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135ac7420>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135ac5260>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135ac5260>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135ac7600>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135ac7600>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135ac4cc0>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135ac4cc0>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135a4b420>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135a4b420>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135a4b380>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135a4b380>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135793100>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135793100>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135793c40>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135793c40>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135792160>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x135792160>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+/Users/sajan/sajan/thesis/.venv/lib/python3.12/site-packages/torch/ao/quantization/fx/utils.py:994: UserWarning: QConfig must specify a FixedQParamsObserver or a FixedQParamsFakeQuantize for fixed qparams ops, ignoring QConfig(activation=functools.partial(<class 'torch.ao.quantization.observer.HistogramObserver'>, reduce_range=False){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1358ecc20>}, weight=functools.partial(<class 'torch.ao.quantization.observer.PerChannelMinMaxObserver'>, dtype=torch.qint8, qscheme=torch.per_channel_symmetric){'factory_kwargs': <function _add_module_to_qconfig_obs_ctr.<locals>.get_factory_kwargs_based_on_module_device at 0x1358ecc20>}).
+Please use torch.ao.quantization.get_default_qconfig_mapping or torch.ao.quantization.get_default_qat_qconfig_mapping. Example:
+    qconfig_mapping = get_default_qconfig_mapping("fbgemm")
+    model = prepare_fx(model, qconfig_mapping, example_inputs)
+  _activation_post_process_satisfies_dtype_config_constraints(
+04:14:25 | INFO    | ptq_study | efficientnet_b0_kfold4 done in 458s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}

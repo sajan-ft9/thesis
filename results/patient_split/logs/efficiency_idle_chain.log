@@ -1,0 +1,6 @@
+[Tue Nov 17 17:09:44 +0545 2026] waiting for load < 2.0 (now 13.65)
+[Tue Nov 17 17:13:45 +0545 2026] waiter replaced by version with 30-min fallback (no measurement had started)
+[Tue Nov 17 17:13:59 +0545 2026] waiting for load < 2.0 (now 2.95); fallback start at 17:43
+[Tue Nov 17 17:14:59 +0545 2026] load 2.05 — starting
+[Tue Nov 17 17:30:16 +0545 2026] efficiency done (load now 4.98)
+[Tue Nov 17 17:30:53 +0545 2026] idle efficiency + final analysis complete

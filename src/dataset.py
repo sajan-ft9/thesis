@@ -13,13 +13,14 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
 import torch
 from PIL import Image
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedGroupKFold, train_test_split
 from torch.utils.data import DataLoader, Dataset
 
 from .config import Config
@@ -39,6 +40,9 @@ __all__ = [
     "build_dataloaders",
     "build_dataloaders_from_samples",
     "deduplicate_samples",
+    "patient_id",
+    "patient_groups",
+    "exclude_patients",
 ]
 
 logger = get_logger("dataset")
@@ -116,12 +120,71 @@ def class_distribution(samples: Iterable[Sample]) -> dict[str, int]:
     return counts
 
 
+# Original Kermany filenames encode the patient:
+#   PNEUMONIA: person1234_bacteria_5678.jpeg / person1234_virus_5678.jpeg
+#   NORMAL:    IM-0115-0001.jpeg, NORMAL2-IM-1427-0001.jpeg
+# Each prefix is its own numbering namespace. Evidence for bacteria vs virus being
+# separate: in the official release the train/test splits share 0 same-type person
+# numbers (out of >1,000) yet 170 cross-type ones, i.e. the authors split by patient
+# within each type and person1_bacteria != person1_virus. Merging them would invent
+# train/test "leaks" that do not exist.
+_PATIENT_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"^person(?P<num>\d+)_(?P<ns>bacteria|virus)_", re.IGNORECASE),
+    re.compile(r"^(?P<ns>NORMAL2-IM)-(?P<num>\d+)-", re.IGNORECASE),
+    re.compile(r"^(?P<ns>IM)-(?P<num>\d+)-", re.IGNORECASE),
+)
+
+
+def patient_id(path: str) -> str | None:
+    """Return the patient identifier encoded in an original Kermany filename, or None."""
+    name = Path(path).name
+    for pattern in _PATIENT_PATTERNS:
+        match = pattern.match(name)
+        if match:
+            ns = match.group("ns").lower().replace("-", "")
+            return f"{ns}{int(match.group('num'))}"
+    return None
+
+
+def patient_groups(samples: list[Sample]) -> list[str]:
+    """Group key per sample: its patient ID, or its own path when no ID can be parsed
+    (so unparseable images are treated as independent, i.e. the old image-level split)."""
+    return [patient_id(p) or f"path:{p}" for p, _ in samples]
+
+
+def exclude_patients(samples: list[Sample], reference: list[Sample]) -> tuple[list[Sample], list[str]]:
+    """Drop samples whose patient also appears in ``reference`` (e.g. the canonical test set).
+
+    Returns ``(kept, removed_paths)``. Samples without a parseable patient ID are kept.
+    """
+    blocked = {pid for p, _ in reference if (pid := patient_id(p)) is not None}
+    kept: list[Sample] = []
+    removed: list[str] = []
+    for path, label in samples:
+        if patient_id(path) in blocked:
+            removed.append(path)
+        else:
+            kept.append((path, label))
+    return kept, removed
+
+
 def stratified_split(
-    samples: list[Sample], val_split: float, seed: int
+    samples: list[Sample], val_split: float, seed: int, group_by_patient: bool = False
 ) -> tuple[list[Sample], list[Sample]]:
-    """Stratified train/validation split preserving class proportions."""
+    """Stratified train/validation split preserving class proportions.
+
+    With ``group_by_patient`` all images of one patient land on the same side
+    (StratifiedGroupKFold with ``round(1/val_split)`` folds; the first fold is the
+    validation set), so the validation score is not inflated by same-patient images.
+    """
     if not 0.0 < val_split < 1.0:
         raise ValueError(f"val_split must be in (0, 1); got {val_split}")
+    if group_by_patient:
+        n_splits = max(2, round(1 / val_split))
+        labels = [s[1] for s in samples]
+        sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=seed)
+        train_idx, val_idx = next(sgkf.split(samples, labels, patient_groups(samples)))
+        return sorted(samples[i] for i in train_idx), sorted(samples[i] for i in val_idx)
     paths = [s[0] for s in samples]
     labels = [s[1] for s in samples]
     p_train, p_val, y_train, y_val = train_test_split(
@@ -211,8 +274,25 @@ def verify_no_leakage(
             if len(owning) > 1:
                 content_leaks[digest] = sorted(owning)
 
-    clean = not path_leaks and not content_leaks
-    return {"path_leaks": path_leaks, "content_leaks": content_leaks, "clean": clean}
+    # Patient-level overlap (only for images whose filename encodes a patient ID).
+    patient_sets = {
+        name: {pid for p, _ in s if (pid := patient_id(p)) is not None} for name, s in splits.items()
+    }
+    patient_leaks: dict[str, list[str]] = {}
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            overlap = patient_sets[names[i]] & patient_sets[names[j]]
+            if overlap:
+                patient_leaks[f"{names[i]}|{names[j]}"] = sorted(overlap)
+
+    clean = not path_leaks and not content_leaks and not patient_leaks
+    return {
+        "path_leaks": path_leaks,
+        "content_leaks": content_leaks,
+        "patient_leaks": patient_leaks,
+        "n_patients": {name: len(s) for name, s in patient_sets.items()},
+        "clean": clean,
+    }
 
 
 def compute_dataset_statistics(cfg: Config, seed: int | None = None) -> dict[str, object]:
@@ -221,7 +301,9 @@ def compute_dataset_statistics(cfg: Config, seed: int | None = None) -> dict[str
     root = Path(cfg.data.root)
     train_samples = scan_split(root / cfg.data.train_dirname)
     test_samples = scan_split(root / cfg.data.test_dirname)
-    train_only, val_only = stratified_split(train_samples, cfg.data.val_split, seed)
+    train_only, val_only = stratified_split(
+        train_samples, cfg.data.val_split, seed, cfg.data.group_by_patient
+    )
 
     rows = []
     for split_name, samples in [
@@ -305,6 +387,17 @@ def build_dataloaders_from_samples(
     )
 
 
+def prepare_train_pool(cfg: Config, train_pool: list[Sample], test_samples: list[Sample]) -> list[Sample]:
+    """With patient grouping on, drop train-pool images of patients who are in the
+    canonical test set (the test set itself is never modified)."""
+    if not cfg.data.group_by_patient:
+        return train_pool
+    kept, removed = exclude_patients(train_pool, test_samples)
+    if removed:
+        logger.info("Removed %d train-pool image(s) whose patient also appears in the test set", len(removed))
+    return kept
+
+
 def build_dataloaders(cfg: Config, seed: int | None = None, drop_last: bool = True) -> DataBundle:
     """Build train/val/test loaders with deterministic seeding and a stratified split."""
     seed = cfg.seed if seed is None else seed
@@ -316,7 +409,10 @@ def build_dataloaders(cfg: Config, seed: int | None = None, drop_last: bool = Tr
         all_train, removed = deduplicate_samples(all_train)
         if removed:
             logger.info("Deduplicated train pool: removed %d byte-identical duplicate image(s)", len(removed))
-    train_samples, val_samples = stratified_split(all_train, cfg.data.val_split, seed)
+    all_train = prepare_train_pool(cfg, all_train, test_samples)
+    train_samples, val_samples = stratified_split(
+        all_train, cfg.data.val_split, seed, cfg.data.group_by_patient
+    )
 
     logger.info(
         "Split sizes -> train=%d val=%d test=%d", len(train_samples), len(val_samples), len(test_samples)
@@ -340,16 +436,25 @@ def validate_dataset(cfg: Config, check_duplicates: bool = True, check_leakage: 
     raw_train, raw_val = stratified_split(all_train_raw, cfg.data.val_split, seed)
     raw_splits = {"train": raw_train, "val": raw_val, "test": test_samples}
 
-    # Then apply deduplication (as training does) and re-check.
+    # Then apply deduplication + patient handling (as training does) and re-check.
     all_train, removed = (deduplicate_samples(all_train_raw) if cfg.data.deduplicate else (all_train_raw, []))
-    train_samples, val_samples = stratified_split(all_train, cfg.data.val_split, seed)
+    n_before_patient = len(all_train)
+    all_train = prepare_train_pool(cfg, all_train, test_samples)
+    train_samples, val_samples = stratified_split(
+        all_train, cfg.data.val_split, seed, cfg.data.group_by_patient
+    )
     splits = {"train": train_samples, "val": val_samples, "test": test_samples}
 
     report: dict[str, object] = {
         "root": str(root),
         "seed": seed,
         "deduplicate": cfg.data.deduplicate,
+        "group_by_patient": cfg.data.group_by_patient,
         "n_train_duplicates_removed": len(removed),
+        "n_train_removed_test_patient_overlap": n_before_patient - len(all_train),
+        "n_images_without_patient_id": sum(
+            patient_id(p) is None for p, _ in all_train_raw + test_samples
+        ),
         "class_distribution": {name: class_distribution(s) for name, s in splits.items()},
         "split_sizes": {name: len(s) for name, s in splits.items()},
         "raw_split_sizes": {name: len(s) for name, s in raw_splits.items()},

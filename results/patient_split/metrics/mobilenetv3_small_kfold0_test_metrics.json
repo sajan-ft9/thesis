@@ -1,0 +1,58 @@
+{
+  "experiment_name": "mobilenetv3_small_kfold0",
+  "checkpoint": "models/patient_split/mobilenetv3_small_kfold0_best.pth",
+  "n_test": 624,
+  "metrics": {
+    "accuracy": 0.9038461538461539,
+    "precision": 0.8716216216216216,
+    "recall": 0.9923076923076923,
+    "sensitivity": 0.9923076923076923,
+    "specificity": 0.7564102564102564,
+    "f1": 0.9280575539568345,
+    "auc": 0.9800679377602455,
+    "tp": 387,
+    "tn": 177,
+    "fp": 57,
+    "fn": 3,
+    "threshold": 0.5,
+    "n": 624
+  },
+  "confidence_intervals": {
+    "accuracy": {
+      "point": 0.9038461538461539,
+      "low": 0.8814102564102564,
+      "high": 0.9278846153846154
+    },
+    "auc": {
+      "point": 0.9800679377602455,
+      "low": 0.9687462594525731,
+      "high": 0.9888297159611871
+    },
+    "n_boot": 1000,
+    "alpha": 0.05
+  },
+  "youden_threshold": {
+    "threshold": 0.92033451795578,
+    "sensitivity": 0.9461538461538461,
+    "specificity": 0.9230769230769231,
+    "youden_j": 0.8692307692307693
+  },
+  "n_errors": 60,
+  "n_false_positive": 57,
+  "n_false_negative": 3,
+  "figures": {
+    "confusion_matrix": {
+      "png": "results/patient_split/confusion_matrices/mobilenetv3_small_kfold0_confusion_matrix.png",
+      "pdf": "results/patient_split/confusion_matrices/mobilenetv3_small_kfold0_confusion_matrix.pdf"
+    },
+    "roc_curve": {
+      "png": "results/patient_split/roc_curves/mobilenetv3_small_kfold0_roc_curve.png",
+      "pdf": "results/patient_split/roc_curves/mobilenetv3_small_kfold0_roc_curve.pdf"
+    },
+    "pr_curve": {
+      "png": "results/patient_split/figures/mobilenetv3_small_kfold0_pr_curve.png",
+      "pdf": "results/patient_split/figures/mobilenetv3_small_kfold0_pr_curve.pdf"
+    }
+  },
+  "error_cases_csv": "results/patient_split/metrics/mobilenetv3_small_kfold0_error_cases.csv"
+}

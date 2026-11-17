@@ -1,0 +1,212 @@
+21:55:02 | INFO    | kfold | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+21:55:02 | INFO    | kfold | === Fold 1/5 (efficientnet_b0_kfold0) ===
+21:55:02 | INFO    | kfold | Fold 0 split sizes -> train=4165 val=1041 test=624
+21:55:02 | INFO    | train | Experiment 'efficientnet_b0_kfold0' | device=mps | seed=42
+21:55:02 | INFO    | train | Train class balance: {'Normal': 1079, 'Pneumonia': 3086}
+21:55:02 | INFO    | models | Built efficientnet_b0 | total params=4,338,301 trainable=4,029,641 (92.9%)
+21:56:48 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3472 tr_auc 0.9523 | va_loss 0.3013 va_auc 0.9918 *best*
+21:58:24 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2420 tr_auc 0.9825 | va_loss 0.2140 va_auc 0.9917 
+21:59:59 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2345 tr_auc 0.9836 | va_loss 0.1823 va_auc 0.9957 *best*
+22:01:35 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.2049 tr_auc 0.9887 | va_loss 0.2541 va_auc 0.9960 *best*
+22:03:14 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1918 tr_auc 0.9909 | va_loss 0.1742 va_auc 0.9963 *best*
+22:04:51 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1812 tr_auc 0.9928 | va_loss 0.2087 va_auc 0.9976 *best*
+22:06:27 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1726 tr_auc 0.9938 | va_loss 0.2129 va_auc 0.9953 
+22:06:27 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+22:08:49 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1638 tr_auc 0.9965 | va_loss 0.1825 va_auc 0.9962 
+22:11:07 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1577 tr_auc 0.9965 | va_loss 0.1905 va_auc 0.9956 
+22:13:28 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1512 tr_auc 0.9978 | va_loss 0.1928 va_auc 0.9950 
+22:15:57 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1561 tr_auc 0.9972 | va_loss 0.1990 va_auc 0.9963 
+22:18:27 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1532 tr_auc 0.9966 | va_loss 0.1784 va_auc 0.9967 
+22:20:52 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1497 tr_auc 0.9974 | va_loss 0.1840 va_auc 0.9943 
+22:20:52 | INFO    | train | Early stopping at epoch 13 (no improvement for 7 epochs)
+22:20:52 | INFO    | train | Training complete. Best epoch=6, checkpoint=models/patient_split/efficientnet_b0_kfold0_best.pth
+22:20:53 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold0_best.pth (best epoch 6)
+22:20:56 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+22:20:57 | INFO    | dataset | Split sizes -> train=4165 val=1041 test=624
+22:21:17 | INFO    | evaluate | Test metrics for efficientnet_b0_kfold0:
+22:21:17 | INFO    | evaluate |   AUC=0.9741 (95% CI 0.9590-0.9854) | Acc=0.9263 | Sens=0.9667 | Spec=0.8590 | F1=0.9425
+22:21:17 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.94      0.86      0.90       234
+   Pneumonia       0.92      0.97      0.94       390
+
+    accuracy                           0.93       624
+   macro avg       0.93      0.91      0.92       624
+weighted avg       0.93      0.93      0.93       624
+
+22:21:17 | INFO    | evaluate | Errors: 46 (FP=33, FN=13)
+22:21:17 | INFO    | kfold | Fold 0 done: best_epoch=6 val_auc=0.9976 test_auc=0.9741 test_acc=0.9263
+22:21:17 | INFO    | kfold | === Fold 2/5 (efficientnet_b0_kfold1) ===
+22:21:17 | INFO    | kfold | Fold 1 split sizes -> train=4165 val=1041 test=624
+22:21:17 | INFO    | train | Experiment 'efficientnet_b0_kfold1' | device=mps | seed=43
+22:21:17 | INFO    | train | Train class balance: {'Normal': 1079, 'Pneumonia': 3086}
+22:21:18 | INFO    | models | Built efficientnet_b0 | total params=4,338,301 trainable=4,029,641 (92.9%)
+22:23:01 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3303 tr_auc 0.9574 | va_loss 0.2897 va_auc 0.9869 *best*
+22:24:43 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2410 tr_auc 0.9845 | va_loss 0.2549 va_auc 0.9921 *best*
+22:26:23 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2218 tr_auc 0.9878 | va_loss 0.3341 va_auc 0.9873 
+22:28:05 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.2168 tr_auc 0.9871 | va_loss 0.2595 va_auc 0.9946 *best*
+22:29:45 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1933 tr_auc 0.9914 | va_loss 0.2087 va_auc 0.9888 
+22:31:28 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1836 tr_auc 0.9940 | va_loss 0.2658 va_auc 0.9936 
+22:33:05 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1771 tr_auc 0.9923 | va_loss 0.1937 va_auc 0.9951 *best*
+22:33:05 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+22:35:21 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1562 tr_auc 0.9974 | va_loss 0.2013 va_auc 0.9948 
+22:37:39 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1562 tr_auc 0.9964 | va_loss 0.2139 va_auc 0.9944 
+22:39:56 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1615 tr_auc 0.9949 | va_loss 0.1806 va_auc 0.9964 *best*
+22:42:14 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1526 tr_auc 0.9967 | va_loss 0.1786 va_auc 0.9965 *best*
+22:44:31 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1477 tr_auc 0.9977 | va_loss 0.1949 va_auc 0.9954 
+22:46:48 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1490 tr_auc 0.9968 | va_loss 0.1979 va_auc 0.9938 
+22:49:08 | INFO    | train | epoch 14 | lr 2.78e-05 | tr_loss 0.1504 tr_auc 0.9969 | va_loss 0.1765 va_auc 0.9952 
+22:51:32 | INFO    | train | epoch 15 | lr 2.61e-05 | tr_loss 0.1456 tr_auc 0.9987 | va_loss 0.1798 va_auc 0.9952 
+22:53:57 | INFO    | train | epoch 16 | lr 2.40e-05 | tr_loss 0.1405 tr_auc 0.9995 | va_loss 0.1823 va_auc 0.9945 
+22:56:22 | INFO    | train | epoch 17 | lr 2.17e-05 | tr_loss 0.1375 tr_auc 0.9997 | va_loss 0.1977 va_auc 0.9937 
+22:58:49 | INFO    | train | epoch 18 | lr 1.91e-05 | tr_loss 0.1360 tr_auc 0.9995 | va_loss 0.1791 va_auc 0.9935 
+22:58:49 | INFO    | train | Early stopping at epoch 18 (no improvement for 7 epochs)
+22:58:49 | INFO    | train | Training complete. Best epoch=11, checkpoint=models/patient_split/efficientnet_b0_kfold1_best.pth
+22:58:50 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold1_best.pth (best epoch 11)
+22:58:53 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+22:58:53 | INFO    | dataset | Split sizes -> train=4164 val=1042 test=624
+22:59:12 | INFO    | evaluate | Test metrics for efficientnet_b0_kfold1:
+22:59:12 | INFO    | evaluate |   AUC=0.9732 (95% CI 0.9566-0.9864) | Acc=0.9375 | Sens=0.9795 | Spec=0.8675 | F1=0.9514
+22:59:12 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.96      0.87      0.91       234
+   Pneumonia       0.92      0.98      0.95       390
+
+    accuracy                           0.94       624
+   macro avg       0.94      0.92      0.93       624
+weighted avg       0.94      0.94      0.94       624
+
+22:59:12 | INFO    | evaluate | Errors: 39 (FP=31, FN=8)
+22:59:12 | INFO    | kfold | Fold 1 done: best_epoch=11 val_auc=0.9965 test_auc=0.9732 test_acc=0.9375
+22:59:12 | INFO    | kfold | === Fold 3/5 (efficientnet_b0_kfold2) ===
+22:59:12 | INFO    | kfold | Fold 2 split sizes -> train=4164 val=1042 test=624
+22:59:12 | INFO    | train | Experiment 'efficientnet_b0_kfold2' | device=mps | seed=44
+22:59:12 | INFO    | train | Train class balance: {'Normal': 1078, 'Pneumonia': 3086}
+22:59:12 | INFO    | models | Built efficientnet_b0 | total params=4,338,301 trainable=4,029,641 (92.9%)
+23:00:53 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3025 tr_auc 0.9592 | va_loss 0.3765 va_auc 0.9903 *best*
+23:02:34 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2368 tr_auc 0.9832 | va_loss 0.3871 va_auc 0.9920 *best*
+23:04:15 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2269 tr_auc 0.9871 | va_loss 0.2434 va_auc 0.9928 *best*
+23:05:56 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.2010 tr_auc 0.9905 | va_loss 0.2217 va_auc 0.9922 
+23:07:38 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1892 tr_auc 0.9913 | va_loss 0.1822 va_auc 0.9952 *best*
+23:09:20 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1826 tr_auc 0.9943 | va_loss 0.2801 va_auc 0.9902 
+23:10:56 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1738 tr_auc 0.9952 | va_loss 0.2199 va_auc 0.9930 
+23:10:56 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+23:13:13 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1598 tr_auc 0.9977 | va_loss 0.1915 va_auc 0.9960 *best*
+23:15:30 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1609 tr_auc 0.9957 | va_loss 0.2094 va_auc 0.9954 
+23:17:59 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1541 tr_auc 0.9975 | va_loss 0.2129 va_auc 0.9957 
+23:20:27 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1532 tr_auc 0.9970 | va_loss 0.1986 va_auc 0.9953 
+23:22:54 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1473 tr_auc 0.9982 | va_loss 0.1869 va_auc 0.9966 *best*
+23:25:22 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1445 tr_auc 0.9988 | va_loss 0.1746 va_auc 0.9969 *best*
+23:27:49 | INFO    | train | epoch 14 | lr 2.78e-05 | tr_loss 0.1451 tr_auc 0.9981 | va_loss 0.1772 va_auc 0.9958 
+23:30:11 | INFO    | train | epoch 15 | lr 2.61e-05 | tr_loss 0.1465 tr_auc 0.9977 | va_loss 0.1673 va_auc 0.9967 
+23:32:31 | INFO    | train | epoch 16 | lr 2.40e-05 | tr_loss 0.1433 tr_auc 0.9987 | va_loss 0.1778 va_auc 0.9963 
+23:34:51 | INFO    | train | epoch 17 | lr 2.17e-05 | tr_loss 0.1409 tr_auc 0.9990 | va_loss 0.1937 va_auc 0.9948 
+23:37:11 | INFO    | train | epoch 18 | lr 1.91e-05 | tr_loss 0.1435 tr_auc 0.9983 | va_loss 0.1918 va_auc 0.9948 
+23:39:29 | INFO    | train | epoch 19 | lr 1.64e-05 | tr_loss 0.1450 tr_auc 0.9979 | va_loss 0.1866 va_auc 0.9958 
+23:41:46 | INFO    | train | epoch 20 | lr 1.36e-05 | tr_loss 0.1409 tr_auc 0.9988 | va_loss 0.1949 va_auc 0.9959 
+23:41:46 | INFO    | train | Early stopping at epoch 20 (no improvement for 7 epochs)
+23:41:47 | INFO    | train | Training complete. Best epoch=13, checkpoint=models/patient_split/efficientnet_b0_kfold2_best.pth
+23:41:47 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold2_best.pth (best epoch 13)
+23:41:50 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+23:41:50 | INFO    | dataset | Split sizes -> train=4165 val=1041 test=624
+23:42:09 | INFO    | evaluate | Test metrics for efficientnet_b0_kfold2:
+23:42:09 | INFO    | evaluate |   AUC=0.9692 (95% CI 0.9510-0.9846) | Acc=0.9391 | Sens=0.9846 | Spec=0.8632 | F1=0.9529
+23:42:09 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.97      0.86      0.91       234
+   Pneumonia       0.92      0.98      0.95       390
+
+    accuracy                           0.94       624
+   macro avg       0.95      0.92      0.93       624
+weighted avg       0.94      0.94      0.94       624
+
+23:42:09 | INFO    | evaluate | Errors: 38 (FP=32, FN=6)
+23:42:09 | INFO    | kfold | Fold 2 done: best_epoch=13 val_auc=0.9969 test_auc=0.9692 test_acc=0.9391
+23:42:09 | INFO    | kfold | === Fold 4/5 (efficientnet_b0_kfold3) ===
+23:42:09 | INFO    | kfold | Fold 3 split sizes -> train=4165 val=1041 test=624
+23:42:09 | INFO    | train | Experiment 'efficientnet_b0_kfold3' | device=mps | seed=45
+23:42:09 | INFO    | train | Train class balance: {'Normal': 1078, 'Pneumonia': 3087}
+23:42:09 | INFO    | models | Built efficientnet_b0 | total params=4,338,301 trainable=4,029,641 (92.9%)
+23:43:44 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3241 tr_auc 0.9545 | va_loss 0.4153 va_auc 0.9858 *best*
+23:45:19 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2254 tr_auc 0.9871 | va_loss 0.3506 va_auc 0.9935 *best*
+23:46:55 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2230 tr_auc 0.9859 | va_loss 0.2401 va_auc 0.9845 
+23:48:30 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.1977 tr_auc 0.9923 | va_loss 0.2997 va_auc 0.9875 
+23:50:05 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1996 tr_auc 0.9904 | va_loss 0.2630 va_auc 0.9894 
+23:51:40 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1843 tr_auc 0.9925 | va_loss 0.2765 va_auc 0.9894 
+23:53:15 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1763 tr_auc 0.9948 | va_loss 0.2396 va_auc 0.9879 
+23:53:15 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+23:55:32 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1637 tr_auc 0.9964 | va_loss 0.2525 va_auc 0.9857 
+23:57:49 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1533 tr_auc 0.9966 | va_loss 0.2290 va_auc 0.9859 
+23:57:49 | INFO    | train | Early stopping at epoch 9 (no improvement for 7 epochs)
+23:57:49 | INFO    | train | Training complete. Best epoch=2, checkpoint=models/patient_split/efficientnet_b0_kfold3_best.pth
+23:57:50 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold3_best.pth (best epoch 2)
+23:57:53 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+23:57:53 | INFO    | dataset | Split sizes -> train=4165 val=1041 test=624
+23:58:12 | INFO    | evaluate | Test metrics for efficientnet_b0_kfold3:
+23:58:12 | INFO    | evaluate |   AUC=0.9709 (95% CI 0.9567-0.9822) | Acc=0.9263 | Sens=0.9513 | Spec=0.8846 | F1=0.9416
+23:58:12 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.92      0.88      0.90       234
+   Pneumonia       0.93      0.95      0.94       390
+
+    accuracy                           0.93       624
+   macro avg       0.92      0.92      0.92       624
+weighted avg       0.93      0.93      0.93       624
+
+23:58:12 | INFO    | evaluate | Errors: 46 (FP=27, FN=19)
+23:58:12 | INFO    | kfold | Fold 3 done: best_epoch=2 val_auc=0.9935 test_auc=0.9709 test_acc=0.9263
+23:58:12 | INFO    | kfold | === Fold 5/5 (efficientnet_b0_kfold4) ===
+23:58:12 | INFO    | kfold | Fold 4 split sizes -> train=4165 val=1041 test=624
+23:58:12 | INFO    | train | Experiment 'efficientnet_b0_kfold4' | device=mps | seed=46
+23:58:12 | INFO    | train | Train class balance: {'Normal': 1078, 'Pneumonia': 3087}
+23:58:12 | INFO    | models | Built efficientnet_b0 | total params=4,338,301 trainable=4,029,641 (92.9%)
+23:59:47 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3915 tr_auc 0.9463 | va_loss 0.3663 va_auc 0.9877 *best*
+00:01:22 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2394 tr_auc 0.9827 | va_loss 0.2440 va_auc 0.9902 *best*
+00:02:58 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2327 tr_auc 0.9857 | va_loss 0.3612 va_auc 0.9937 *best*
+00:04:32 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.2195 tr_auc 0.9868 | va_loss 0.2834 va_auc 0.9892 
+00:06:08 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1962 tr_auc 0.9908 | va_loss 0.1839 va_auc 0.9951 *best*
+00:07:43 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1833 tr_auc 0.9922 | va_loss 0.2502 va_auc 0.9938 
+00:09:18 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1792 tr_auc 0.9931 | va_loss 0.1744 va_auc 0.9949 
+00:09:18 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+00:11:35 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1614 tr_auc 0.9957 | va_loss 0.1863 va_auc 0.9936 
+00:13:53 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1563 tr_auc 0.9969 | va_loss 0.1768 va_auc 0.9955 *best*
+00:16:09 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1497 tr_auc 0.9978 | va_loss 0.1893 va_auc 0.9932 
+00:18:26 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1513 tr_auc 0.9982 | va_loss 0.1749 va_auc 0.9946 
+00:20:43 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1487 tr_auc 0.9976 | va_loss 0.1624 va_auc 0.9966 *best*
+00:23:00 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1489 tr_auc 0.9988 | va_loss 0.1677 va_auc 0.9953 
+00:25:17 | INFO    | train | epoch 14 | lr 2.78e-05 | tr_loss 0.1436 tr_auc 0.9988 | va_loss 0.1776 va_auc 0.9937 
+00:27:34 | INFO    | train | epoch 15 | lr 2.61e-05 | tr_loss 0.1453 tr_auc 0.9981 | va_loss 0.1728 va_auc 0.9951 
+00:29:51 | INFO    | train | epoch 16 | lr 2.40e-05 | tr_loss 0.1448 tr_auc 0.9988 | va_loss 0.1633 va_auc 0.9953 
+00:32:08 | INFO    | train | epoch 17 | lr 2.17e-05 | tr_loss 0.1440 tr_auc 0.9984 | va_loss 0.1903 va_auc 0.9933 
+00:34:25 | INFO    | train | epoch 18 | lr 1.91e-05 | tr_loss 0.1397 tr_auc 0.9993 | va_loss 0.1772 va_auc 0.9933 
+00:36:41 | INFO    | train | epoch 19 | lr 1.64e-05 | tr_loss 0.1366 tr_auc 0.9995 | va_loss 0.1842 va_auc 0.9936 
+00:36:41 | INFO    | train | Early stopping at epoch 19 (no improvement for 7 epochs)
+00:36:41 | INFO    | train | Training complete. Best epoch=12, checkpoint=models/patient_split/efficientnet_b0_kfold4_best.pth
+00:36:42 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold4_best.pth (best epoch 12)
+00:36:45 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+00:36:45 | INFO    | dataset | Split sizes -> train=4164 val=1042 test=624
+00:37:03 | INFO    | evaluate | Test metrics for efficientnet_b0_kfold4:
+00:37:03 | INFO    | evaluate |   AUC=0.9722 (95% CI 0.9578-0.9843) | Acc=0.9103 | Sens=0.9846 | Spec=0.7863 | F1=0.9320
+00:37:03 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.97      0.79      0.87       234
+   Pneumonia       0.88      0.98      0.93       390
+
+    accuracy                           0.91       624
+   macro avg       0.93      0.89      0.90       624
+weighted avg       0.92      0.91      0.91       624
+
+00:37:03 | INFO    | evaluate | Errors: 56 (FP=50, FN=6)
+00:37:04 | INFO    | kfold | Fold 4 done: best_epoch=12 val_auc=0.9966 test_auc=0.9722 test_acc=0.9103
+00:37:04 | INFO    | kfold | K-fold CV summary (n=5 folds):
+00:37:04 | INFO    | kfold |   auc          mean=0.9719 std=0.0017 range=[0.9692, 0.9741]
+00:37:04 | INFO    | kfold |   accuracy     mean=0.9279 std=0.0103 range=[0.9103, 0.9391]
+00:37:04 | INFO    | kfold |   sensitivity  mean=0.9733 std=0.0128 range=[0.9513, 0.9846]
+00:37:04 | INFO    | kfold |   specificity  mean=0.8521 std=0.0340 range=[0.7863, 0.8846]
+00:37:04 | INFO    | kfold |   f1           mean=0.9441 std=0.0075 range=[0.9320, 0.9529]
+00:37:04 | INFO    | kfold | Saved to results/patient_split/metrics/efficientnet_b0_kfold.json

@@ -1,0 +1,83 @@
+04:14:31 | INFO    | kfold | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+04:14:32 | INFO    | inference | Loaded resnet18 checkpoint from models/patient_split/resnet18_kfold0_best.pth (best epoch 10)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+/opt/homebrew/Cellar/python@3.12/3.12.13_2/Frameworks/Python.framework/Versions/3.12/lib/python3.12/ast.py:407: UserWarning: The TorchScript type system doesn't support instance-level annotations on empty non-base types in `__init__`. Instead, either 1) use a type annotation in the class body, or 2) wrap the type in `torch.jit.Attribute`.
+  return visitor(node)
+04:20:15 | INFO    | ptq_study | resnet18_kfold0 done in 343s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}
+04:20:15 | INFO    | inference | Loaded resnet18 checkpoint from models/patient_split/resnet18_kfold1_best.pth (best epoch 5)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+04:25:58 | INFO    | ptq_study | resnet18_kfold1 done in 343s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}
+04:25:58 | INFO    | inference | Loaded resnet18 checkpoint from models/patient_split/resnet18_kfold2_best.pth (best epoch 8)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+04:31:41 | INFO    | ptq_study | resnet18_kfold2 done in 343s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}
+04:31:41 | INFO    | inference | Loaded resnet18 checkpoint from models/patient_split/resnet18_kfold3_best.pth (best epoch 9)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+04:37:25 | INFO    | ptq_study | resnet18_kfold3 done in 344s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}
+04:37:25 | INFO    | inference | Loaded resnet18 checkpoint from models/patient_split/resnet18_kfold4_best.pth (best epoch 7)
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:102: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  prepared = prepare_fx(m, get_default_qconfig_mapping(backend), (torch.randn(1, 3, 224, 224),))
+/Users/sajan/sajan/thesis/scripts/run_ptq_study.py:106: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  return convert_fx(prepared)
+04:43:08 | INFO    | ptq_study | resnet18_kfold4 done in 344s: {'FP32': 'ok', 'PTQ-default': 'ok', 'PTQ-perchannel': 'ok'}

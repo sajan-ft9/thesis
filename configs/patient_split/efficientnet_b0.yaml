@@ -1,0 +1,15 @@
+# Patient-level split on the ORIGINAL Kermany release (Mendeley ChestXRay2017, filenames
+# carry patient IDs). Every patient's images stay on one side of train/val/folds, and
+# train-pool images of patients in the canonical test set are dropped.
+# Writes to separate model/result folders so the earlier image-level runs are preserved.
+extends: ../efficientnet_b0.yaml
+
+experiment_name: efficientnet_b0
+
+data:
+  root: data/raw/kermany_original/chest_xray
+  group_by_patient: true
+
+paths:
+  models_dir: models/patient_split
+  results_dir: results/patient_split

@@ -57,6 +57,7 @@ class DataConfig:
     num_workers: int = 2
     pin_memory: bool = True
     deduplicate: bool = True   # drop byte-identical duplicate images from the train pool before splitting
+    group_by_patient: bool = False  # keep each patient's images on one side of every split (needs original filenames)
 
 
 @dataclass

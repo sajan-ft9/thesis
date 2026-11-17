@@ -1,0 +1,12 @@
+05:03:01 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold0_best.pth (best epoch 6)
+05:09:15 | INFO    | inference | Loaded resnet18 checkpoint from models/patient_split/resnet18_kfold0_best.pth (best epoch 10)
+05:13:30 | INFO    | inference | Loaded mobilenetv3_small checkpoint from models/patient_split/mobilenetv3_small_kfold0_best.pth (best epoch 11)
+efficientnet_b0 FP32 {'size_mb': 17.058, 'peak_ram_mb': 1173.1, 'latency_mean_ms': 118.418, 'latency_p95_ms': 119.751}
+efficientnet_b0 PTQ-default {'size_mb': 4.473, 'peak_ram_mb': 653.5, 'latency_mean_ms': 10.657, 'latency_p95_ms': 10.765}
+efficientnet_b0 PTQ-perchannel {'size_mb': 4.983, 'peak_ram_mb': 653.8, 'latency_mean_ms': 10.737, 'latency_p95_ms': 10.833}
+resnet18 FP32 {'size_mb': 43.285, 'peak_ram_mb': 706.8, 'latency_mean_ms': 10.815, 'latency_p95_ms': 10.897}
+resnet18 PTQ-default {'size_mb': 10.865, 'peak_ram_mb': 434.6, 'latency_mean_ms': 13.037, 'latency_p95_ms': 13.324}
+resnet18 PTQ-perchannel {'size_mb': 10.953, 'peak_ram_mb': 434.9, 'latency_mean_ms': 13.086, 'latency_p95_ms': 13.372}
+mobilenetv3_small FP32 {'size_mb': 4.42, 'peak_ram_mb': 355.8, 'latency_mean_ms': 40.283, 'latency_p95_ms': 40.509}
+mobilenetv3_small PTQ-default {'size_mb': 1.181, 'peak_ram_mb': 254.7, 'latency_mean_ms': 1.982, 'latency_p95_ms': 2.075}
+mobilenetv3_small PTQ-perchannel {'size_mb': 1.351, 'peak_ram_mb': 254.9, 'latency_mean_ms': 1.977, 'latency_p95_ms': 2.067}

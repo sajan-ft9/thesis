@@ -1,0 +1,9 @@
+[Mon Nov 16 22:10:05 +0545 2026] waiting for training process 3256 to exit
+[Tue Nov 17 03:36:12 +0545 2026] PTQ study: efficientnet_b0
+[Tue Nov 17 04:14:26 +0545 2026] PTQ study: resnet18
+[Tue Nov 17 04:43:09 +0545 2026] PTQ study: mobilenetv3
+[Tue Nov 17 05:02:31 +0545 2026] analysis (without efficiency)
+[Tue Nov 17 05:03:00 +0545 2026] efficiency (isolated processes)
+[Tue Nov 17 05:16:18 +0545 2026] analysis (with efficiency)
+[Tue Nov 17 05:16:46 +0545 2026] RQ3 occlusion
+[Tue Nov 17 05:56:38 +0545 2026] step 2 + 4 complete

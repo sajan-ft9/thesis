@@ -1,0 +1,23 @@
+{
+  "model": "resnet18",
+  "fold": 0,
+  "checkpoint": "models/patient_split/resnet18_kfold0_best.pth",
+  "backend": "qnnpack",
+  "calibration_images": 512,
+  "n": {
+    "val": 1041,
+    "test": 624,
+    "rsna": 2000
+  },
+  "variant_status": {
+    "FP32": "ok",
+    "PTQ-default": "ok",
+    "PTQ-perchannel": "ok"
+  },
+  "saved_int8_artifacts": {
+    "PTQ-default": "models/patient_split/ptq/resnet18_kfold0_PTQ-default.pt",
+    "PTQ-perchannel": "models/patient_split/ptq/resnet18_kfold0_PTQ-perchannel.pt"
+  },
+  "seconds": 343.2,
+  "torch": "2.12.0"
+}

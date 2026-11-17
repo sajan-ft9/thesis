@@ -1,0 +1,14 @@
+[Tue Nov 17 12:44:30 +0545 2026] B: QAT mobilenetv3 fold 0
+[Tue Nov 17 12:44:30 +0545 2026] A: waiting for EfficientNet fold 3 (pid 24363)
+[Tue Nov 17 13:07:04 +0545 2026] B: QAT mobilenetv3 fold 1
+[Tue Nov 17 13:17:31 +0545 2026] A: QAT efficientnet_b0 fold 4
+[Tue Nov 17 13:29:05 +0545 2026] B: QAT mobilenetv3 fold 2
+[Tue Nov 17 13:52:01 +0545 2026] B: QAT mobilenetv3 fold 3
+[Tue Nov 17 14:15:16 +0545 2026] B: QAT mobilenetv3 fold 4
+[Tue Nov 17 14:38:34 +0545 2026] B: done
+[Tue Nov 17 14:39:52 +0545 2026] A: done
+[Tue Nov 17 14:39:52 +0545 2026] all 10 QAT results present
+[Tue Nov 17 14:39:52 +0545 2026] efficiency
+[Tue Nov 17 14:59:45 +0545 2026] analysis
+[Tue Nov 17 15:00:28 +0545 2026] RQ3 occlusion
+[Tue Nov 17 16:04:46 +0545 2026] QAT chain complete

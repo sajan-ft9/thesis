@@ -1,0 +1,63 @@
+{
+  "model": "efficientnet_b0",
+  "fold": 0,
+  "checkpoint": "models/patient_split/efficientnet_b0_kfold0_best.pth",
+  "backend": "qnnpack",
+  "calibration_images": 512,
+  "n": {
+    "val": 1041,
+    "test": 624,
+    "rsna": 2000
+  },
+  "variant_status": {
+    "FP32": "ok",
+    "PTQ-default": "ok",
+    "PTQ-perchannel": "ok",
+    "QAT": "ok"
+  },
+  "saved_int8_artifacts": {
+    "PTQ-default": "models/patient_split/ptq/efficientnet_b0_kfold0_PTQ-default.pt",
+    "PTQ-perchannel": "models/patient_split/ptq/efficientnet_b0_kfold0_PTQ-perchannel.pt"
+  },
+  "seconds": 457.1,
+  "torch": "2.12.0",
+  "qat": {
+    "epochs": 3,
+    "lr": 1e-05,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "activation_calibration_images": 512,
+    "activation_quantizers_frozen": 186,
+    "freeze_bn_after_epoch": 1,
+    "freeze_observers_after_epoch": 2,
+    "backend": "qnnpack",
+    "device": "cpu",
+    "threads": 4,
+    "epoch_log": [
+      {
+        "epoch": 1,
+        "train_loss": 0.18540918609270682,
+        "seconds": 1119.9,
+        "bn_frozen": false,
+        "observers_frozen": false
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.17707146004988597,
+        "seconds": 4091.3,
+        "bn_frozen": true,
+        "observers_frozen": false
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.16477384618841684,
+        "seconds": 1180.2,
+        "bn_frozen": true,
+        "observers_frozen": true
+      }
+    ],
+    "train_plus_convert_seconds": 6449.4,
+    "total_seconds": 6522.3,
+    "saved_artifact": "models/patient_split/ptq/efficientnet_b0_kfold0_QAT.pt"
+  }
+}

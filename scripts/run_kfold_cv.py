@@ -30,10 +30,16 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sklearn.model_selection import StratifiedKFold
+from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
 
 from src.config import Config, add_config_cli_args, config_from_cli
-from src.dataset import build_dataloaders_from_samples, deduplicate_samples, scan_split
+from src.dataset import (
+    build_dataloaders_from_samples,
+    deduplicate_samples,
+    patient_groups,
+    prepare_train_pool,
+    scan_split,
+)
 from src.evaluate import evaluate_checkpoint
 from src.train import train
 from src.utils import ensure_dir, get_logger, load_json, save_json
@@ -41,7 +47,12 @@ from src.utils import ensure_dir, get_logger, load_json, save_json
 logger = get_logger("kfold")
 
 
-def run_kfold(cfg: Config, folds: int, cv_seed: int) -> dict[str, Any]:
+def build_folds(cfg: Config, folds: int, cv_seed: int):
+    """Return ``(all_train, test_samples, [(train_idx, val_idx), ...])`` exactly as used for training.
+
+    Shared with downstream analyses (e.g. ``scripts/run_ptq_study.py``) so they can rebuild
+    each fold's validation set without re-implementing the split.
+    """
     root = Path(cfg.data.root)
     all_train = scan_split(root / cfg.data.train_dirname)
     test_samples = scan_split(root / cfg.data.test_dirname)
@@ -50,13 +61,27 @@ def run_kfold(cfg: Config, folds: int, cv_seed: int) -> dict[str, Any]:
         if removed:
             logger.info("Deduplicated train pool: removed %d byte-identical duplicate image(s)", len(removed))
 
+    all_train = prepare_train_pool(cfg, all_train, test_samples)
+
     labels = [label for _, label in all_train]
-    skf = StratifiedKFold(n_splits=folds, shuffle=True, random_state=cv_seed)
+    if cfg.data.group_by_patient:
+        # Every patient's images stay inside one fold (no same-patient train/val leakage).
+        splitter = StratifiedGroupKFold(n_splits=folds, shuffle=True, random_state=cv_seed)
+        fold_iter = splitter.split(all_train, labels, patient_groups(all_train))
+    else:
+        splitter = StratifiedKFold(n_splits=folds, shuffle=True, random_state=cv_seed)
+        fold_iter = splitter.split(all_train, labels)
+    return all_train, test_samples, list(fold_iter)
+
+
+def run_kfold(cfg: Config, folds: int, cv_seed: int) -> dict[str, Any]:
+    root = Path(cfg.data.root)
+    all_train, test_samples, fold_splits = build_folds(cfg, folds, cv_seed)
 
     base_name = cfg.experiment_name
     fold_results: list[dict[str, Any]] = []
 
-    for fold_idx, (train_idx, val_idx) in enumerate(skf.split(all_train, labels)):
+    for fold_idx, (train_idx, val_idx) in enumerate(fold_splits):
         fold_name = f"{base_name}_kfold{fold_idx}"
         logger.info("=== Fold %d/%d (%s) ===", fold_idx + 1, folds, fold_name)
 
@@ -90,7 +115,14 @@ def run_kfold(cfg: Config, folds: int, cv_seed: int) -> dict[str, Any]:
             test_summary["metrics"]["auc"], test_summary["metrics"]["accuracy"],
         )
 
-    return {"folds": folds, "cv_seed": cv_seed, "base_experiment": base_name, "fold_results": fold_results}
+    return {
+        "folds": folds,
+        "cv_seed": cv_seed,
+        "group_by_patient": cfg.data.group_by_patient,
+        "data_root": str(root),
+        "base_experiment": base_name,
+        "fold_results": fold_results,
+    }
 
 
 def _agg(values: list[float]) -> dict[str, float]:

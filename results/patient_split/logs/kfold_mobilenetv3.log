@@ -1,0 +1,226 @@
+02:11:17 | INFO    | kfold | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+02:11:18 | INFO    | kfold | === Fold 1/5 (mobilenetv3_small_kfold0) ===
+02:11:18 | INFO    | kfold | Fold 0 split sizes -> train=4165 val=1041 test=624
+02:11:18 | INFO    | train | Experiment 'mobilenetv3_small_kfold0' | device=mps | seed=42
+02:11:18 | INFO    | train | Train class balance: {'Normal': 1079, 'Pneumonia': 3086}
+02:11:18 | INFO    | models | Built mobilenetv3_small | total params=1,076,129 trainable=1,051,905 (97.7%)
+02:12:10 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.4492 tr_auc 0.9367 | va_loss 0.3535 va_auc 0.9852 *best*
+02:13:00 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2357 tr_auc 0.9844 | va_loss 0.2037 va_auc 0.9935 *best*
+02:13:49 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2103 tr_auc 0.9894 | va_loss 0.2039 va_auc 0.9948 *best*
+02:14:39 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.1940 tr_auc 0.9901 | va_loss 0.2042 va_auc 0.9966 *best*
+02:15:28 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1788 tr_auc 0.9946 | va_loss 0.1611 va_auc 0.9979 *best*
+02:16:18 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1744 tr_auc 0.9951 | va_loss 0.1792 va_auc 0.9978 
+02:17:07 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1678 tr_auc 0.9962 | va_loss 0.1763 va_auc 0.9965 
+02:17:07 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+02:18:02 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1654 tr_auc 0.9962 | va_loss 0.1656 va_auc 0.9974 
+02:18:57 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1576 tr_auc 0.9960 | va_loss 0.1725 va_auc 0.9971 
+02:19:51 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1572 tr_auc 0.9977 | va_loss 0.1639 va_auc 0.9976 
+02:20:46 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1602 tr_auc 0.9967 | va_loss 0.1560 va_auc 0.9979 *best*
+02:21:40 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1577 tr_auc 0.9963 | va_loss 0.1654 va_auc 0.9973 
+02:22:34 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1590 tr_auc 0.9969 | va_loss 0.1780 va_auc 0.9971 
+02:23:29 | INFO    | train | epoch 14 | lr 2.78e-05 | tr_loss 0.1527 tr_auc 0.9973 | va_loss 0.1648 va_auc 0.9977 
+02:24:23 | INFO    | train | epoch 15 | lr 2.61e-05 | tr_loss 0.1609 tr_auc 0.9965 | va_loss 0.1724 va_auc 0.9972 
+02:25:17 | INFO    | train | epoch 16 | lr 2.40e-05 | tr_loss 0.1492 tr_auc 0.9988 | va_loss 0.1673 va_auc 0.9976 
+02:26:12 | INFO    | train | epoch 17 | lr 2.17e-05 | tr_loss 0.1476 tr_auc 0.9990 | va_loss 0.1629 va_auc 0.9973 
+02:27:06 | INFO    | train | epoch 18 | lr 1.91e-05 | tr_loss 0.1459 tr_auc 0.9991 | va_loss 0.1643 va_auc 0.9975 
+02:27:06 | INFO    | train | Early stopping at epoch 18 (no improvement for 7 epochs)
+02:27:06 | INFO    | train | Training complete. Best epoch=11, checkpoint=models/patient_split/mobilenetv3_small_kfold0_best.pth
+02:27:07 | INFO    | inference | Loaded mobilenetv3_small checkpoint from models/patient_split/mobilenetv3_small_kfold0_best.pth (best epoch 11)
+02:27:08 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+02:27:09 | INFO    | dataset | Split sizes -> train=4165 val=1041 test=624
+02:27:26 | INFO    | evaluate | Test metrics for mobilenetv3_small_kfold0:
+02:27:26 | INFO    | evaluate |   AUC=0.9801 (95% CI 0.9687-0.9888) | Acc=0.9038 | Sens=0.9923 | Spec=0.7564 | F1=0.9281
+02:27:26 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.98      0.76      0.86       234
+   Pneumonia       0.87      0.99      0.93       390
+
+    accuracy                           0.90       624
+   macro avg       0.93      0.87      0.89       624
+weighted avg       0.91      0.90      0.90       624
+
+02:27:26 | INFO    | evaluate | Errors: 60 (FP=57, FN=3)
+02:27:26 | INFO    | kfold | Fold 0 done: best_epoch=11 val_auc=0.9979 test_auc=0.9801 test_acc=0.9038
+02:27:26 | INFO    | kfold | === Fold 2/5 (mobilenetv3_small_kfold1) ===
+02:27:26 | INFO    | kfold | Fold 1 split sizes -> train=4165 val=1041 test=624
+02:27:26 | INFO    | train | Experiment 'mobilenetv3_small_kfold1' | device=mps | seed=43
+02:27:26 | INFO    | train | Train class balance: {'Normal': 1079, 'Pneumonia': 3086}
+02:27:26 | INFO    | models | Built mobilenetv3_small | total params=1,076,129 trainable=1,051,905 (97.7%)
+02:28:15 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3949 tr_auc 0.9453 | va_loss 0.3192 va_auc 0.9839 *best*
+02:29:05 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2322 tr_auc 0.9850 | va_loss 0.1934 va_auc 0.9938 *best*
+02:29:54 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2107 tr_auc 0.9886 | va_loss 0.1929 va_auc 0.9952 *best*
+02:30:44 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.1981 tr_auc 0.9916 | va_loss 0.1893 va_auc 0.9931 
+02:31:33 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1827 tr_auc 0.9933 | va_loss 0.1706 va_auc 0.9965 *best*
+02:32:23 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1741 tr_auc 0.9955 | va_loss 0.1858 va_auc 0.9945 
+02:33:12 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1746 tr_auc 0.9943 | va_loss 0.1884 va_auc 0.9963 
+02:33:12 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+02:34:07 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1569 tr_auc 0.9977 | va_loss 0.1748 va_auc 0.9965 *best*
+02:35:01 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1619 tr_auc 0.9962 | va_loss 0.1729 va_auc 0.9969 *best*
+02:35:56 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1643 tr_auc 0.9948 | va_loss 0.1656 va_auc 0.9969 *best*
+02:36:50 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1590 tr_auc 0.9974 | va_loss 0.1651 va_auc 0.9974 *best*
+02:37:45 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1541 tr_auc 0.9973 | va_loss 0.1709 va_auc 0.9960 
+02:38:39 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1554 tr_auc 0.9969 | va_loss 0.1687 va_auc 0.9964 
+02:39:34 | INFO    | train | epoch 14 | lr 2.78e-05 | tr_loss 0.1541 tr_auc 0.9976 | va_loss 0.1629 va_auc 0.9966 
+02:40:29 | INFO    | train | epoch 15 | lr 2.61e-05 | tr_loss 0.1507 tr_auc 0.9989 | va_loss 0.1618 va_auc 0.9969 
+02:41:24 | INFO    | train | epoch 16 | lr 2.40e-05 | tr_loss 0.1512 tr_auc 0.9978 | va_loss 0.1717 va_auc 0.9956 
+02:42:19 | INFO    | train | epoch 17 | lr 2.17e-05 | tr_loss 0.1491 tr_auc 0.9990 | va_loss 0.1754 va_auc 0.9958 
+02:43:14 | INFO    | train | epoch 18 | lr 1.91e-05 | tr_loss 0.1501 tr_auc 0.9982 | va_loss 0.1702 va_auc 0.9954 
+02:43:14 | INFO    | train | Early stopping at epoch 18 (no improvement for 7 epochs)
+02:43:14 | INFO    | train | Training complete. Best epoch=11, checkpoint=models/patient_split/mobilenetv3_small_kfold1_best.pth
+02:43:15 | INFO    | inference | Loaded mobilenetv3_small checkpoint from models/patient_split/mobilenetv3_small_kfold1_best.pth (best epoch 11)
+02:43:17 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+02:43:18 | INFO    | dataset | Split sizes -> train=4164 val=1042 test=624
+02:43:34 | INFO    | evaluate | Test metrics for mobilenetv3_small_kfold1:
+02:43:34 | INFO    | evaluate |   AUC=0.9743 (95% CI 0.9631-0.9836) | Acc=0.8894 | Sens=0.9872 | Spec=0.7265 | F1=0.9178
+02:43:34 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.97      0.73      0.83       234
+   Pneumonia       0.86      0.99      0.92       390
+
+    accuracy                           0.89       624
+   macro avg       0.91      0.86      0.87       624
+weighted avg       0.90      0.89      0.89       624
+
+02:43:34 | INFO    | evaluate | Errors: 69 (FP=64, FN=5)
+02:43:34 | INFO    | kfold | Fold 1 done: best_epoch=11 val_auc=0.9974 test_auc=0.9743 test_acc=0.8894
+02:43:34 | INFO    | kfold | === Fold 3/5 (mobilenetv3_small_kfold2) ===
+02:43:34 | INFO    | kfold | Fold 2 split sizes -> train=4164 val=1042 test=624
+02:43:34 | INFO    | train | Experiment 'mobilenetv3_small_kfold2' | device=mps | seed=44
+02:43:34 | INFO    | train | Train class balance: {'Normal': 1078, 'Pneumonia': 3086}
+02:43:34 | INFO    | models | Built mobilenetv3_small | total params=1,076,129 trainable=1,051,905 (97.7%)
+02:44:25 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3266 tr_auc 0.9525 | va_loss 0.3470 va_auc 0.9853 *best*
+02:45:15 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2245 tr_auc 0.9866 | va_loss 0.3144 va_auc 0.9873 *best*
+02:46:06 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2109 tr_auc 0.9891 | va_loss 0.2121 va_auc 0.9909 *best*
+02:46:56 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.1917 tr_auc 0.9924 | va_loss 0.2015 va_auc 0.9941 *best*
+02:47:47 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1767 tr_auc 0.9962 | va_loss 0.2143 va_auc 0.9914 
+02:48:37 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1739 tr_auc 0.9960 | va_loss 0.3046 va_auc 0.9957 *best*
+02:49:27 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1730 tr_auc 0.9957 | va_loss 0.2575 va_auc 0.9914 
+02:49:27 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+02:50:23 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1658 tr_auc 0.9975 | va_loss 0.1903 va_auc 0.9941 
+02:51:18 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1640 tr_auc 0.9965 | va_loss 0.1786 va_auc 0.9947 
+02:52:13 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1555 tr_auc 0.9980 | va_loss 0.1777 va_auc 0.9946 
+02:53:08 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1576 tr_auc 0.9974 | va_loss 0.1803 va_auc 0.9937 
+02:54:04 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1550 tr_auc 0.9981 | va_loss 0.1717 va_auc 0.9950 
+02:54:59 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1511 tr_auc 0.9982 | va_loss 0.1630 va_auc 0.9969 *best*
+02:55:54 | INFO    | train | epoch 14 | lr 2.78e-05 | tr_loss 0.1503 tr_auc 0.9984 | va_loss 0.1714 va_auc 0.9950 
+02:56:50 | INFO    | train | epoch 15 | lr 2.61e-05 | tr_loss 0.1585 tr_auc 0.9964 | va_loss 0.1686 va_auc 0.9965 
+02:57:45 | INFO    | train | epoch 16 | lr 2.40e-05 | tr_loss 0.1521 tr_auc 0.9978 | va_loss 0.1777 va_auc 0.9951 
+02:58:41 | INFO    | train | epoch 17 | lr 2.17e-05 | tr_loss 0.1508 tr_auc 0.9989 | va_loss 0.1846 va_auc 0.9936 
+02:59:36 | INFO    | train | epoch 18 | lr 1.91e-05 | tr_loss 0.1500 tr_auc 0.9982 | va_loss 0.1746 va_auc 0.9960 
+03:00:31 | INFO    | train | epoch 19 | lr 1.64e-05 | tr_loss 0.1527 tr_auc 0.9975 | va_loss 0.1717 va_auc 0.9958 
+03:01:26 | INFO    | train | epoch 20 | lr 1.36e-05 | tr_loss 0.1510 tr_auc 0.9986 | va_loss 0.1700 va_auc 0.9960 
+03:01:26 | INFO    | train | Early stopping at epoch 20 (no improvement for 7 epochs)
+03:01:26 | INFO    | train | Training complete. Best epoch=13, checkpoint=models/patient_split/mobilenetv3_small_kfold2_best.pth
+03:01:27 | INFO    | inference | Loaded mobilenetv3_small checkpoint from models/patient_split/mobilenetv3_small_kfold2_best.pth (best epoch 13)
+03:01:29 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+03:01:30 | INFO    | dataset | Split sizes -> train=4165 val=1041 test=624
+03:01:46 | INFO    | evaluate | Test metrics for mobilenetv3_small_kfold2:
+03:01:46 | INFO    | evaluate |   AUC=0.9765 (95% CI 0.9643-0.9865) | Acc=0.9038 | Sens=0.9923 | Spec=0.7564 | F1=0.9281
+03:01:46 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.98      0.76      0.86       234
+   Pneumonia       0.87      0.99      0.93       390
+
+    accuracy                           0.90       624
+   macro avg       0.93      0.87      0.89       624
+weighted avg       0.91      0.90      0.90       624
+
+03:01:46 | INFO    | evaluate | Errors: 60 (FP=57, FN=3)
+03:01:46 | INFO    | kfold | Fold 2 done: best_epoch=13 val_auc=0.9969 test_auc=0.9765 test_acc=0.9038
+03:01:46 | INFO    | kfold | === Fold 4/5 (mobilenetv3_small_kfold3) ===
+03:01:46 | INFO    | kfold | Fold 3 split sizes -> train=4165 val=1041 test=624
+03:01:46 | INFO    | train | Experiment 'mobilenetv3_small_kfold3' | device=mps | seed=45
+03:01:46 | INFO    | train | Train class balance: {'Normal': 1078, 'Pneumonia': 3087}
+03:01:46 | INFO    | models | Built mobilenetv3_small | total params=1,076,129 trainable=1,051,905 (97.7%)
+03:02:37 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3660 tr_auc 0.9508 | va_loss 0.2407 va_auc 0.9865 *best*
+03:03:28 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2206 tr_auc 0.9881 | va_loss 0.2427 va_auc 0.9871 *best*
+03:04:18 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2173 tr_auc 0.9862 | va_loss 0.2059 va_auc 0.9946 *best*
+03:05:09 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.1944 tr_auc 0.9913 | va_loss 0.1953 va_auc 0.9927 
+03:05:59 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1832 tr_auc 0.9935 | va_loss 0.2243 va_auc 0.9925 
+03:06:50 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1737 tr_auc 0.9944 | va_loss 0.2056 va_auc 0.9948 *best*
+03:07:41 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1690 tr_auc 0.9960 | va_loss 0.1684 va_auc 0.9972 *best*
+03:07:41 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+03:08:36 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1646 tr_auc 0.9971 | va_loss 0.1933 va_auc 0.9970 
+03:09:32 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1565 tr_auc 0.9980 | va_loss 0.1950 va_auc 0.9975 *best*
+03:10:27 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1572 tr_auc 0.9978 | va_loss 0.1778 va_auc 0.9980 *best*
+03:11:23 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1520 tr_auc 0.9985 | va_loss 0.1660 va_auc 0.9985 *best*
+03:12:18 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1544 tr_auc 0.9970 | va_loss 0.1875 va_auc 0.9973 
+03:13:14 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1507 tr_auc 0.9979 | va_loss 0.1973 va_auc 0.9977 
+03:14:09 | INFO    | train | epoch 14 | lr 2.78e-05 | tr_loss 0.1541 tr_auc 0.9982 | va_loss 0.1929 va_auc 0.9963 
+03:15:05 | INFO    | train | epoch 15 | lr 2.61e-05 | tr_loss 0.1505 tr_auc 0.9978 | va_loss 0.1776 va_auc 0.9978 
+03:16:00 | INFO    | train | epoch 16 | lr 2.40e-05 | tr_loss 0.1512 tr_auc 0.9984 | va_loss 0.1832 va_auc 0.9976 
+03:16:55 | INFO    | train | epoch 17 | lr 2.17e-05 | tr_loss 0.1525 tr_auc 0.9977 | va_loss 0.1729 va_auc 0.9977 
+03:17:51 | INFO    | train | epoch 18 | lr 1.91e-05 | tr_loss 0.1529 tr_auc 0.9982 | va_loss 0.1866 va_auc 0.9962 
+03:17:51 | INFO    | train | Early stopping at epoch 18 (no improvement for 7 epochs)
+03:17:51 | INFO    | train | Training complete. Best epoch=11, checkpoint=models/patient_split/mobilenetv3_small_kfold3_best.pth
+03:17:51 | INFO    | inference | Loaded mobilenetv3_small checkpoint from models/patient_split/mobilenetv3_small_kfold3_best.pth (best epoch 11)
+03:17:54 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+03:17:54 | INFO    | dataset | Split sizes -> train=4165 val=1041 test=624
+03:18:11 | INFO    | evaluate | Test metrics for mobilenetv3_small_kfold3:
+03:18:11 | INFO    | evaluate |   AUC=0.9694 (95% CI 0.9524-0.9819) | Acc=0.8926 | Sens=0.9872 | Spec=0.7350 | F1=0.9200
+03:18:11 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.97      0.74      0.84       234
+   Pneumonia       0.86      0.99      0.92       390
+
+    accuracy                           0.89       624
+   macro avg       0.92      0.86      0.88       624
+weighted avg       0.90      0.89      0.89       624
+
+03:18:11 | INFO    | evaluate | Errors: 67 (FP=62, FN=5)
+03:18:11 | INFO    | kfold | Fold 3 done: best_epoch=11 val_auc=0.9985 test_auc=0.9694 test_acc=0.8926
+03:18:11 | INFO    | kfold | === Fold 5/5 (mobilenetv3_small_kfold4) ===
+03:18:11 | INFO    | kfold | Fold 4 split sizes -> train=4165 val=1041 test=624
+03:18:11 | INFO    | train | Experiment 'mobilenetv3_small_kfold4' | device=mps | seed=46
+03:18:11 | INFO    | train | Train class balance: {'Normal': 1078, 'Pneumonia': 3087}
+03:18:11 | INFO    | models | Built mobilenetv3_small | total params=1,076,129 trainable=1,051,905 (97.7%)
+03:19:01 | INFO    | train | epoch 01 | lr 1.00e-04 | tr_loss 0.3336 tr_auc 0.9507 | va_loss 0.2838 va_auc 0.9713 *best*
+03:19:52 | INFO    | train | epoch 02 | lr 2.00e-04 | tr_loss 0.2302 tr_auc 0.9856 | va_loss 0.3859 va_auc 0.9827 *best*
+03:20:42 | INFO    | train | epoch 03 | lr 3.00e-04 | tr_loss 0.2080 tr_auc 0.9900 | va_loss 0.1948 va_auc 0.9937 *best*
+03:21:33 | INFO    | train | epoch 04 | lr 3.00e-04 | tr_loss 0.1997 tr_auc 0.9922 | va_loss 0.2487 va_auc 0.9929 
+03:22:23 | INFO    | train | epoch 05 | lr 2.97e-04 | tr_loss 0.1796 tr_auc 0.9956 | va_loss 0.2080 va_auc 0.9919 
+03:23:14 | INFO    | train | epoch 06 | lr 2.90e-04 | tr_loss 0.1765 tr_auc 0.9951 | va_loss 0.2364 va_auc 0.9942 *best*
+03:24:04 | INFO    | train | epoch 07 | lr 2.78e-04 | tr_loss 0.1704 tr_auc 0.9957 | va_loss 0.1867 va_auc 0.9922 
+03:24:04 | INFO    | train | [epoch 8] backbone unfrozen; lr reset
+03:25:00 | INFO    | train | epoch 08 | lr 1.00e-05 | tr_loss 0.1607 tr_auc 0.9974 | va_loss 0.1799 va_auc 0.9946 *best*
+03:25:55 | INFO    | train | epoch 09 | lr 2.00e-05 | tr_loss 0.1584 tr_auc 0.9971 | va_loss 0.1779 va_auc 0.9957 *best*
+03:26:51 | INFO    | train | epoch 10 | lr 3.00e-05 | tr_loss 0.1545 tr_auc 0.9976 | va_loss 0.1712 va_auc 0.9955 
+03:27:46 | INFO    | train | epoch 11 | lr 3.00e-05 | tr_loss 0.1538 tr_auc 0.9982 | va_loss 0.1767 va_auc 0.9946 
+03:28:42 | INFO    | train | epoch 12 | lr 2.97e-05 | tr_loss 0.1539 tr_auc 0.9984 | va_loss 0.1647 va_auc 0.9972 *best*
+03:29:37 | INFO    | train | epoch 13 | lr 2.90e-05 | tr_loss 0.1544 tr_auc 0.9986 | va_loss 0.1795 va_auc 0.9958 
+03:30:32 | INFO    | train | epoch 14 | lr 2.78e-05 | tr_loss 0.1465 tr_auc 0.9991 | va_loss 0.1805 va_auc 0.9956 
+03:31:28 | INFO    | train | epoch 15 | lr 2.61e-05 | tr_loss 0.1532 tr_auc 0.9982 | va_loss 0.1771 va_auc 0.9954 
+03:32:23 | INFO    | train | epoch 16 | lr 2.40e-05 | tr_loss 0.1497 tr_auc 0.9985 | va_loss 0.1688 va_auc 0.9962 
+03:33:18 | INFO    | train | epoch 17 | lr 2.17e-05 | tr_loss 0.1480 tr_auc 0.9989 | va_loss 0.1861 va_auc 0.9945 
+03:34:14 | INFO    | train | epoch 18 | lr 1.91e-05 | tr_loss 0.1512 tr_auc 0.9985 | va_loss 0.1733 va_auc 0.9959 
+03:35:09 | INFO    | train | epoch 19 | lr 1.64e-05 | tr_loss 0.1447 tr_auc 0.9993 | va_loss 0.1784 va_auc 0.9952 
+03:35:09 | INFO    | train | Early stopping at epoch 19 (no improvement for 7 epochs)
+03:35:09 | INFO    | train | Training complete. Best epoch=12, checkpoint=models/patient_split/mobilenetv3_small_kfold4_best.pth
+03:35:09 | INFO    | inference | Loaded mobilenetv3_small checkpoint from models/patient_split/mobilenetv3_small_kfold4_best.pth (best epoch 12)
+03:35:12 | INFO    | dataset | Deduplicated train pool: removed 26 byte-identical duplicate image(s)
+03:35:13 | INFO    | dataset | Split sizes -> train=4164 val=1042 test=624
+03:35:29 | INFO    | evaluate | Test metrics for mobilenetv3_small_kfold4:
+03:35:29 | INFO    | evaluate |   AUC=0.9595 (95% CI 0.9398-0.9768) | Acc=0.8894 | Sens=0.9923 | Spec=0.7179 | F1=0.9181
+03:35:29 | INFO    | evaluate | 
+              precision    recall  f1-score   support
+
+      Normal       0.98      0.72      0.83       234
+   Pneumonia       0.85      0.99      0.92       390
+
+    accuracy                           0.89       624
+   macro avg       0.92      0.86      0.87       624
+weighted avg       0.90      0.89      0.88       624
+
+03:35:29 | INFO    | evaluate | Errors: 69 (FP=66, FN=3)
+03:35:29 | INFO    | kfold | Fold 4 done: best_epoch=12 val_auc=0.9972 test_auc=0.9595 test_acc=0.8894
+03:35:29 | INFO    | kfold | K-fold CV summary (n=5 folds):
+03:35:29 | INFO    | kfold |   auc          mean=0.9720 std=0.0071 range=[0.9595, 0.9801]
+03:35:29 | INFO    | kfold |   accuracy     mean=0.8958 std=0.0066 range=[0.8894, 0.9038]
+03:35:29 | INFO    | kfold |   sensitivity  mean=0.9903 std=0.0025 range=[0.9872, 0.9923]
+03:35:29 | INFO    | kfold |   specificity  mean=0.7385 std=0.0156 range=[0.7179, 0.7564]
+03:35:29 | INFO    | kfold |   f1           mean=0.9224 std=0.0047 range=[0.9178, 0.9281]
+03:35:29 | INFO    | kfold | Saved to results/patient_split/metrics/mobilenetv3_small_kfold.json

@@ -1,0 +1,20 @@
+e95b3b5c6e6eda6e455618c6a20241d7d2d481f0a5992705e07f130b776614ed  reports/RESEARCH_PROTOCOL.md
+Mon Nov 16 22:02:14 +0545 2026
+b9d42fda64e73dfe1be418162d02221c78e552547fc57f01b3becf28221527e9  reports/RESEARCH_PROTOCOL.md
+amendment A Mon Nov 16 22:02:53 +0545 2026
+30341f0e0145234fca00b48972ee9dbc68998e57d836402acab0861c2b3e2289  reports/RESEARCH_PROTOCOL.md
+amendment A (timestamp text corrected) Mon Nov 16 22:02:59 +0545 2026
+cb5175765e67196a034aa0ce0a6f5c2e1e392f00257ceaaa4bb9140b427f2708  reports/RESEARCH_PROTOCOL.md
+amendment A final (line-wrap only) Mon Nov 16 22:03:08 +0545 2026
+e0eb0c5b5e4e370164fe687cd6442cd9d9f6e6aa86c9b0c072b57abd6caffd87  reports/RESEARCH_PROTOCOL.md
+amendment B Mon Nov 16 22:04:59 +0545 2026
+0dbb27203ffcdc0deb6be02dda071460d6875c5730d9155d68db6ae9ef88564a  reports/RESEARCH_PROTOCOL.md
+deviations 1-3 logged (QAT one before any QAT result) Tue Nov 17 07:33:59 +0545 2026
+85f42dfad813a8c78f42e55ad0ca2f3417c63d473b14e1f903cc941740ca5794  reports/RESEARCH_PROTOCOL.md
+timing-gate record added Tue Nov 17 11:06:54 +0545 2026
+d09b9c9c59d39a1698a8ab50843534e5027886f82eb5bdc878df2d742fe443eb  reports/RESEARCH_PROTOCOL.md
+night-efficiency rule logged Tue Nov 17 14:26:47 +0545 2026
+2106b93f21eeab247a78e6811b94c8b57a60fb3b39333873f754c90aef91ed86  reports/RESEARCH_PROTOCOL.md
+idle-run timing change logged Tue Nov 17 17:09:44 +0545 2026
+76748335f57af4c670191bf6658c16eef48c4c68c0a8895f5a6ee2b78fa627f8  reports/RESEARCH_PROTOCOL.md
+idle-run 30-min fallback logged Tue Nov 17 17:13:59 +0545 2026

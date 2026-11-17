@@ -1,0 +1,58 @@
+{
+  "experiment_name": "efficientnet_b0_kfold0",
+  "checkpoint": "models/patient_split/efficientnet_b0_kfold0_best.pth",
+  "n_test": 624,
+  "metrics": {
+    "accuracy": 0.9262820512820513,
+    "precision": 0.9195121951219513,
+    "recall": 0.9666666666666667,
+    "sensitivity": 0.9666666666666667,
+    "specificity": 0.8589743589743589,
+    "f1": 0.9425,
+    "auc": 0.9741179048871357,
+    "tp": 377,
+    "tn": 201,
+    "fp": 33,
+    "fn": 13,
+    "threshold": 0.5,
+    "n": 624
+  },
+  "confidence_intervals": {
+    "accuracy": {
+      "point": 0.9262820512820513,
+      "low": 0.905448717948718,
+      "high": 0.9455528846153846
+    },
+    "auc": {
+      "point": 0.9741179048871357,
+      "low": 0.9589669621742776,
+      "high": 0.9853603636618723
+    },
+    "n_boot": 1000,
+    "alpha": 0.05
+  },
+  "youden_threshold": {
+    "threshold": 0.933149516582489,
+    "sensitivity": 0.9230769230769231,
+    "specificity": 0.9487179487179487,
+    "youden_j": 0.8717948717948718
+  },
+  "n_errors": 46,
+  "n_false_positive": 33,
+  "n_false_negative": 13,
+  "figures": {
+    "confusion_matrix": {
+      "png": "results/patient_split/confusion_matrices/efficientnet_b0_kfold0_confusion_matrix.png",
+      "pdf": "results/patient_split/confusion_matrices/efficientnet_b0_kfold0_confusion_matrix.pdf"
+    },
+    "roc_curve": {
+      "png": "results/patient_split/roc_curves/efficientnet_b0_kfold0_roc_curve.png",
+      "pdf": "results/patient_split/roc_curves/efficientnet_b0_kfold0_roc_curve.pdf"
+    },
+    "pr_curve": {
+      "png": "results/patient_split/figures/efficientnet_b0_kfold0_pr_curve.png",
+      "pdf": "results/patient_split/figures/efficientnet_b0_kfold0_pr_curve.pdf"
+    }
+  },
+  "error_cases_csv": "results/patient_split/metrics/efficientnet_b0_kfold0_error_cases.csv"
+}

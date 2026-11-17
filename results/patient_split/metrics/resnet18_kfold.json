@@ -1,0 +1,151 @@
+{
+  "folds": 5,
+  "cv_seed": 42,
+  "group_by_patient": true,
+  "data_root": "data/raw/kermany_original/chest_xray",
+  "base_experiment": "resnet18",
+  "fold_results": [
+    {
+      "fold": 0,
+      "n_train": 4165,
+      "n_val": 1041,
+      "best_epoch": 10,
+      "val_auc": 0.9977752951826955,
+      "test_metrics": {
+        "accuracy": 0.9134615384615384,
+        "precision": 0.8962264150943396,
+        "recall": 0.9743589743589743,
+        "sensitivity": 0.9743589743589743,
+        "specificity": 0.811965811965812,
+        "f1": 0.9336609336609336,
+        "auc": 0.9715099715099715,
+        "tp": 380,
+        "tn": 190,
+        "fp": 44,
+        "fn": 10,
+        "threshold": 0.5,
+        "n": 624
+      }
+    },
+    {
+      "fold": 1,
+      "n_train": 4165,
+      "n_val": 1041,
+      "best_epoch": 5,
+      "val_auc": 0.9973467265057687,
+      "test_metrics": {
+        "accuracy": 0.8878205128205128,
+        "precision": 0.8524229074889867,
+        "recall": 0.9923076923076923,
+        "sensitivity": 0.9923076923076923,
+        "specificity": 0.7136752136752137,
+        "f1": 0.9170616113744076,
+        "auc": 0.9674775367083059,
+        "tp": 387,
+        "tn": 167,
+        "fp": 67,
+        "fn": 3,
+        "threshold": 0.5,
+        "n": 624
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 4164,
+      "n_val": 1042,
+      "best_epoch": 8,
+      "val_auc": 0.9976779888696987,
+      "test_metrics": {
+        "accuracy": 0.9182692307692307,
+        "precision": 0.8932714617169374,
+        "recall": 0.9871794871794872,
+        "sensitivity": 0.9871794871794872,
+        "specificity": 0.8034188034188035,
+        "f1": 0.9378806333739342,
+        "auc": 0.9416502301117685,
+        "tp": 385,
+        "tn": 188,
+        "fp": 46,
+        "fn": 5,
+        "threshold": 0.5,
+        "n": 624
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 4165,
+      "n_val": 1041,
+      "best_epoch": 9,
+      "val_auc": 0.9952058413796417,
+      "test_metrics": {
+        "accuracy": 0.9278846153846154,
+        "precision": 0.9176755447941889,
+        "recall": 0.9717948717948718,
+        "sensitivity": 0.9717948717948718,
+        "specificity": 0.8547008547008547,
+        "f1": 0.9439601494396015,
+        "auc": 0.9719482796405873,
+        "tp": 379,
+        "tn": 200,
+        "fp": 34,
+        "fn": 11,
+        "threshold": 0.5,
+        "n": 624
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 4165,
+      "n_val": 1041,
+      "best_epoch": 7,
+      "val_auc": 0.9976125282221262,
+      "test_metrics": {
+        "accuracy": 0.9262820512820513,
+        "precision": 0.9114832535885168,
+        "recall": 0.9769230769230769,
+        "sensitivity": 0.9769230769230769,
+        "specificity": 0.8418803418803419,
+        "f1": 0.943069306930693,
+        "auc": 0.9715976331360947,
+        "tp": 381,
+        "tn": 197,
+        "fp": 37,
+        "fn": 9,
+        "threshold": 0.5,
+        "n": 624
+      }
+    }
+  ],
+  "test_metric_summary": {
+    "auc": {
+      "mean": 0.9648,
+      "std": 0.0117,
+      "min": 0.9417,
+      "max": 0.9719
+    },
+    "accuracy": {
+      "mean": 0.9147,
+      "std": 0.0145,
+      "min": 0.8878,
+      "max": 0.9279
+    },
+    "sensitivity": {
+      "mean": 0.9805,
+      "std": 0.0079,
+      "min": 0.9718,
+      "max": 0.9923
+    },
+    "specificity": {
+      "mean": 0.8051,
+      "std": 0.0494,
+      "min": 0.7137,
+      "max": 0.8547
+    },
+    "f1": {
+      "mean": 0.9351,
+      "std": 0.0098,
+      "min": 0.9171,
+      "max": 0.944
+    }
+  }
+}

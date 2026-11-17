@@ -1,0 +1,503 @@
+{
+  "efficientnet_b0": {
+    "FP32": {
+      "artifact": "models/patient_split/ptq/efficientnet_b0_kfold0_FP32.pt",
+      "size_mb": 17.058,
+      "peak_ram_mb": 1216.3,
+      "peak_ram_mb_range": [
+        1203.5,
+        1249.0
+      ],
+      "latency_mean_ms": 119.317,
+      "latency_p95_ms": 120.385,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 1215.0,
+          "latency_mean_ms": 119.317,
+          "latency_p95_ms": 120.385,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 1239.9,
+          "latency_mean_ms": 117.977,
+          "latency_p95_ms": 118.537,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 1249.0,
+          "latency_mean_ms": 120.906,
+          "latency_p95_ms": 121.595,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 1216.3,
+          "latency_mean_ms": 120.163,
+          "latency_p95_ms": 121.403,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 1203.5,
+          "latency_mean_ms": 116.002,
+          "latency_p95_ms": 116.842,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    },
+    "PTQ-default": {
+      "artifact": "models/patient_split/ptq/efficientnet_b0_kfold0_PTQ-default.pt",
+      "size_mb": 4.473,
+      "peak_ram_mb": 653.4,
+      "peak_ram_mb_range": [
+        653.3,
+        653.9
+      ],
+      "latency_mean_ms": 10.732,
+      "latency_p95_ms": 10.833,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 653.3,
+          "latency_mean_ms": 10.732,
+          "latency_p95_ms": 10.827,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 653.4,
+          "latency_mean_ms": 10.708,
+          "latency_p95_ms": 10.833,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 653.4,
+          "latency_mean_ms": 10.708,
+          "latency_p95_ms": 10.814,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 653.9,
+          "latency_mean_ms": 11.39,
+          "latency_p95_ms": 14.045,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 653.6,
+          "latency_mean_ms": 10.985,
+          "latency_p95_ms": 12.979,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    },
+    "PTQ-perchannel": {
+      "artifact": "models/patient_split/ptq/efficientnet_b0_kfold0_PTQ-perchannel.pt",
+      "size_mb": 4.983,
+      "peak_ram_mb": 655.8,
+      "peak_ram_mb_range": [
+        653.9,
+        662.4
+      ],
+      "latency_mean_ms": 10.81,
+      "latency_p95_ms": 10.93,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 662.4,
+          "latency_mean_ms": 12.155,
+          "latency_p95_ms": 14.645,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 655.9,
+          "latency_mean_ms": 10.779,
+          "latency_p95_ms": 10.897,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 655.0,
+          "latency_mean_ms": 10.734,
+          "latency_p95_ms": 10.866,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 655.8,
+          "latency_mean_ms": 10.856,
+          "latency_p95_ms": 11.008,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 653.9,
+          "latency_mean_ms": 10.81,
+          "latency_p95_ms": 10.93,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    },
+    "QAT": {
+      "artifact": "models/patient_split/ptq/efficientnet_b0_kfold0_QAT.pt",
+      "size_mb": 4.976,
+      "peak_ram_mb": 654.0,
+      "peak_ram_mb_range": [
+        653.5,
+        654.4
+      ],
+      "latency_mean_ms": 11.086,
+      "latency_p95_ms": 11.206,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 653.9,
+          "latency_mean_ms": 11.086,
+          "latency_p95_ms": 11.212,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 654.0,
+          "latency_mean_ms": 11.072,
+          "latency_p95_ms": 11.223,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 654.0,
+          "latency_mean_ms": 11.095,
+          "latency_p95_ms": 11.206,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 653.5,
+          "latency_mean_ms": 11.083,
+          "latency_p95_ms": 11.196,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 654.4,
+          "latency_mean_ms": 11.096,
+          "latency_p95_ms": 11.179,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    }
+  },
+  "resnet18": {
+    "FP32": {
+      "artifact": "models/patient_split/ptq/resnet18_kfold0_FP32.pt",
+      "size_mb": 43.285,
+      "peak_ram_mb": 706.9,
+      "peak_ram_mb_range": [
+        706.8,
+        707.1
+      ],
+      "latency_mean_ms": 10.846,
+      "latency_p95_ms": 10.906,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 706.9,
+          "latency_mean_ms": 10.855,
+          "latency_p95_ms": 10.936,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 707.1,
+          "latency_mean_ms": 10.799,
+          "latency_p95_ms": 10.874,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 707.0,
+          "latency_mean_ms": 10.846,
+          "latency_p95_ms": 10.906,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 706.8,
+          "latency_mean_ms": 10.722,
+          "latency_p95_ms": 10.808,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 706.9,
+          "latency_mean_ms": 10.851,
+          "latency_p95_ms": 10.933,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    },
+    "PTQ-default": {
+      "artifact": "models/patient_split/ptq/resnet18_kfold0_PTQ-default.pt",
+      "size_mb": 10.865,
+      "peak_ram_mb": 434.8,
+      "peak_ram_mb_range": [
+        434.5,
+        434.9
+      ],
+      "latency_mean_ms": 13.598,
+      "latency_p95_ms": 13.837,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 434.5,
+          "latency_mean_ms": 13.694,
+          "latency_p95_ms": 13.892,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 434.9,
+          "latency_mean_ms": 13.61,
+          "latency_p95_ms": 13.837,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 434.9,
+          "latency_mean_ms": 13.598,
+          "latency_p95_ms": 13.79,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 434.8,
+          "latency_mean_ms": 13.594,
+          "latency_p95_ms": 13.862,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 434.5,
+          "latency_mean_ms": 13.554,
+          "latency_p95_ms": 13.805,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    },
+    "PTQ-perchannel": {
+      "artifact": "models/patient_split/ptq/resnet18_kfold0_PTQ-perchannel.pt",
+      "size_mb": 10.953,
+      "peak_ram_mb": 434.9,
+      "peak_ram_mb_range": [
+        434.5,
+        435.1
+      ],
+      "latency_mean_ms": 13.647,
+      "latency_p95_ms": 13.853,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 434.7,
+          "latency_mean_ms": 13.647,
+          "latency_p95_ms": 13.842,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 435.0,
+          "latency_mean_ms": 13.619,
+          "latency_p95_ms": 13.863,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 435.1,
+          "latency_mean_ms": 13.631,
+          "latency_p95_ms": 13.851,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 434.5,
+          "latency_mean_ms": 13.661,
+          "latency_p95_ms": 13.853,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 434.9,
+          "latency_mean_ms": 13.708,
+          "latency_p95_ms": 13.877,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    }
+  },
+  "mobilenetv3_small": {
+    "FP32": {
+      "artifact": "models/patient_split/ptq/mobilenetv3_small_kfold0_FP32.pt",
+      "size_mb": 4.42,
+      "peak_ram_mb": 356.0,
+      "peak_ram_mb_range": [
+        355.8,
+        356.4
+      ],
+      "latency_mean_ms": 40.757,
+      "latency_p95_ms": 40.961,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 355.8,
+          "latency_mean_ms": 39.053,
+          "latency_p95_ms": 39.377,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 356.4,
+          "latency_mean_ms": 40.76,
+          "latency_p95_ms": 40.961,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 356.3,
+          "latency_mean_ms": 40.845,
+          "latency_p95_ms": 41.001,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 356.0,
+          "latency_mean_ms": 40.757,
+          "latency_p95_ms": 40.963,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 355.8,
+          "latency_mean_ms": 39.804,
+          "latency_p95_ms": 40.235,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    },
+    "PTQ-default": {
+      "artifact": "models/patient_split/ptq/mobilenetv3_small_kfold0_PTQ-default.pt",
+      "size_mb": 1.181,
+      "peak_ram_mb": 254.3,
+      "peak_ram_mb_range": [
+        254.2,
+        254.6
+      ],
+      "latency_mean_ms": 1.978,
+      "latency_p95_ms": 2.061,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 254.3,
+          "latency_mean_ms": 1.976,
+          "latency_p95_ms": 2.07,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.2,
+          "latency_mean_ms": 1.982,
+          "latency_p95_ms": 2.055,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.3,
+          "latency_mean_ms": 1.978,
+          "latency_p95_ms": 2.061,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.4,
+          "latency_mean_ms": 1.979,
+          "latency_p95_ms": 2.082,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.6,
+          "latency_mean_ms": 1.957,
+          "latency_p95_ms": 2.042,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    },
+    "PTQ-perchannel": {
+      "artifact": "models/patient_split/ptq/mobilenetv3_small_kfold0_PTQ-perchannel.pt",
+      "size_mb": 1.351,
+      "peak_ram_mb": 254.8,
+      "peak_ram_mb_range": [
+        254.6,
+        255.0
+      ],
+      "latency_mean_ms": 1.98,
+      "latency_p95_ms": 2.072,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 254.8,
+          "latency_mean_ms": 1.993,
+          "latency_p95_ms": 2.072,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.6,
+          "latency_mean_ms": 1.98,
+          "latency_p95_ms": 2.082,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 255.0,
+          "latency_mean_ms": 1.975,
+          "latency_p95_ms": 2.059,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.6,
+          "latency_mean_ms": 1.992,
+          "latency_p95_ms": 2.082,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.9,
+          "latency_mean_ms": 1.971,
+          "latency_p95_ms": 2.057,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    },
+    "QAT": {
+      "artifact": "models/patient_split/ptq/mobilenetv3_small_kfold0_QAT.pt",
+      "size_mb": 1.346,
+      "peak_ram_mb": 254.5,
+      "peak_ram_mb_range": [
+        254.3,
+        254.9
+      ],
+      "latency_mean_ms": 1.974,
+      "latency_p95_ms": 2.073,
+      "repeats": 5,
+      "runs": [
+        {
+          "peak_ram_mb": 254.5,
+          "latency_mean_ms": 1.987,
+          "latency_p95_ms": 2.093,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.3,
+          "latency_mean_ms": 1.986,
+          "latency_p95_ms": 2.063,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.8,
+          "latency_mean_ms": 1.972,
+          "latency_p95_ms": 2.057,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.3,
+          "latency_mean_ms": 1.974,
+          "latency_p95_ms": 2.09,
+          "threads": 4
+        },
+        {
+          "peak_ram_mb": 254.9,
+          "latency_mean_ms": 1.974,
+          "latency_p95_ms": 2.073,
+          "threads": 4
+        }
+      ],
+      "torch": "2.12.0"
+    }
+  }
+}

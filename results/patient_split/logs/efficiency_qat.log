@@ -1,0 +1,11 @@
+efficientnet_b0 FP32 {'size_mb': 17.058, 'peak_ram_mb': 1157.8, 'latency_mean_ms': 146.772, 'latency_p95_ms': 160.005}
+efficientnet_b0 PTQ-default {'size_mb': 4.473, 'peak_ram_mb': 655.4, 'latency_mean_ms': 14.577, 'latency_p95_ms': 18.112}
+efficientnet_b0 PTQ-perchannel {'size_mb': 4.983, 'peak_ram_mb': 655.7, 'latency_mean_ms': 14.233, 'latency_p95_ms': 18.384}
+efficientnet_b0 QAT {'size_mb': 4.976, 'peak_ram_mb': 656.1, 'latency_mean_ms': 14.606, 'latency_p95_ms': 18.43}
+resnet18 FP32 {'size_mb': 43.285, 'peak_ram_mb': 677.4, 'latency_mean_ms': 15.63, 'latency_p95_ms': 18.813}
+resnet18 PTQ-default {'size_mb': 10.865, 'peak_ram_mb': 436.7, 'latency_mean_ms': 18.646, 'latency_p95_ms': 21.4}
+resnet18 PTQ-perchannel {'size_mb': 10.953, 'peak_ram_mb': 436.3, 'latency_mean_ms': 18.752, 'latency_p95_ms': 21.192}
+mobilenetv3_small FP32 {'size_mb': 4.42, 'peak_ram_mb': 356.8, 'latency_mean_ms': 51.608, 'latency_p95_ms': 58.375}
+mobilenetv3_small PTQ-default {'size_mb': 1.181, 'peak_ram_mb': 256.4, 'latency_mean_ms': 2.683, 'latency_p95_ms': 3.209}
+mobilenetv3_small PTQ-perchannel {'size_mb': 1.351, 'peak_ram_mb': 256.7, 'latency_mean_ms': 2.528, 'latency_p95_ms': 3.281}
+mobilenetv3_small QAT {'size_mb': 1.346, 'peak_ram_mb': 256.6, 'latency_mean_ms': 2.525, 'latency_p95_ms': 3.151}

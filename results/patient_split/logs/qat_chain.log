@@ -1,0 +1,4 @@
+[Tue Nov 17 10:01:18 +0545 2026] QAT efficientnet_b0 fold 1
+[Tue Nov 17 11:03:37 +0545 2026] QAT efficientnet_b0 fold 2
+[Tue Nov 17 12:07:53 +0545 2026] QAT efficientnet_b0 fold 3
+[Tue Nov 17 12:44:37 +0545 2026] superseded by qat_parallel.sh (old chain shell stopped; fold 3 python left running)
