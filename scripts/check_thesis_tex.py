@@ -16,8 +16,9 @@ import re
 import sys
 from pathlib import Path
 
-T = Path(__file__).resolve().parents[1] / "thesis_v2"
-STD_UPPER = {"LaTeX", "TeX", "Huge", "Large", "LARGE", "Delta", "UrlBreaks"}
+T = Path(__file__).resolve().parents[1] / (sys.argv[1] if len(sys.argv) > 1 else "thesis_v2")
+STD_UPPER = {"LaTeX", "TeX", "Huge", "Large", "LARGE", "Delta", "UrlBreaks",
+             "IEEEauthorblockN", "IEEEauthorblockA"}
 # Numbers quoted from cited literature or licences (not results of this study).
 QUOTED = {"70.5", "1.8", "4.0"}
 # Literal design parameters allowed in prose (not results): fixed by the protocol / configs.
@@ -71,8 +72,12 @@ def main() -> int:
         if not any((T / "figures" / f"{g}{ext}").exists() for ext in ("", ".pdf", ".png", ".jpeg", ".jpg")):
             errors.append(f"missing figure: {g}")
 
-    for f in [*sorted((T / "chapters").glob("*.tex")), T / "frontmatter/abstract.tex"]:
+    prose_files = ([*sorted((T / "chapters").glob("*.tex")), T / "frontmatter/abstract.tex"]
+                   if (T / "chapters").is_dir() else [T / "main.tex"])
+    for f in prose_files:
         prose = re.sub(r"\\input\{[^}]+\}", "", src[f])
+        prose = re.sub(r"\\begin\{thebibliography\}.*?\\end\{thebibliography\}", "", prose, flags=re.S)
+        prose = re.sub(r"\d+\.\d+\\(?:textwidth|linewidth|columnwidth)", "", prose)
         for num in re.findall(r"(?<![\w.\\{-])(\d+\.\d+)(?![\w.])", prose):
             if num not in ALLOWED_LITERALS | QUOTED:
                 errors.append(f"{f.relative_to(T)}: hand-typed decimal {num} (use a generated macro)")

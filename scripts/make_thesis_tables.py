@@ -503,6 +503,9 @@ def main() -> None:
         seen.add(name)
         lines.append(f"\\newcommand{{\\{name}}}{{{val}}}")
     (OUT / "numbers.tex").write_text("\n".join(lines) + "\n")
+    paper = ROOT / "paper"
+    if paper.is_dir():  # the short paper quotes exactly the same numbers
+        (paper / "numbers.tex").write_text("\n".join(lines) + "\n")
     print(f"{len(macros)} numbers, {len(list(TAB.glob('*.tex')))} tables")
 
 
