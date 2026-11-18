@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Change from FP32 on the official test set (INT8 minus FP32, mean over folds), and whether the mean change lies within the pre-specified margins ($\Delta$AUC $\geq -0.01$, $\Delta$ECE $\leq +0.02$, $\Delta$specificity $\geq -0.05$). ``Collapsed'': mean test AUC $<0.90$. The verdict uses fold means and is not a formal equivalence test.}
+\label{tab:rq1delta}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Model & Variant & $\Delta$AUC & $\Delta$ECE & $\Delta$Spec. & Folds with & Within \\
+ & & & & & spec.\ drop & margins \\
+\midrule
+EfficientNet-B0 & PTQ (default) & $-$0.554 & +0.306 & $-$0.865 & 5/5 & collapsed \\
+ & PTQ (per-channel) & $-$0.033 & +0.079 & $-$0.286 & 5/5 & no \\
+ & QAT & $-$0.003 & +0.009 & $-$0.040 & 4/5 & yes \\
+\addlinespace
+ResNet-18 & PTQ (default) & +0.000 & +0.010 & +0.049 & 1/5 & yes \\
+ & PTQ (per-channel) & $-$0.001 & $-$0.002 & $-$0.006 & 3/5 & yes \\
+\addlinespace
+MobileNetV3-Small & PTQ (default) & $-$0.420 & +0.303 & $-$0.845 & 5/5 & collapsed \\
+ & PTQ (per-channel) & $-$0.396 & +0.306 & $-$0.845 & 5/5 & collapsed \\
+ & QAT & $-$0.220 & +0.307 & $-$0.833 & 5/5 & collapsed \\
+\bottomrule
+\end{tabular}
+\end{table}

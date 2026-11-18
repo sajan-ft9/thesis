@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\caption{Efficiency of the fold-0 deployable TorchScript artefacts on an Apple-silicon CPU (\texttt{qnnpack}), median of five isolated runs on an idle machine. Peak memory is the increase in the kernel's resident-set high-water mark: single image = model loading plus batch-1 inference over 100 test images; batch 32 = one pass over the test set after loading.}
+\label{tab:efficiency}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & File & \multicolumn{2}{c}{Peak memory increase (MB)} & \multicolumn{2}{c}{Latency, batch 1 (ms)} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Model & Variant & size (MB) & single image & batch 32 & mean & p95 \\
+\midrule
+EfficientNet-B0 & FP32 & 17.06 & 80.2 & 1216 & 119.3 & 120.4 \\
+ & PTQ (default) & 4.47 & 43.0 & 653 & 10.7 & 10.8 \\
+ & PTQ (per-channel) & 4.98 & 44.1 & 656 & 10.8 & 10.9 \\
+ & QAT & 4.98 & 45.0 & 654 & 11.1 & 11.2 \\
+\addlinespace
+ResNet-18 & FP32 & 43.28 & 33.3 & 707 & 10.8 & 10.9 \\
+ & PTQ (default) & 10.87 & 24.2 & 435 & 13.6 & 13.8 \\
+ & PTQ (per-channel) & 10.95 & 24.5 & 435 & 13.6 & 13.9 \\
+\addlinespace
+MobileNetV3-Small & FP32 & 4.42 & 37.5 & 356 & 40.8 & 41.0 \\
+ & PTQ (default) & 1.18 & 24.8 & 254 & 2.0 & 2.1 \\
+ & PTQ (per-channel) & 1.35 & 25.5 & 255 & 2.0 & 2.1 \\
+ & QAT & 1.35 & 25.2 & 254 & 2.0 & 2.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

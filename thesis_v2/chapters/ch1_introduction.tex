@@ -1,0 +1,128 @@
+% =============================================================================
+% CHAPTER 1: INTRODUCTION
+% =============================================================================
+\chapter{Chapter 1: Introduction}
+\label{ch:intro}
+
+\section{Introduction}
+
+Pneumonia killed 740{,}180 children under the age of five in 2019, 14\% of all deaths in
+that age group \cite{who2022}. A chest X-ray (CXR) is a common way to confirm it, but reading
+one requires expertise that is often missing where the burden is highest, which makes
+automated CXR screening an attractive aid \cite{kermany2018}. The models that make this possible are now small: lightweight
+convolutional neural networks (CNNs) such as EfficientNet-B0, ResNet-18 and MobileNetV3
+reach ROC-AUC above 0.95 on the standard pediatric pneumonia benchmark, and have been run
+on edge devices \cite{benmalek2025,saranyaraj2026}.
+
+To run on low-cost hardware, these models are usually converted from 32-bit floating point
+(FP32) to 8-bit integers (INT8). Quantization cuts model size by about four times and speeds
+up CPU inference \cite{jacob2018,krishnamoorthi2018}. It also changes the arithmetic of every
+layer. The model that is deployed is therefore not the model that was evaluated.
+
+That gap matters because nearly everything a practitioner knows about a model is learned in
+FP32. The model is \emph{selected} by comparing FP32 metrics, its \emph{decision threshold}
+and \emph{probability calibration} are set on FP32 outputs, and its \emph{explanations}
+(saliency or occlusion maps shown to clinicians) are computed on the FP32 network. If
+quantization changes any of these, the deployed system behaves differently from the one that
+was validated, and nobody has checked.
+
+This thesis tests that transfer directly, for pediatric pneumonia detection. It treats the
+converted INT8 model as the object of evaluation, fixes all analysis rules before any result
+is seen, and measures whether the FP32 conclusions about choice, calibration and explanation
+still hold.
+
+\section{Problem Statement}
+
+Prior work shows that INT8 post-training quantization (PTQ) can degrade discrimination and
+calibration of medical image classifiers, in an architecture-dependent way, and that
+quantization-aware training (QAT) can recover them \cite{ozdemir2026}. Three questions remain
+open for deployment in pediatric CXR:
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Does the FP32 model choice survive?} Models are ranked in FP32, but deployed in
+  INT8. If quantization affects architectures differently, the best FP32 model may not be the
+  best deployed model, and file size may not reflect the memory a model needs at run time.
+\item \textbf{Do explanations survive?} Explanations are computed in FP32. If the INT8 model
+  attends to different image regions, explanations shown to clinicians describe a model that is
+  not running. Whether QAT, which restores accuracy, also restores explanations is unknown.
+\item \textbf{Is simulated accuracy the deployed accuracy?} QAT trains with simulated
+  (``fake-quantized'') arithmetic. Results reported from the simulated model may differ from
+  the converted integer model that is deployed.
+\end{enumerate}
+
+A further, practical problem undermines many results on the standard pediatric benchmark:
+the dataset contains several images per patient, and splitting by image places the same child
+in training and validation \cite{tampu2022}. In this data, an image-level split would have put
+\LeakPct\% of validation images (\LeakVal{} of \LeakValN) with a training patient, which inflates
+every decision made on the validation set.
+
+\section{Objectives}
+
+\textbf{Aim.} To determine whether the model choice, probability calibration and explanation
+localisation established in FP32 remain valid for the INT8 model deployed on a CPU, for binary
+pediatric pneumonia detection, and whether lost reliability can be restored.
+
+The aim is broken into four research questions (RQs). Each hypothesis and decision rule was
+written down before the experiments produced results (Section~\ref{sec:protocol}).
+
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[RQ1 -- Quantization effect.] How do discrimination and calibration change under INT8
+  PTQ, and how much depends on the quantization configuration?
+  \emph{H1a:} per-channel PTQ loses less AUC than default PTQ for the depthwise-separable
+  networks (EfficientNet-B0, MobileNetV3-Small). \emph{H1b:} calibration degrades relatively
+  more than discrimination.
+\item[RQ2 -- Deployment choice.] Does the model ranked best in FP32 remain best in INT8 when
+  accuracy, calibration, size, latency and peak memory are considered together?
+  \emph{H2:} the INT8 ranking differs from the FP32 ranking.
+\item[RQ3 -- Explanations.] Does INT8 quantization move the explanation away from
+  radiologist-marked lung opacity? \emph{H3:} INT8 occlusion maps place less attribution inside
+  expert boxes than the FP32 maps of the same model.
+\item[RQ4 -- Recovery.] Can reliability be restored (a) after quantization without retraining,
+  by recalibration, or (b) with QAT? \emph{H4a:} validation-fitted temperature scaling and
+  threshold re-selection restore calibration and specificity within the pre-specified margins.
+  \emph{H4b:} QAT does so where post-hoc methods fail.
+\end{description}
+
+\textbf{Contributions.} The thesis does not claim to discover that quantization can hurt
+calibration, that MobileNet-family networks are hard to quantize, or that explanations can
+drift under quantization; these are established (Chapter~2). Its contributions are:
+
+\begin{enumerate}[leftmargin=*]
+\item A pre-specified, deployment-faithful evaluation of three lightweight CNNs for pediatric
+  pneumonia: patient-grouped cross-validation, a decision threshold carried over from FP32 as
+  in deployment, and only converted INT8 models scored.
+\item Evidence that QAT can restore EfficientNet-B0's predictions and calibration without
+  restoring its explanations.
+\item A documented case, MobileNetV3-Small, in which a QAT model that is healthy in simulation
+  fails after conversion to integer arithmetic.
+\item Explanation drift under INT8 measured against radiologist-marked pathology, and runtime
+  memory reported separately from file size.
+\item A fully scripted, released pipeline in which every number in this report is generated
+  from result files.
+\end{enumerate}
+
+\section{Scope and Limitation}
+
+\textbf{Scope.} The task is binary classification (normal vs.\ pneumonia) of pediatric CXRs.
+Three ImageNet-pretrained architectures are studied: EfficientNet-B0, ResNet-18 and
+MobileNetV3-Small. Quantization is INT8 only: static PTQ in two configurations and QAT. All
+INT8 inference runs on an Apple-silicon CPU with PyTorch's \texttt{qnnpack} backend.
+Explanations are occlusion maps, compared with each model's own FP32 map and with
+radiologist-drawn boxes from the RSNA Pneumonia Detection dataset.
+
+\textbf{Limitations.} The main limitations, discussed in Chapter~5, are: a single hardware
+backend, which stands in for an edge device rather than being one; a single official test set
+shared by all folds; one training recipe and seed per fold; a validation set that is easier
+than the official test set; an adult external dataset for the explanation analysis; and QAT on
+two architectures only. No clinical reader study was performed.
+
+\section{Report Organization}
+
+Chapter~2 reviews integer quantization, the effect of compression beyond accuracy,
+quantization in medical imaging, explanation evaluation and dataset integrity, and states the
+research gap. Chapter~3 describes the data, the patient-grouped design, the models, the
+quantization variants, the pre-specified evaluation protocol and the statistics.
+Chapter~4 describes the software, hardware and pipeline. Chapter~5 reports the results for
+each research question and discusses them, including a diagnostic of the MobileNetV3-Small
+failure and the limitations. Chapter~6 concludes and recommends future work. The appendices
+list the protocol deviations and the reproducibility manifest.

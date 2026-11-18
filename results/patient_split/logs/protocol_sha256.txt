@@ -34,3 +34,7 @@ C.2 D6 result + D6b correction before running Wed Nov 18 12:16:44 +0545 2026
 Amendment C concluded Wed Nov 18 12:29:26 +0545 2026
 527a0bb75964dcc5a3e4d650e641980de68d47d3c8bf4cf06847dfa325341ed6  reports/RESEARCH_PROTOCOL.md
 amendment D before running Wed Nov 18 13:19:26 +0545 2026
+cf11648564239b8ba2d85395171a2010f3c013237096e76bdd1eabea1c92a328  reports/RESEARCH_PROTOCOL.md
+correction of QAT smoke-test citation Wed Nov 18 15:14:13 +0545 2026
+35d4335da5e9ab4c22c13f8f8a841e882846f8c5ab8c7caa8e9cf0e4f306ea9d  reports/RESEARCH_PROTOCOL.md
+table row join Wed Nov 18 15:14:18 +0545 2026

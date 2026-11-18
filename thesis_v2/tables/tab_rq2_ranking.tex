@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Deployment ranking by the pre-specified rule (eligibility: AUC $\geq 0.90$, size $<50$~MB, peak RAM $<2$~GB; rank by mean deployed specificity, ties $<0.01$ broken by lower ECE). Values are fold means on the official test set.}
+\label{tab:rq2}
+\small
+\begin{tabular}{@{}llp{5.2cm}ccc@{}}
+\toprule
+Precision & Rank & Model (variant) & Specificity & ECE & AUC \\
+\midrule
+FP32 & 1 & EfficientNet-B0 (FP32) & 0.866 & 0.024 & 0.972 \\
+ & 2 & ResNet-18 (FP32) & 0.848 & 0.035 & 0.965 \\
+ & 3 & MobileNetV3-Small (FP32) & 0.845 & 0.046 & 0.972 \\
+\addlinespace
+INT8 (variant chosen on validation) & 1 & ResNet-18 (PTQ (per-channel)) & 0.842 & 0.032 & 0.964 \\
+ & 2 & EfficientNet-B0 (QAT) & 0.826 & 0.033 & 0.969 \\
+ & -- & MobileNetV3-Small & \multicolumn{3}{c}{no usable INT8 variant} \\
+\bottomrule
+\end{tabular}
+\end{table}

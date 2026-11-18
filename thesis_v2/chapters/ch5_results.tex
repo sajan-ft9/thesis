@@ -1,0 +1,302 @@
+% =============================================================================
+% CHAPTER 5: RESULT AND ANALYSIS
+% =============================================================================
+\chapter{Chapter 5: Result and Analysis}
+\label{ch:results}
+
+\section{Findings and Observations}
+
+\subsection{FP32 baseline}
+
+All three FP32 models discriminate well on the official test set
+(Table~\ref{tab:rq1abs}): mean ROC-AUC \EffFpAuc{} for EfficientNet-B0, \ResFpAuc{} for
+ResNet-18 and \MnvFpAuc{} for MobileNetV3-Small. At the deployed operating point their
+sensitivity is close to the 0.95 target (\EffFpSens, \ResFpSens, \MnvFpSens) and their
+specificity is \EffFpSpec, \ResFpSpec{} and \MnvFpSpec. EfficientNet-B0 is the best
+calibrated (ECE \EffFpEce, against \ResFpEce{} and \MnvFpEce).
+
+Validation performance is higher than test performance in every fold: FP32 validation AUC
+ranges from \ValAucMin{} to \ValAucMax, test AUC is around 0.97. Even with patients kept
+apart, the official test set is harder than the training distribution. The threshold that
+gives 0.95 validation sensitivity varies widely across folds and models
+(\ThrMin--\ThrMax), which signals that the predicted probabilities are not stable from one
+training run to the next.
+
+\subsection{RQ1: what INT8 quantization does}
+
+Figure~\ref{fig:rq1} shows every fold; Tables~\ref{tab:rq1abs} and~\ref{tab:rq1delta} give
+the means and the changes from FP32.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig1_rq1_quantization_effects}
+\caption{Effect of each INT8 method on ROC-AUC, ECE and specificity at the deployed
+operating point, per fold (official test set).}
+\label{fig:rq1}
+\end{figure}
+
+\input{tables/tab_rq1_absolute}
+\input{tables/tab_rq1_delta}
+
+\textbf{ResNet-18 survives PTQ.} With per-channel PTQ, the mean changes are \ResPtqcdAuc{} in
+AUC, \ResPtqcdEce{} in ECE and \ResPtqcdSpec{} in specificity, within the margins in every
+respect, and its fold-wise specificity stays between \ResPtqcSpecMin{} and \ResPtqcSpecMax. The
+AUC difference is not significant in any fold (DeLong). Default PTQ is also within the margins
+on average, but less stable: in fold~4 it trades sensitivity for specificity, and sensitivity
+at the deployed threshold falls to \ResPtqdFoldFourSens.
+
+\textbf{EfficientNet-B0 depends on the configuration.} Default PTQ collapses it (mean AUC
+\EffPtqdAuc, specificity \EffPtqdSpec). Per-channel PTQ keeps most of its discrimination (AUC
+\EffPtqcAuc) but not its calibration or operating point: ECE rises from \EffFpEce{} to
+\EffPtqcEce{} and specificity falls from \EffFpSpec{} to \EffPtqcSpec. The fall is uneven,
+from \EffPtqcSpecMax{} in the best fold to \EffPtqcSpecMin{} in the worst, which is close to
+calling every image pneumonia.
+
+\textbf{MobileNetV3-Small collapses under both PTQ configurations} (AUC \MnvPtqdAuc{} and
+\MnvPtqcAuc), with specificity \MnvPtqcSpec{} at the deployed threshold in every fold.
+
+\textbf{Hypotheses.} H1a is supported for EfficientNet-B0, where per-channel PTQ turns a collapse
+into a usable model, and not for MobileNetV3-Small, where neither configuration works. H1b is
+supported for EfficientNet-B0: per-channel PTQ costs \EffPtqcdAuc{} in AUC but multiplies ECE
+by about four. For ResNet-18 neither quantity degrades.
+
+\textbf{Calibration in detail.} Figure~\ref{fig:reliability} shows that per-channel PTQ makes
+EfficientNet-B0 overestimate the probability of pneumonia across the whole range (its curve
+lies below the diagonal), while its QAT version tracks the FP32 curve. MobileNetV3-Small's INT8 models place almost every prediction above 0.9.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig2_reliability}
+\caption{Reliability diagrams on the official test set, five folds pooled.}
+\label{fig:reliability}
+\end{figure}
+
+\textbf{External data.} On the adult RSNA subset (Table~\ref{tab:rsna}), the same pattern holds.
+ResNet-18 per-channel PTQ keeps its specificity (change \ResPtqcRsnadSpec), while EfficientNet-B0
+per-channel PTQ loses \EffPtqcRsnadSpec. EfficientNet-B0 QAT recovers less here than on the
+in-domain test set: specificity \EffQatRsnaSpec{} against \EffFpRsnaSpec{} for FP32.
+
+\input{tables/tab_rsna}
+
+\subsection{RQ2: does the best FP32 model stay the best?}
+
+Table~\ref{tab:rq2} applies the pre-specified ranking rule. In FP32, EfficientNet-B0 ranks first
+(specificity \EffFpSpec). Among the INT8 models, chosen per architecture on validation data,
+ResNet-18 with per-channel PTQ ranks first (\ResPtqcSpec), EfficientNet-B0 with QAT second
+(\EffQatSpec), and MobileNetV3-Small has no usable INT8 variant. H2 is therefore supported by the
+rule. The size of the reversal is small and uncertain: the two leading INT8 models differ by
+less than the fold-to-fold spread of EfficientNet-B0 QAT (SD \EffQatSpecSd). The robust parts of
+the result are that EfficientNet-B0 needs retraining to stay competitive in INT8, and that
+MobileNetV3-Small, within 0.01 specificity of ResNet-18 in FP32, drops out.
+
+\input{tables/tab_rq2_ranking}
+
+\textbf{Efficiency.} Table~\ref{tab:efficiency} and Figure~\ref{fig:efficiency} show that INT8
+reduces file size by \EffSizeRatio, \ResSizeRatio{} and \MnvSizeRatio{} times (EfficientNet-B0,
+ResNet-18, MobileNetV3-Small). Runtime memory and speed do not follow file
+size. EfficientNet-B0's INT8 file is less than half the size of ResNet-18's (\EffQatSize{} vs
+\ResPtqcSize~MB), yet it needs more memory to run: \EffQatRamOne{} against \ResPtqcRamOne~MB for
+single-image inference, and \EffQatRamBatch{} against \ResPtqcRamBatch~MB for a batch of 32. INT8
+speeds EfficientNet-B0 up from \EffFpLat{} to \EffQatLat~ms per image, but makes ResNet-18 slightly
+slower (\ResFpLat{} to \ResPtqcLat~ms) on this backend. On this hardware, file size is a poor
+proxy for the memory a model needs, and the speed gain from INT8 depends on the architecture.
+
+\input{tables/tab_efficiency}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig3_efficiency}
+\caption{File size, single-image peak memory increase and latency of the deployable models.}
+\label{fig:efficiency}
+\end{figure}
+
+The single-image memory figure is a peak-RSS \emph{increase} and should be read as a comparison
+between models, not as total memory need: for ResNet-18 FP32 the increase (\ResFpRamOne~MB) is
+smaller than its file (\ResFpSize~MB), most likely because the TorchScript loader maps the weights
+lazily, so not all of them are counted.
+
+\subsection{RQ3: do explanations survive?}
+
+Table~\ref{tab:rq3} and Figure~\ref{fig:agreement} summarise the explanation analysis;
+Figure~\ref{fig:examples} shows typical cases.
+
+\input{tables/tab_rq3}
+
+\textbf{FP32 explanations barely localise the pathology on adult images.} The share of attribution
+inside the radiologist boxes is \EffFpBoxE{} for EfficientNet-B0, \ResFpBoxE{} for ResNet-18 and
+\MnvFpBoxE{} for MobileNetV3-Small, against a chance level of \ChanceBox.
+
+\textbf{EfficientNet-B0 INT8 explanations move away from the opacity and from the FP32
+explanation.} Box energy falls by \EffPtqcdBoxE{} with per-channel PTQ and by \EffQatdBoxE{} with
+QAT (both confidence intervals exclude zero), and the share of maps whose maximum falls inside a
+box drops from \EffFpHit\% to \EffPtqcHit\% and \EffQatHit\%. ResNet-18 moves the other way:
+its INT8 maps place slightly more attribution inside the boxes (\ResPtqcdBoxE{} per-channel,
+\ResPtqddBoxE{} default). All paired differences are significant (Wilcoxon $p\RqThreeMaxP$).
+H3 is supported for EfficientNet-B0 and reversed for ResNet-18.
+
+\textbf{The drift is not caused by the adult/child domain shift.} Because RSNA images are adult,
+agreement between INT8 and FP32 maps was also measured on Kermany test images (exploratory,
+Appendix~B). In-domain, EfficientNet-B0's INT8 maps agree with its FP32 maps at
+$\rho=\EffPtqcRhoKer$ (per-channel PTQ; 95\% CI \EffPtqcRhoKerLo--\EffPtqcRhoKerHi) and
+$\rho=\EffQatRhoKer$ (QAT; \EffQatRhoKerLo--\EffQatRhoKerHi), against $\rho=\ResPtqcRhoKer$ for
+ResNet-18 per-channel PTQ (\ResPtqcRhoKerLo--\ResPtqcRhoKerHi). The intervals do not overlap,
+which meets the interpretation rule fixed before the analysis. Agreement is lower on RSNA for
+every model, so the domain shift amplifies the drift but does not explain it.
+
+\textbf{QAT restores EfficientNet-B0's predictions but not its explanations.} QAT moves the
+explanation further from FP32 than per-channel PTQ does ($\rho$ \EffQatRhoKer{} vs
+\EffPtqcRhoKer{} in-domain), while restoring AUC, ECE and specificity
+(Section~\ref{sec:rq4}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig4_explanation_agreement}
+\caption{Agreement between each INT8 model's occlusion map and the same model's FP32 map,
+in-domain (Kermany) and on adult RSNA images.}
+\label{fig:agreement}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig5_explanation_examples}
+\caption{Occlusion maps for three RSNA Lung-Opacity cases, selected by a rule fixed in advance
+(closest to the median EfficientNet-B0 FP32--INT8 agreement).}
+\label{fig:examples}
+\end{figure}
+
+\subsection{RQ4: can reliability be restored?}
+\label{sec:rq4}
+
+\textbf{Without retraining, no} (Table~\ref{tab:rq4a}). For EfficientNet-B0 per-channel PTQ,
+re-selecting the threshold on the quantized model's validation outputs raises specificity from
+\EffPtqcSpec{} to \EffPtqcResSpec{} (sensitivity \EffPtqcResSens), still well below FP32
+(\EffFpSpec). Temperature scaling makes calibration worse (ECE \EffPtqcEce{} to \EffPtqcTsEce).
+Both methods are fitted on validation data, and the validation set is easier than the test set,
+so what they learn does not transfer. H4a is not supported. For MobileNetV3-Small, neither method
+recovers a usable operating point.
+
+\input{tables/tab_rq4a}
+
+\textbf{With QAT, yes for EfficientNet-B0.} QAT brings EfficientNet-B0 back within the margins:
+AUC \EffQatAuc{} ($\Delta$ \EffQatdAuc), ECE \EffQatEce{} ($\Delta$ \EffQatdEce), specificity
+\EffQatSpec{} ($\Delta$ \EffQatdSpec), sensitivity \EffQatSens. Two qualifications apply. ECE is
+higher than FP32 in all five folds, although by a small amount, and specificity in the weakest
+fold is \EffQatSpecMin, against \EffQatSpecMax{} in the best. H4b is supported for EfficientNet-B0
+and not for MobileNetV3-Small, whose QAT model remains collapsed (AUC \MnvQatAuc).
+
+\subsection{Why MobileNetV3-Small fails in INT8}
+\label{sec:mnv3}
+
+An exploratory diagnostic on fold~0 (Appendix~B) separated simulation from deployment and
+localised the failure (Figure~\ref{fig:mnv3}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig6_mobilenetv3_diagnostic}
+\caption{MobileNetV3-Small, fold 0: (a) the QAT model before conversion (simulated) and after
+conversion to integer arithmetic; (b) per-channel PTQ with only feature blocks $0..k$ quantized.}
+\label{fig:mnv3}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{QAT works in simulation and fails after conversion.} Re-running QAT, the
+  fake-quantized model reaches test AUC \DiagFakeAuc{} and specificity \DiagFakeSpec; the
+  converted integer model reaches AUC \DiagConvAuc{} and specificity \DiagConvSpec{} (the main run
+  gave \DiagMainQatAuc{} on this fold, so the result is stable).
+\item \textbf{Quantizing the first block is enough to collapse it.} With only feature block~0 in
+  INT8 and everything else in FP32, PTQ test AUC is \DiagBlockZeroAuc.
+\item \textbf{The quantized Hardswish operator is not the cause.} Compared with the float
+  definition on identical quantized inputs, it is exact (maximum error \HswishMaxLsb{}
+  quantization steps). The squeeze-and-excitation gates are never quantized by PyTorch FX; keeping
+  the whole SE blocks in FP32 lifts PTQ AUC only to \DiagSeAuc.
+\item \textbf{The first block's INT8 grid is coarse.} Before its activation, the first block's
+  FP32 output lies between \BlockZeroPOne{} and \BlockZeroPNineNine{} for 98\% of values but
+  reaches \BlockZeroMax{} at the extremes, so PTQ sets a wide range and an INT8 step of \MnvStep.
+  After the activation, typical values lie between \MnvOutPOne{} and \MnvOutPNineNine, so one
+  step is \MnvStepRel\% of the typical range, against \EffStepRel\% for EfficientNet-B0. The quantization error of that block alone is moderate
+  (SQNR \BlockZeroSqnr~dB), yet the network output is destroyed (SQNR $\OutputSqnr$~dB).
+\end{itemize}
+
+What is established is where the failure arises (the first block) and that the deployed model,
+not the simulated one, fails. The exact mechanism is not established. In particular, adding
+random noise of the size of one INT8 step to the first block of the FP32 model also destroys
+EfficientNet-B0, whose real INT8 version works, so random noise is not a valid stand-in for
+integer rounding and cannot be used to prove the cause.
+
+\section{Result Analysis}
+
+\subsection{FP32 evidence does not transfer reliably}
+
+Each of the three kinds of FP32 evidence failed to transfer for at least one architecture. The
+model choice changed: the best FP32 model needed QAT to remain competitive, and one model that ranked
+close to the others in FP32 had no usable INT8 version. The probabilities changed: a threshold set on FP32
+validation data left EfficientNet-B0 with specificity \EffPtqcSpec{} after PTQ, although its AUC
+was \EffPtqcAuc. The explanations changed, and stayed changed after QAT had repaired the
+predictions. Only ResNet-18 carried all three over, and it was not the model an FP32 comparison
+would have chosen.
+
+\subsection{Agreement with prior work}
+
+The results agree with the literature where it overlaps. The architecture dependence of INT8 PTQ,
+its larger effect on calibration than on discrimination, and the recovery under QAT reproduce the
+findings of Ozdemir and Li \cite{ozdemir2026} on a different medical dataset and backend. The
+fragility of MobileNet-family networks under 8-bit PTQ is long established
+\cite{sheng2018,nagel2019}; the first-block finding here is consistent with their explanation in
+terms of uneven activation ranges, and their remedy (cross-layer equalization) was not tested. The
+explanation results replicate, on medical images, the pattern Rabbi et al.\ \cite{rabbi2026} found
+on non-medical data: ResNet-18 stable, EfficientNet-B0 the most fragile. The near-chance FP32
+localisation agrees with the poor CXR localisation of saliency methods reported by Arun et al.\
+\cite{arun2021}, on the same RSNA data, and Saporta et al.\ \cite{saporta2022}. The INT8 reversal
+of the model order mirrors the reversal Kotla and Gomez \cite{kotla2026} observed on general image
+classifiers.
+
+\subsection{Simulated accuracy is not deployed accuracy}
+
+The MobileNetV3-Small case shows that a QAT model can look healthy in simulation (AUC
+\DiagFakeAuc) and fail once converted (\DiagConvAuc). Studies that report fake-quantized metrics
+therefore describe a model that is not deployed. Ozdemir and Li state that their calibration table
+reports fake-quantized checkpoints, with qualitative trends confirmed after conversion. A
+re-implementation of an eager-mode QAT pipeline of the kind in their released code, applied to six
+standard CNNs from the \texttt{timm} library with random weights, could not run real INT8 inference
+for any of them (\EagerFailed{} of \EagerTotal: residual additions or batch normalization on
+quantized tensors; their Conv--BN fusion step was omitted, which could remove the batch
+normalization failures but not the residual-addition ones). Their outputs are not public, so this does not show what happened in their
+study; it shows why converted-model evaluation should be reported explicitly.
+
+\subsection{Practical recommendations}
+
+\begin{enumerate}[leftmargin=*]
+\item Select the deployment model on the converted INT8 model, not on FP32 metrics.
+\item Re-check the decision threshold and calibration on the INT8 model, and do not rely on
+  post-hoc fixes fitted on a validation set that is easier than deployment data.
+\item Recompute explanations on the deployed model; an FP32 explanation may not describe it, even
+  after QAT.
+\item Report the converted model's accuracy, never the fake-quantized model's.
+\item Measure runtime memory directly; file size does not predict it.
+\end{enumerate}
+
+\subsection{Limitations}
+\label{sec:limits}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{One backend, not an edge device.} All INT8 results come from PyTorch's
+  \texttt{qnnpack} backend on an Apple M1 CPU. The default PTQ configuration differs on x86
+  (\texttt{fbgemm}), and latency and memory differ on other hardware, so the comparison with
+  studies on x86 is not like-for-like.
+\item \textbf{One test set for all folds.} Every fold is evaluated on the same \TestN{} images, so the
+  spread across folds understates the uncertainty, and the ``within margins'' verdicts are statements
+  about fold means, not formal equivalence tests.
+\item \textbf{One training recipe and seed per fold.} MobileNetV3-Small's extreme activations may be
+  a product of this recipe; ``not deployable in INT8'' applies to the models as trained here.
+\item \textbf{Validation unlike test.} The validation set is easier than the official test set, which
+  weakens every decision taken on it: thresholds, recalibration and the choice of INT8 variant.
+\item \textbf{The benchmark itself.} The Kermany dataset is a single-centre pediatric collection.
+  CXR models are known to exploit site-specific and other non-clinical cues
+  \cite{zech2018,degrave2021}, so in-domain results may overstate real-world performance.
+\item \textbf{Explanation analysis.} One fold, 300 images per set, coarse $32\times32$ occlusion maps,
+  and radiologist boxes only on adult images. Occlusion spreads attribution up to one patch width
+  around the true region, which affects FP32 and INT8 equally.
+\item \textbf{Scope of QAT and of the diagnostic.} QAT was run for two architectures and three epochs.
+  The mechanism of the MobileNetV3-Small conversion failure is not established.
+\item \textbf{No clinical validation.} No reader study or prospective evaluation was performed.
+\end{itemize}

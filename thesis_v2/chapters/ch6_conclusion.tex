@@ -1,0 +1,61 @@
+% =============================================================================
+% CHAPTER 6: CONCLUSION AND FUTURE RECOMMENDATIONS
+% =============================================================================
+\chapter{Chapter 6: Conclusion and Future Recommendations}
+\label{ch:conclusion}
+
+\section{Conclusion}
+
+This thesis asked whether what is learned about a lightweight pneumonia classifier in FP32
+still holds for the INT8 model that is deployed. Three architectures were trained with
+patient-grouped cross-validation on the original Kermany data, converted to INT8 with
+post-training quantization and quantization-aware training, and evaluated under rules fixed in
+advance, always on the converted integer model.
+
+The answer depends on the architecture, and for two of the three it is no.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Calibration and the operating point do not transfer automatically (RQ1).}
+  ResNet-18 kept its discrimination, calibration and operating point under per-channel PTQ
+  (AUC \ResPtqcAuc, specificity \ResPtqcSpec). EfficientNet-B0 kept most of its discrimination
+  (AUC \EffPtqcAuc) but lost calibration (ECE \EffFpEce{} to \EffPtqcEce) and specificity at the
+  FP32 threshold (\EffFpSpec{} to \EffPtqcSpec). MobileNetV3-Small collapsed under every INT8
+  method.
+\item \textbf{The model choice does not transfer (RQ2).} The best FP32 model by the
+  pre-specified rule, EfficientNet-B0, was not the best INT8 model, and MobileNetV3-Small had no
+  usable INT8 version. The two leading INT8 models were close, so the robust conclusion is that
+  model selection must be repeated on the deployed models, not that one of them is clearly
+  better. File size did not predict runtime memory.
+\item \textbf{Explanations do not transfer for EfficientNet-B0 (RQ3).} Its INT8 explanations
+  agreed only weakly with its FP32 explanations, in-domain as well as on adult images, and
+  moved away from radiologist-marked opacity. ResNet-18's explanations were largely preserved.
+\item \textbf{Post-hoc fixes do not restore reliability; QAT partly does (RQ4).} Threshold
+  re-selection and temperature scaling, fitted on validation data, did not recover
+  EfficientNet-B0's FP32 behaviour. QAT did recover its predictions and calibration within the
+  pre-specified margins, but not its explanations. For MobileNetV3-Small, the QAT model worked in
+  simulation (AUC \DiagFakeAuc) and failed after conversion (\DiagConvAuc).
+\end{enumerate}
+
+The practical conclusion is that FP32 evidence should be treated as provisional. Before a
+quantized pneumonia model is deployed, its selection, decision threshold, calibration and
+explanations should be re-established on the converted integer model, and accuracy reported
+from a simulated model should not be taken as the accuracy of the deployed one.
+
+\section{Future Recommendations}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Other backends and real devices.} Repeat the study on x86 (\texttt{fbgemm}), on ONNX
+  Runtime and on physical edge hardware, measuring energy as well as latency and memory.
+\item \textbf{Repairing MobileNetV3-Small.} Test cross-layer equalization and bias correction
+  \cite{nagel2019}, and compare layer by layer the fake-quantized and converted models to locate
+  the cause of the conversion failure.
+\item \textbf{Explanation-preserving QAT.} Add a term to the QAT objective that keeps the INT8
+  explanation close to the FP32 one, and test whether predictions and explanations can be
+  restored together.
+\item \textbf{Stronger evaluation design.} Use several seeds per fold, independent test sets per
+  fold, and formal equivalence testing of the INT8 and FP32 models.
+\item \textbf{In-domain localisation ground truth.} Evaluate explanations against
+  radiologist annotations on pediatric images, and include a clinical reader study.
+\item \textbf{Other datasets and tasks.} Extend to multi-centre and multi-label CXR datasets, where
+  site effects and rare findings may interact with quantization.
+\end{enumerate}

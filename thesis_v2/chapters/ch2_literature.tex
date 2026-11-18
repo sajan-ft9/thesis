@@ -1,0 +1,154 @@
+% =============================================================================
+% CHAPTER 2: BACKGROUND STUDY AND LITERATURE REVIEW
+% =============================================================================
+\chapter{Chapter 2: Background Study and Literature Review}
+\label{ch:lit}
+
+\section{Background Study}
+
+\subsection{Lightweight CNNs for chest X-ray classification}
+
+Pneumonia detection on CXR is usually posed as image classification with an
+ImageNet-pretrained CNN. Lightweight architectures make this cheap. ResNet-18 uses residual
+connections between standard convolutions \cite{he2016}; EfficientNet-B0 scales depth, width
+and resolution together and is built from depthwise-separable ``MBConv'' blocks with
+squeeze-and-excitation (SE) gates \cite{tan2019}; MobileNetV3-Small combines depthwise-separable
+blocks, SE gates and the Hardswish activation, and was designed by architecture search for
+mobile CPUs \cite{howard2019}. The public benchmark for pediatric pneumonia is the dataset of
+Kermany et al.\ \cite{kermany2018}: anterior--posterior CXRs of children aged one to five,
+labelled normal, bacterial or viral pneumonia.
+
+\subsection{Integer quantization}
+
+Quantization maps FP32 weights and activations onto 8-bit integers with a scale and a zero
+point, so that most arithmetic runs in integers. This reduces model size by close to four
+times and speeds up inference on CPUs \cite{jacob2018}. Two families of methods exist.
+\emph{Post-training quantization} (PTQ) converts a trained FP32 model directly; static PTQ
+estimates activation ranges by running a small calibration set through the model.
+\emph{Quantization-aware training} (QAT) fine-tunes the model with simulated quantization
+(``fake quantization'': values are rounded to the INT8 grid but computed in floating point)
+and then converts it to a real integer model \cite{jacob2018,nagel2021}. Weights can be
+quantized with one scale per tensor or one scale per output channel; per-channel weight
+quantization is recommended because channel ranges differ \cite{krishnamoorthi2018}.
+
+\subsection{Calibration}
+
+A classifier is calibrated when its predicted probability matches the observed frequency of
+the positive class. Modern deep networks are often miscalibrated, and temperature scaling
+(dividing the logits by one constant fitted on held-out data) is a simple, effective
+correction \cite{guo2017}. Calibration is measured with the expected calibration error (ECE)
+and shown with reliability diagrams. In screening, calibration matters because decision
+thresholds and risk communication rely on the probability scale.
+
+\subsection{Explanations of image classifiers}
+
+Saliency methods highlight the image regions that drive a prediction. Occlusion sensitivity
+slides a grey patch over the image and records how much the output drops
+\cite{zeiler2014}; it needs only forward passes, so it applies unchanged to an integer model.
+Gradient-based maps such as Grad-CAM need backpropagation, which converted integer models do
+not support. Saliency methods must be checked rather than assumed to be faithful
+\cite{adebayo2018}.
+
+\section{Literature Review}
+
+The review is a structured narrative review organised by theme. For each theme, searches
+identified the foundational and most recent works, the closest studies were read in full
+(including the released code of the closest study \cite{ozdemir2026}), and every reference
+was verified against its DOI or arXiv record. It is not a systematic review: no fixed search
+strings or screening counts are reported.
+
+\subsection{8-bit quantization works for most CNNs, but not all}
+
+Jacob et al.\ \cite{jacob2018} introduced integer-arithmetic-only inference with QAT and
+showed better latency--accuracy trade-offs on ARM CPUs, including for MobileNets.
+Krishnamoorthi \cite{krishnamoorthi2018} found that 8-bit PTQ with per-channel weights stays
+within about 2\% of float accuracy across many CNNs. Nagel et al.\ \cite{nagel2021} summarise
+current practice: PTQ is usually enough at 8 bits, and QAT is needed for lower bit widths or
+difficult models.
+
+Depthwise-separable networks are the known difficult case. Sheng et al.\ \cite{sheng2018}
+reported MobileNetV1 falling from 70.5\% to 1.8\% top-1 accuracy under standard 8-bit
+quantization and traced the loss to batch normalization and ReLU6 inside the separable
+blocks. Nagel et al.\ \cite{nagel2019} attributed MobileNet's PTQ difficulty to strongly
+differing per-channel ranges in depthwise layers and proposed cross-layer equalization and
+bias correction, which recover near-float accuracy without data.
+
+\subsection{Compression changes more than top-line accuracy}
+
+Hooker et al.\ \cite{hooker2019} showed that compressed models can match top-line accuracy
+while diverging on a narrow subset of examples, and urged caution before deploying compressed
+networks in sensitive domains; in their experiments pruning had a far larger effect than
+quantization. Xia et al.\ \cite{xia2021} studied how PTQ interacts with confidence and
+calibration in CNNs. Kotla and Gomez \cite{kotla2026} reported architecture-dependent INT8
+accuracy drops on general image classifiers, including a reversal of the FP32 order of two
+models, and proposed FP32--INT8 agreement as a label-free check.
+
+\subsection{Quantization in medical imaging}
+
+The closest study is Ozdemir and Li \cite{ozdemir2026}. They evaluated eight backbones on three
+medical datasets (including a four-class COVID-19 radiography set) under FP32, FP16, INT8 PTQ
+and INT8 QAT, reporting ROC-AUC, AUPRC, ECE, Brier score and latency. INT8 PTQ degraded
+discrimination and calibration in an architecture-dependent way, and QAT largely recovered
+both. Three features of that study define the room left for this one. Their PTQ uses PyTorch's
+default quantization configuration (confirmed in their released code). They do not measure
+memory, test post-hoc recalibration, or analyse explanations, which they list as future work.
+And their calibration table reports fake-quantized checkpoints, with qualitative trends
+confirmed after conversion.
+
+For pediatric pneumonia specifically, Benmalek et al.\ \cite{benmalek2025} benchmarked
+lightweight CNNs and deployed the best one on an edge device, reporting accuracy and F1, and
+Saranyaraj et al.\ \cite{saranyaraj2026} proposed a lightweight CNN for the same data. Neither
+evaluates calibration, explanations or the effect of quantization on them.
+
+\subsection{Saliency maps localise CXR pathology poorly, and drift under quantization}
+
+Two large evaluations show that saliency maps are weak localisers on CXR even in FP32. Arun
+et al.\ \cite{arun2021} evaluated eight saliency methods on the RSNA Pneumonia and SIIM-ACR
+datasets and found that every method failed at least one trustworthiness criterion
+(localisation, sensitivity to model randomisation, repeatability or reproducibility). Saporta
+et al.\ \cite{saporta2022} benchmarked seven methods on CXR: Grad-CAM localised best, but all
+were significantly worse than human experts.
+
+Rabbi et al.\ \cite{rabbi2026} studied explanations under PTQ on non-medical binary tasks. PTQ
+largely preserved accuracy but changed Grad-CAM and LIME explanations, depending on the
+architecture: ResNet-18 was stable, and EfficientNet-B0 was the most fragile at INT8.
+
+\subsection{Dataset integrity in chest X-ray AI}
+
+Internal test performance can overstate real-world performance. Zech et al.\ \cite{zech2018}
+showed that pneumonia CNNs generalise unevenly across hospitals and can identify the source
+hospital almost perfectly. DeGrave et al.\ \cite{degrave2021} showed that COVID-19 CXR models
+exploit source artefacts rather than pathology. Tampu et al.\ \cite{tampu2022} showed that
+splitting images rather than subjects across training and test sets inflates accuracy by
+5--30\% in OCT classification.
+
+\section{Research Gap}
+
+Table~\ref{tab:gap} separates what the literature already establishes from what it does not
+address. The thesis builds on the first group and targets the second.
+
+\begin{table}[htbp]
+\centering
+\caption{What is already known, and what this thesis addresses.}
+\label{tab:gap}
+\small
+\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\toprule
+Finding & Status in the literature \\
+\midrule
+INT8 PTQ degrades calibration in medical imaging, architecture-dependently & Known \cite{ozdemir2026} \\
+Depthwise-separable (MobileNet) networks are fragile under 8-bit PTQ & Known \cite{sheng2018,nagel2019} \\
+Per-channel weight quantization is needed for accuracy & Known \cite{krishnamoorthi2018} \\
+INT8 can reverse the FP32 order of models & Known, general vision \cite{kotla2026} \\
+Quantization changes explanations; EfficientNet-B0 most fragile & Known, non-medical \cite{rabbi2026} \\
+Saliency maps localise CXR pathology poorly even in FP32 & Known \cite{arun2021,saporta2022} \\
+Image-level splits inflate medical-imaging results & Known \cite{tampu2022} \\
+\midrule
+FP32 model choice, operating point, calibration and explanation jointly re-tested on the deployed INT8 model in pediatric CXR & Not found \\
+QAT restoring predictions but not explanations & Not found \\
+Simulated QAT accuracy diverging from the deployed INT8 model in a medical task & Not found \\
+Explanation drift under INT8 measured against radiologist-marked pathology & Not found \\
+Runtime memory versus file size as separate deployment criteria & Not found \\
+\bottomrule
+\end{tabularx}
+\end{table}

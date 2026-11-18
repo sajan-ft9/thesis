@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{Post-hoc recalibration of the INT8 models without retraining (fitted on each fold's validation outputs of the quantized model, applied unchanged to the test set). Mean over folds.}
+\label{tab:rq4a}
+\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{ECE} & \multicolumn{3}{c}{Operating point} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-7}
+Model & Variant & as quantized & temp.\ scaled & spec.\ (carried) & spec.\ (re-selected) & sens.\ (re-selected) \\
+\midrule
+EfficientNet-B0 & PTQ (default) & 0.330 & 0.131 & 0.001 & 0.020 & 0.978 \\
+ & PTQ (per-channel) & 0.102 & 0.126 & 0.579 & 0.733 & 0.970 \\
+ & QAT & 0.033 & 0.034 & 0.826 & 0.818 & 0.976 \\
+\addlinespace
+ResNet-18 & PTQ (default) & 0.044 & 0.037 & 0.897 & 0.777 & 0.976 \\
+ & PTQ (per-channel) & 0.032 & 0.046 & 0.842 & 0.850 & 0.973 \\
+\addlinespace
+MobileNetV3-Small & PTQ (default) & 0.349 & 0.118 & 0.000 & 0.089 & 0.965 \\
+ & PTQ (per-channel) & 0.351 & 0.120 & 0.000 & 0.093 & 0.966 \\
+ & QAT & 0.352 & 0.162 & 0.012 & 0.343 & 0.958 \\
+\bottomrule
+\end{tabular}
+\end{table}

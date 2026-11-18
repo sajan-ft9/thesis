@@ -1,0 +1,89 @@
+% =============================================================================
+% APPENDIX
+% =============================================================================
+\clearpage
+\chapter*{Appendix}
+\addcontentsline{toc}{chapter}{Appendix}
+
+\section*{Appendix A: Reproducibility Manifest}
+\addcontentsline{toc}{section}{Appendix A: Reproducibility Manifest}
+
+All code, configurations, the protocol and every result file are in the project repository.
+Every number, table and figure in this report is generated from
+\code{results/patient_split/} by \code{scripts/make_thesis_tables.py} and
+\code{scripts/make_thesis_figures.py}.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Item & Location \\
+\midrule
+Protocol, amendments, deviations & \code{reports/RESEARCH_PROTOCOL.md} \\
+Protocol hash log & \code{results/patient_split/logs/protocol_sha256.txt} \\
+Literature review (verified references) & \code{reports/LITERATURE_REVIEW.md} \\
+Configurations & \code{configs/patient_split/} \\
+Training (5-fold, patient-grouped) & \code{scripts/run_kfold_cv.py} \\
+INT8 PTQ / QAT & \code{scripts/run_ptq_study.py}, \code{scripts/run_qat.py} \\
+Analysis (all decision rules) & \code{scripts/analyze_ptq_study.py} \\
+Efficiency & \code{scripts/run_efficiency.py}, \code{scripts/run_memory_batch1.py} \\
+Explanations & \code{scripts/run_occlusion.py}, \code{scripts/run_explanation_stability.py} \\
+MobileNetV3-Small diagnostic & \code{scripts/diagnose_*.py}, \code{scripts/check_eager_qat_conversion.py} \\
+Raw outputs (logits per model and fold) & \code{results/patient_split/ptq/} \\
+Report figures, tables, numbers & \code{scripts/make_thesis_figures.py}, \code{scripts/make_thesis_tables.py} \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Reproducing the study.}
+\begin{enumerate}[leftmargin=*,noitemsep]
+\item Download the original Kermany release (Mendeley Data, \texttt{ChestXRay2017}) to
+  \code{data/raw/kermany_original/} and the RSNA Pneumonia Detection data to \code{data/raw/rsna/}.
+\item \code{python scripts/run_kfold_cv.py --config configs/patient_split/<model>.yaml --folds 5}
+  for each model.
+\item \code{bash scripts/run_protocol_step2.sh} (PTQ, analysis, efficiency, explanations), then
+  \code{python scripts/run_qat.py --config ... --only-fold <k>} per fold.
+\item \code{python scripts/make_thesis_tables.py} and \code{python scripts/make_thesis_figures.py}.
+\end{enumerate}
+
+Environment: Python 3.12.13, PyTorch 2.12.0, torchvision 0.27.0, Apple M1, macOS 26.6.2.
+
+\section*{Appendix B: Protocol Amendments and Deviations}
+\addcontentsline{toc}{section}{Appendix B: Protocol Amendments and Deviations}
+
+The protocol was written before any result existed. Table~\ref{tab:deviations} lists every
+later change. None alters a pre-specified verdict.
+
+\begin{longtable}{@{}p{3.2cm}p{11.3cm}@{}}
+\caption{Changes to the pre-specified protocol.}\label{tab:deviations}\\
+\toprule
+When & Change \\
+\midrule
+\endfirsthead
+\toprule
+When & Change \\
+\midrule
+\endhead
+Before any evaluation & The deployed threshold is set on FP32 validation outputs and carried over
+unchanged to INT8; re-selecting it on INT8 outputs is treated as a recalibration method (RQ4a).
+PTQ calibration images are a seeded random sample rather than the first batches of a
+class-ordered loader. \\
+Before any evaluation & The ``best INT8 variant'' used in RQ2 is chosen on validation data only;
+ECE is specified as binary top-label ECE. \\
+Before any QAT result & QAT runs on CPU (fake quantization is not implemented on the Apple GPU);
+activation ranges are calibrated once by histogram on the PTQ calibration images and kept fixed;
+weight observers update until the end of epoch~2. \\
+After results & The explanation-agreement statistic excludes images whose occlusion grid is
+constant (Spearman is undefined there) and reports their number; the analysis was re-run. \\
+After results & Deployed sensitivity is reported next to the ``within margins'' verdict, which
+does not include sensitivity. The verdict itself is unchanged. \\
+QAT timing check & The pre-specified one-hour gate for extending QAT to MobileNetV3-Small was
+judged on fold~0 after subtracting a period in which the machine slept; it passed narrowly. A
+later uninterrupted fold took slightly over an hour. The decision was not reversed. \\
+Before the efficiency run & Reported efficiency figures come from a run on an idle machine; a
+run taken during normal use of the machine is kept but not reported. \\
+Exploratory, after results & MobileNetV3-Small diagnostic (Section~\ref{sec:mnv3}): simulated
+versus converted QAT, component exclusion, depth localisation, Hardswish kernel test, layer
+comparison and noise contrast. A noise-based explanation of the failure was tested and
+withdrawn. \\
+Exploratory, after results & In-domain explanation agreement on Kermany test images, and
+single-image memory. \\
+\bottomrule
+\end{longtable}

@@ -1,0 +1,206 @@
+% =============================================================================
+% CHAPTER 3: METHODOLOGY
+% =============================================================================
+\chapter{Chapter 3: Methodology}
+\label{ch:method}
+
+\section{Description of Methodology}
+
+\subsection{Study design}
+
+The study is a comparative, pre-specified evaluation. Three CNNs are trained in FP32 with
+five-fold patient-grouped cross-validation. Every trained checkpoint is converted to INT8 with
+up to three methods. Each FP32 model and each converted INT8 model is then scored with the
+same rules on the same images, so that every comparison between FP32 and INT8 is paired.
+The INT8 model is always the converted integer model that would be deployed, never a
+simulated one.
+
+\subsection{Pre-specified protocol}
+\label{sec:protocol}
+
+The research questions, hypotheses, metrics, operating point, decision rules and statistical
+analysis were written in a protocol before the first experiment produced a result. Its
+cryptographic hash and timestamp were recorded at each revision. Two clarifications were
+added before any evaluation had run. Every later change, including those made after results
+were seen, is listed with its date and reason in Appendix~B. Analyses added after the main
+results are labelled exploratory and do not change any pre-specified verdict.
+
+\section{Data Set Description}
+
+Table~\ref{tab:data} summarises the data.
+
+\input{tables/tab_data}
+
+\textbf{Kermany pediatric CXR} \cite{kermany2018}. The original release (Mendeley Data,
+\texttt{ChestXRay2017}, CC BY 4.0) was used because its file names identify the patient. The
+training pool has \TrainRaw{} images; \TrainDups{} byte-identical duplicates were removed,
+leaving \TrainPool{} (\TrainPoolNormal{} normal, \TrainPoolPneu{} pneumonia) from \Patients{}
+patients, of whom \PatientsMulti{} contribute more than one image (up to \PatientsMax).
+The official test set ($n=\TestN$; \TestNormal{} normal, \TestPneu{} pneumonia) was used
+unchanged for all final evaluation and never for fitting.
+
+\textbf{RSNA Pneumonia Detection (external).} Adult CXRs with radiologist annotations. Images
+labelled ``Normal'' map to normal and ``Lung Opacity'' to pneumonia; ``No Lung Opacity / Not
+Normal'' images are excluded. A fixed subset of \RsnaN{} patients (balanced, seed 42) serves
+as the external test set. A separate fixed sample of \RqThreeN{} Lung-Opacity patients, with
+their radiologist-drawn bounding boxes, serves as ground truth for the explanation analysis.
+RSNA is never used for training or for fitting any parameter.
+
+\section{Data Preprocessing}
+
+\subsection{Patient-grouped splits}
+
+Patient identifiers were parsed from the original file names. Pneumonia files encode a person
+number and a type (\texttt{person123\_bacteria\_456}); normal files encode an image-series
+number (\texttt{IM-0115-0001}, \texttt{NORMAL2-IM-1427-0001}). The bacterial and viral person
+numbers are separate numbering systems: across \PersonNumbers{} distinct person numbers, the
+official training and test sets share \PersonSameTypeOverlap{} of the same type but
+\PersonCrossTypeOverlap{} across types, a pattern that only makes sense if the dataset authors
+split by patient within each type and numbered the types independently. Each prefix is therefore treated as
+its own namespace.
+
+Validation folds were built with stratified group $k$-fold ($k=5$) so that all images of a
+patient fall in one fold. Each fold trains on \FoldTrainMin--\FoldTrainMax{} images and
+validates on \FoldValMin--\FoldValMax. No patient of the training pool appears in the official
+test set. For comparison, a conventional image-level 80/20 split of the same pool would place
+\LeakVal{} of \LeakValN{} validation images (\LeakPct\%) with a training patient.
+
+\subsection{Image transforms}
+
+Images are converted to three-channel RGB and normalised with ImageNet statistics. For
+training, images are resized to $256\times256$, randomly cropped to $224\times224$, flipped
+horizontally with probability 0.5, rotated by up to $10^\circ$, and jittered in brightness and
+contrast by up to 0.2. For evaluation, images are resized to $224\times224$ with no
+augmentation. RSNA images were converted from DICOM and resized directly to $224\times224$, so
+their radiologist boxes (drawn on $1024\times1024$ images) scale by $224/1024$.
+
+\section{Description of Algorithms/Mathematical Models}
+
+\subsection{Models and training}
+
+EfficientNet-B0, ResNet-18 and MobileNetV3-Small, pretrained on ImageNet, share one binary
+head: batch normalization, dropout (0.3), a 256-unit linear layer with ReLU, dropout (0.2) and
+a single output logit. All three are trained with the same recipe: AdamW (learning rate
+$3\times10^{-4}$, weight decay $10^{-4}$), batch size 32, binary cross-entropy with label
+smoothing 0.05, gradient clipping at 1.0, three warm-up epochs followed by cosine decay, the
+first five backbone stages frozen until epoch 8 (then unfrozen with the learning rate scaled
+by 0.1), at most 20 epochs, and early stopping on validation AUC with patience 7.
+
+\subsection{INT8 quantization}
+
+An affine 8-bit quantizer maps a real value $x$ to an integer
+\begin{equation}
+q = \operatorname{clip}\!\left(\left\lfloor x/s \right\rceil + z,\ q_{\min},\ q_{\max}\right),
+\qquad \hat{x} = s\,(q - z),
+\end{equation}
+with scale $s$ and zero point $z$. Activations use unsigned 8-bit integers ($[0,255]$);
+weights use signed 8-bit integers ($[-128,127]$), symmetric ($z=0$).
+All variants use PyTorch FX graph-mode quantization and run on the \texttt{qnnpack} backend.
+
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[PTQ (default).] PyTorch's default static configuration for the backend, as used by
+  Ozdemir and Li \cite{ozdemir2026}. On \texttt{qnnpack} it quantizes weights per tensor.
+\item[PTQ (per-channel).] Per-channel symmetric weights and histogram-based activation
+  ranges, following the recommendation of per-channel weight quantization
+  \cite{krishnamoorthi2018}.
+\item[QAT.] Starting from the fold's FP32 checkpoint with the per-channel configuration,
+  activation ranges are first calibrated with fake quantization switched off, then kept fixed;
+  the model is fine-tuned for three epochs (AdamW, learning rate $10^{-5}$, same loss and
+  augmentation), with batch-normalization statistics frozen after the first epoch and weight
+  observers frozen after the second, and then converted to an integer model. QAT starts from
+  the same point as per-channel PTQ, so any difference between them is due to the fine-tuning.
+  QAT was run for EfficientNet-B0 and, after a pre-specified timing check, for
+  MobileNetV3-Small.
+\end{description}
+
+Static calibration for all variants uses the same seeded random sample of 512 images from the
+fold's validation set. The test set is never used for calibration.
+
+\subsection{Post-hoc recalibration}
+
+Two corrections that need no retraining are fitted on the \emph{quantized} model's validation
+outputs and applied unchanged to the test set. \emph{Temperature scaling} divides the logit by
+a constant $T>0$ chosen to minimise validation negative log-likelihood \cite{guo2017}:
+\begin{equation}
+\hat{p}_T(x) = \sigma\!\left(z(x)/T\right).
+\end{equation}
+\emph{Threshold re-selection} recomputes the operating point of Section~\ref{sec:opoint} on the
+quantized model's own validation outputs.
+
+\subsection{Occlusion explanations}
+
+For an image $x$ with pneumonia logit $z(x)$, a $32\times32$ patch set to the dataset mean (zero
+after normalisation) is placed at each of $13\times13$ positions with stride 16. The drop
+$d_k = z(x) - z(x_{\setminus k})$ at position $k$ forms a $13\times13$ grid; the attribution of a
+pixel is the mean drop over all patches covering it. Because occlusion needs only forward
+passes, it is computed on the real INT8 model; the same procedure is used for FP32.
+
+\section{Performance/Evaluation Metrics}
+
+\subsection{Discrimination and calibration}
+
+Discrimination is measured with ROC-AUC. Calibration is measured with the binary top-label
+expected calibration error over $M=10$ equal-width confidence bins $B_m$:
+\begin{equation}
+\mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{n}\,\bigl|\operatorname{acc}(B_m) - \operatorname{conf}(B_m)\bigr|.
+\end{equation}
+
+\subsection{Deployed operating point}
+\label{sec:opoint}
+
+For each model and fold, the decision threshold is set on the FP32 validation outputs as the
+highest threshold that gives validation sensitivity of at least 0.95, because a missed
+pneumonia is the costlier error in screening. The same threshold is then carried over,
+unchanged, to every INT8 variant of that checkpoint and to the RSNA data. This is exactly what
+happens when a model validated in FP32 is quantized for deployment, and it is the transfer this
+study tests. Specificity and sensitivity are reported at this threshold.
+
+\subsection{Decision rules}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Within margins.} An INT8 variant is within the pre-specified margins of its FP32
+  model if, averaged over the five folds, $\Delta$AUC $\geq -0.01$, $\Delta$ECE $\leq +0.02$ and
+  $\Delta$specificity $\geq -0.05$. This is a rule on fold means, not a formal equivalence test.
+\item \textbf{Collapsed.} A variant whose mean test AUC is below 0.90.
+\item \textbf{Best INT8 variant.} For each model, chosen on validation data only: among its INT8
+  variants with mean validation AUC $\geq 0.90$, the one with the highest validation
+  specificity at the carried-over threshold.
+\item \textbf{Deployment ranking (RQ2).} Applied identically to FP32 and to each model's best
+  INT8 variant: eligible if AUC $\geq 0.90$, file size $<50$~MB and peak RAM $<2$~GB; ranked by
+  mean specificity at the deployed operating point; differences below 0.01 broken by lower ECE.
+\end{itemize}
+
+\subsection{Explanation metrics}
+
+For each RSNA image, \emph{box energy} is the share of positive attribution inside the union
+of radiologist boxes, with the box-area fraction as the chance level; a \emph{pointing hit}
+occurs when the maximum of the map falls inside a box. \emph{Agreement} between an INT8 map and
+the same model's FP32 map is the Spearman correlation over the $13\times13$ occlusion grid
+(images where a grid is constant are excluded and counted) and the intersection over union of
+the top 10\% of pixels. Variants with fold-0 test AUC below 0.90 are excluded from the
+explanation analysis.
+
+\subsection{Efficiency metrics}
+
+For each model and variant, the fold-0 deployable TorchScript file is measured in separate,
+freshly started processes: file size on disk; latency at batch size 1 (10 warm-up and 100 timed
+runs, mean and 95th percentile); and peak memory, as the increase in the kernel's
+resident-set high-water mark (a) over model loading plus single-image inference on 100 test
+images and (b) over one batch-32 pass over the test set. Each measurement is repeated five
+times and the median reported.
+
+\subsection{Statistical analysis}
+
+Each fold gives paired FP32 and INT8 predictions on identical images. Within a fold, AUC
+differences are tested with DeLong's test \cite{delong1988}, and ECE and specificity
+differences are summarised by paired bootstrap 95\% confidence intervals (2{,}000 resamples)
+\cite{efron1993}. Across folds, each metric and each paired difference is summarised by mean
+and standard deviation, together with the number of folds in which the effect has the
+hypothesised sign. For explanations, paired differences are tested with the Wilcoxon
+signed-rank test and medians are given with bootstrap confidence intervals. Effect sizes with
+intervals are the primary report; p-values are descriptive, with no correction for multiple
+comparisons.
+
+Because all five folds are evaluated on the same \TestN{} test images, the spread across folds
+reflects training variability, not sampling variability of the test set, and understates the
+total uncertainty.

@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Explanations under INT8 (fold 0, occlusion maps). Box energy: median share of positive attribution inside the radiologist boxes (RSNA, $n=300$; chance $=$ median box-area fraction, 0.095). $\Delta$: median paired difference to FP32 with 95\% bootstrap CI. Agreement: median Spearman $\rho$ between the INT8 and FP32 occlusion grids of the same model, with 95\% bootstrap CI, on RSNA and in-domain on Kermany test images ($n=300$).}
+\label{tab:rq3}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & & \multicolumn{3}{c}{Localisation (RSNA)} & \multicolumn{2}{c}{Agreement with FP32 map} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-7}
+Model & Variant & Box energy & $\Delta$ vs FP32 & Pointing hit & RSNA & Kermany \\
+\midrule
+EfficientNet-B0 & FP32 & 0.116 & -- & 21\% & -- & -- \\
+ & PTQ (default) & \multicolumn{5}{c}{excluded (collapsed)} \\
+ & PTQ (per-channel) & 0.070 & $-$0.032 [$-$0.052, $-$0.021] & 7\% & 0.15 [0.13, 0.17] & 0.34 [0.29, 0.36] \\
+ & QAT & 0.070 & $-$0.031 [$-$0.045, $-$0.017] & 6\% & 0.14 [0.12, 0.16] & 0.25 [0.23, 0.27] \\
+\addlinespace
+ResNet-18 & FP32 & 0.069 & -- & 13\% & -- & -- \\
+ & PTQ (default) & 0.145 & +0.053 [+0.034, +0.067] & 21\% & 0.42 [0.36, 0.46] & 0.61 [0.51, 0.67] \\
+ & PTQ (per-channel) & 0.105 & +0.018 [+0.014, +0.024] & 15\% & 0.74 [0.71, 0.77] & 0.87 [0.84, 0.89] \\
+\addlinespace
+MobileNetV3-Small & FP32 & 0.066 & -- & 14\% & -- & -- \\
+ & PTQ (default) & \multicolumn{5}{c}{excluded (collapsed)} \\
+ & PTQ (per-channel) & \multicolumn{5}{c}{excluded (collapsed)} \\
+ & QAT & \multicolumn{5}{c}{excluded (collapsed)} \\
+\bottomrule
+\end{tabular}
+\end{table}
