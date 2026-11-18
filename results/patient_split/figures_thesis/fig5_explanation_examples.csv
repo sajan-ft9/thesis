@@ -1,0 +1,4 @@
+patientId,effnet_ptq_vs_fp32_spearman,median_spearman
+4cb68d48-e377-4079-a094-2b863723204f,0.1465,0.1465
+86f92091-0f8b-400e-9a13-f3d61ad724a5,0.1463,0.1465
+ae03e3f2-a0e7-4c1e-a2b4-1d9463a86d2e,0.1463,0.1465

@@ -1,0 +1,337 @@
+"""Thesis figures (patient-split study). Reads only committed result files; writes
+PDF + PNG + the plotted data as CSV to results/patient_split/figures_thesis/.
+
+Colour encodes the precision variant in every figure (validated categorical slots 1-4,
+light mode): FP32 blue, PTQ-default orange, PTQ-perchannel aqua, QAT yellow. Variants and
+models are always named on the axes, so identity never depends on colour alone.
+
+Run:  python scripts/make_thesis_figures.py
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+from matplotlib.patches import Rectangle  # noqa: E402
+from PIL import Image  # noqa: E402
+from scipy.stats import spearmanr  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from run_occlusion import PATCH, POSITIONS, SIZE, bootstrap_median_ci, load_boxes  # noqa: E402
+
+R = ROOT / "results/patient_split"
+OUT = R / "figures_thesis"
+OUT.mkdir(parents=True, exist_ok=True)
+
+VARIANTS = ["FP32", "PTQ-default", "PTQ-perchannel", "QAT"]
+VLABEL = {"FP32": "FP32", "PTQ-default": "PTQ\ndefault", "PTQ-perchannel": "PTQ\nper-channel", "QAT": "QAT"}
+VCOLOR = {"FP32": "#2a78d6", "PTQ-default": "#eb6834", "PTQ-perchannel": "#1baf7a", "QAT": "#eda100"}
+MODELS = ["efficientnet_b0", "resnet18", "mobilenetv3_small"]
+MLABEL = {"efficientnet_b0": "EfficientNet-B0", "resnet18": "ResNet-18", "mobilenetv3_small": "MobileNetV3-Small"}
+TICK = {"FP32": "FP32", "PTQ-default": "PTQ\ndefault", "PTQ-perchannel": "PTQ\nper-ch.", "QAT": "QAT"}
+INK, INK2, GRID, RULE = "#0b0b0b", "#52514e", "#e8e7e3", "#bdbcb6"
+
+plt.rcParams.update({
+    "font.family": "sans-serif", "font.size": 8.5, "axes.titlesize": 9, "axes.labelsize": 8.5,
+    "axes.edgecolor": RULE, "axes.linewidth": 0.6, "axes.labelcolor": INK, "axes.titlecolor": INK,
+    "xtick.color": INK2, "ytick.color": INK2, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "grid.linestyle": "-",
+    "axes.axisbelow": True, "axes.spines.top": False, "axes.spines.right": False,
+    "figure.facecolor": "white", "axes.facecolor": "white", "savefig.dpi": 300, "legend.frameon": False,
+})
+
+
+def save(fig, name: str, rows: list[dict]) -> None:
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(OUT / f"{name}.png", bbox_inches="tight")
+    plt.close(fig)
+    if rows:
+        with (OUT / f"{name}.csv").open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    print("wrote", name)
+
+
+def sig(z):
+    return 1.0 / (1.0 + np.exp(-np.asarray(z, dtype=np.float64)))
+
+
+# ---------------------------------------------------------------- Fig 1: RQ1 per-fold metrics
+def fig_rq1(analysis: dict) -> None:
+    metrics = [("auc", "ROC-AUC", (0.2, 1.0)), ("ece", "ECE (lower is better)", (0, 0.4)),
+               ("spec", "Specificity at\ndeployed threshold", (0, 1.0))]
+    fig, axes = plt.subplots(3, 3, figsize=(7.2, 6.4), sharey="row")
+    rows = []
+    rng = np.random.default_rng(0)
+    for c, m in enumerate(MODELS):
+        folds = analysis["per_fold"][m]
+        for r, (key, label, lim) in enumerate(metrics):
+            ax = axes[r, c]
+            fp_mean = None
+            for xi, v in enumerate(VARIANTS):
+                if v not in folds[0]["variants"]:
+                    ax.text(xi, lim[0] + 0.03 * (lim[1] - lim[0]), "not run", ha="center", va="bottom",
+                            color=INK2, fontsize=7)
+                    continue
+                vals = []
+                for f in folds:
+                    t = f["variants"][v]["test"]
+                    vals.append(t["auc"] if key == "auc" else t["ece"] if key == "ece"
+                                else t["deployed"]["specificity"])
+                vals = np.array(vals)
+                if v == "FP32":
+                    fp_mean = vals.mean()
+                ax.scatter(xi + rng.uniform(-0.12, 0.12, len(vals)), vals, s=16, color=VCOLOR[v],
+                           edgecolor="white", linewidth=0.8, zorder=3)
+                ax.plot([xi - 0.25, xi + 0.25], [vals.mean()] * 2, color=INK, linewidth=1.6, zorder=4,
+                        solid_capstyle="round")
+                for k, val in enumerate(vals):
+                    rows.append({"model": m, "variant": v, "metric": key, "fold": k, "value": round(float(val), 4)})
+            if fp_mean is not None:
+                ax.axhline(fp_mean, color=RULE, linewidth=0.8, zorder=1)
+            ax.set_ylim(*lim)
+            ax.set_xlim(-0.6, len(VARIANTS) - 0.4)
+            ax.set_xticks(range(len(VARIANTS)))
+            ax.set_xticklabels([TICK[v] for v in VARIANTS] if r == 2 else [], fontsize=7)
+            ax.grid(axis="x", visible=False)
+            if c == 0:
+                ax.set_ylabel(label)
+            if r == 0:
+                ax.set_title(MLABEL[m])
+    fig.text(0.5, -0.01, "Dots: the five cross-validation folds (official test set, n = 624). Black bar: mean. "
+             "Grey line: FP32 mean.", ha="center", color=INK2, fontsize=7.5)
+    fig.tight_layout()
+    save(fig, "fig1_rq1_quantization_effects", rows)
+
+
+# ---------------------------------------------------------------- Fig 2: reliability diagrams
+def fig_reliability() -> None:
+    show = {"efficientnet_b0": ["FP32", "PTQ-perchannel", "QAT"],
+            "resnet18": ["FP32", "PTQ-default", "PTQ-perchannel"],
+            "mobilenetv3_small": ["FP32", "PTQ-perchannel", "QAT"]}
+    edges = np.linspace(0, 1, 11)
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.7), sharey=True)
+    rows = []
+    for ax, m in zip(axes, MODELS):
+        ax.plot([0, 1], [0, 1], color=RULE, linewidth=0.8, zorder=1)
+        for v in show[m]:
+            y, p = [], []
+            for k in range(5):
+                d = np.load(R / f"ptq/{m}_kfold{k}.npz")
+                y.append(d["labels__test"])
+                p.append(sig(d[f"{v}__test"]))
+            y, p = np.concatenate(y), np.concatenate(p)
+            xs, ys = [], []
+            for lo, hi in zip(edges[:-1], edges[1:]):
+                mask = (p >= lo) & ((p < hi) if hi < 1 else (p <= hi))
+                if mask.sum() >= 20:
+                    xs.append(p[mask].mean())
+                    ys.append(y[mask].mean())
+                    rows.append({"model": m, "variant": v, "bin_lo": round(lo, 1), "n": int(mask.sum()),
+                                 "mean_pred": round(float(p[mask].mean()), 4), "observed": round(float(y[mask].mean()), 4)})
+            single = len(xs) == 1
+            ax.plot(xs, ys, color=VCOLOR[v], linewidth=2, marker="o", markersize=9 if single and v != "QAT" else 4,
+                    markerfacecolor="white" if single and v != "QAT" else VCOLOR[v],
+                    markeredgecolor=VCOLOR[v] if single and v != "QAT" else "white",
+                    markeredgewidth=1.6 if single and v != "QAT" else 0.8,
+                    label=VLABEL[v].replace("\n", " "), zorder=2 if single and v != "QAT" else 3)
+        ax.set_title(MLABEL[m])
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_xlabel("Predicted P(pneumonia)")
+        ax.legend(loc="upper left", fontsize=7, handlelength=1.4)
+    axes[0].set_ylabel("Observed frequency")
+    fig.text(0.5, -0.10, "Test predictions of all five folds pooled (5 × 624); bins with ≥ 20 predictions. "
+             "Grey diagonal: perfect calibration.\nMobileNetV3-Small INT8: almost all predictions fall in the top bin (> 0.9); the PTQ per-channel point (ring) coincides with QAT's.", ha="center", color=INK2, fontsize=7.5)
+    fig.tight_layout()
+    save(fig, "fig2_reliability", rows)
+
+
+# ---------------------------------------------------------------- Fig 3: efficiency
+def fig_efficiency() -> None:
+    eff = json.loads((R / "efficiency/efficiency.json").read_text())
+    b1 = json.loads((R / "efficiency/memory_batch1.json").read_text())["models"]
+    configs = [("efficientnet_b0", "FP32"), ("efficientnet_b0", "QAT"), ("resnet18", "FP32"),
+               ("resnet18", "PTQ-perchannel"), ("mobilenetv3_small", "FP32")]
+    labels = [f"{MLABEL[m]}\n{VLABEL[v].replace(chr(10), ' ')}" for m, v in configs]
+    panels = [("File size (MB)", lambda m, v: eff[m][v]["size_mb"]),
+              ("Peak memory increase,\nsingle image (MB)", lambda m, v: b1[m][v]["total_mb"]),
+              ("Latency, single image (ms)", lambda m, v: eff[m][v]["latency_mean_ms"])]
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.9), sharey=True)
+    rows = []
+    ypos = np.arange(len(configs))[::-1]
+    for ax, (title, get) in zip(axes, panels):
+        vals = [get(m, v) for m, v in configs]
+        ax.barh(ypos, vals, height=0.55, color=[VCOLOR[v] for _, v in configs], zorder=3)
+        ax.set_title(title, fontsize=8.5)
+        ax.grid(axis="y", visible=False)
+        ax.set_xlim(0, max(vals) * 1.12)
+        for (m, v), val in zip(configs, vals):
+            rows.append({"model": m, "variant": v, "measure": title.replace("\n", " "), "value": val})
+    axes[0].set_yticks(ypos)
+    axes[0].set_yticklabels(labels, fontsize=7.5)
+    fig.text(0.5, -0.05, "Fold-0 deployable TorchScript artefacts, Apple-silicon CPU (qnnpack), median of 5 "
+             "isolated runs on an idle machine. MobileNetV3-Small has no usable INT8 variant.",
+             ha="center", color=INK2, fontsize=7.5)
+    fig.tight_layout()
+    save(fig, "fig3_efficiency", rows)
+
+
+# ---------------------------------------------------------------- Fig 4: explanation agreement
+def rsna_agreement(model: str, variant: str):
+    d = np.load(R / f"rq3/{model}_grids.npz")
+    g, gf = d[f"{variant}__grid"], d["FP32__grid"]
+    rhos = np.array([spearmanr(a.ravel(), b.ravel()).statistic for a, b in zip(g, gf)
+                     if np.ptp(a) > 0 and np.ptp(b) > 0])
+    return float(np.median(rhos)), bootstrap_median_ci(rhos)
+
+
+def fig_agreement() -> None:
+    kerm = json.loads((R / "explanation_stability/explanation_stability_kermany.json").read_text())["models"]
+    configs = [("efficientnet_b0", "PTQ-perchannel"), ("efficientnet_b0", "QAT"),
+               ("resnet18", "PTQ-default"), ("resnet18", "PTQ-perchannel")]
+    labels = [f"{MLABEL[m]}  {VLABEL[v].replace(chr(10), ' ')}" for m, v in configs]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.4), sharey=True)
+    rows = []
+    ypos = np.arange(len(configs))[::-1]
+    for ax, (title, getter) in zip(axes, [
+        ("In-domain: Kermany test (n = 300)",
+         lambda m, v: (kerm[m]["variants"][v]["spearman_median"], kerm[m]["variants"][v]["spearman_ci95"])),
+        ("External: RSNA adult (n = 300)", rsna_agreement)]):
+        for y, (m, v) in zip(ypos, configs):
+            med, ci = getter(m, v)
+            ax.plot(ci, [y, y], color=VCOLOR[v], linewidth=2, solid_capstyle="round", zorder=2)
+            ax.scatter([med], [y], s=34, color=VCOLOR[v], edgecolor="white", linewidth=1, zorder=3)
+            rows.append({"set": title.split(":")[0], "model": m, "variant": v, "median_spearman": round(med, 4),
+                         "ci_lo": round(ci[0], 4), "ci_hi": round(ci[1], 4)})
+        ax.set_xlim(0, 1)
+        ax.set_title(title, fontsize=8.5)
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks(ypos)
+    axes[0].set_yticklabels(labels, fontsize=7.5)
+    fig.supxlabel("Agreement of INT8 occlusion map with the same model's FP32 map (median Spearman ρ)",
+                  fontsize=8.5, y=0.02)
+    fig.text(0.5, -0.08, "Occlusion maps, fold 0; dot = median over images, line = 95% bootstrap CI.",
+             ha="center", color=INK2, fontsize=7.5)
+    fig.tight_layout()
+    save(fig, "fig4_explanation_agreement", rows)
+
+
+# ---------------------------------------------------------------- Fig 5: example maps
+def grid_to_map(grid: np.ndarray) -> np.ndarray:
+    acc, cnt = np.zeros((SIZE, SIZE)), np.zeros((SIZE, SIZE))
+    for d, (r, c) in zip(grid.ravel(), POSITIONS):
+        acc[r:r + PATCH, c:c + PATCH] += d
+        cnt[r:r + PATCH, c:c + PATCH] += 1
+    return acc / np.maximum(cnt, 1)
+
+
+def fig_examples() -> None:
+    eff = np.load(R / "rq3/efficientnet_b0_grids.npz")
+    res = np.load(R / "rq3/resnet18_grids.npz")
+    assert list(eff["patient_ids"]) == list(res["patient_ids"])
+    pids = list(eff["patient_ids"])
+    rho = np.array([spearmanr(a.ravel(), b.ravel()).statistic if np.ptp(a) > 0 and np.ptp(b) > 0 else np.nan
+                    for a, b in zip(eff["PTQ-perchannel__grid"], eff["FP32__grid"])])
+    med = np.nanmedian(rho)
+    pick = list(np.argsort(np.abs(np.nan_to_num(rho, nan=9) - med))[:3])  # rule: closest to the median
+    boxes = load_boxes()
+    cols = [("X-ray + radiologist boxes", None, None),
+            ("EfficientNet-B0\nFP32", eff, "FP32"), ("EfficientNet-B0\nPTQ per-channel", eff, "PTQ-perchannel"),
+            ("EfficientNet-B0\nQAT", eff, "QAT"), ("ResNet-18\nFP32", res, "FP32"),
+            ("ResNet-18\nPTQ per-channel", res, "PTQ-perchannel")]
+    cmap = LinearSegmentedColormap.from_list("blue_seq", ["#ffffff", "#9ec5f4", "#2a78d6", "#104281"])
+    fig, axes = plt.subplots(len(pick), len(cols), figsize=(7.2, 1.35 * len(pick) + 0.4))
+    rows = []
+    for r, i in enumerate(pick):
+        pid = pids[i]
+        img = np.asarray(Image.open(ROOT / f"data/processed/rsna_external/PNEUMONIA/{pid}.png").convert("L"))
+        rows.append({"patientId": pid, "effnet_ptq_vs_fp32_spearman": round(float(rho[i]), 4),
+                     "median_spearman": round(float(med), 4)})
+        for c, (title, src, v) in enumerate(cols):
+            ax = axes[r, c]
+            ax.imshow(img, cmap="gray", vmin=0, vmax=255)
+            if src is not None:
+                amap = np.clip(grid_to_map(src[f"{v}__grid"][i]), 0, None)
+                if amap.max() > 0:
+                    amap = amap / amap.max()
+                ax.imshow(amap, cmap=cmap, alpha=0.6, vmin=0, vmax=1)
+            for x, y, w, h in boxes[pid]:
+                ax.add_patch(Rectangle((x, y), w, h, fill=False, edgecolor="#e34948", linewidth=1.0))
+            ax.set_xticks([])
+            ax.set_yticks([])
+            ax.grid(False)
+            for s in ax.spines.values():
+                s.set_visible(False)
+            if r == 0:
+                ax.set_title(title, fontsize=7.5)
+    fig.text(0.5, -0.02, "RSNA Lung-Opacity cases closest to the median EfficientNet-B0 FP32–INT8 agreement "
+             "(selection rule fixed in advance). Blue: positive occlusion attribution, normalised per map; "
+             "red: radiologist boxes.", ha="center", color=INK2, fontsize=7)
+    fig.tight_layout()
+    save(fig, "fig5_explanation_examples", rows)
+
+
+# ---------------------------------------------------------------- Fig 6: MobileNetV3 diagnostic
+def fig_mnv3() -> None:
+    d = json.loads((R / "diagnostics/mnv3_diagnostic.json").read_text())
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 2.6), gridspec_kw={"width_ratios": [1, 1.4]})
+    bars = [("FP32", d["FP32"]["test"]["auc"], "FP32", False),
+            ("QAT\nsimulated", d["D1"]["fake_quant_eval"]["test"]["auc"], "QAT", True),
+            ("QAT\ndeployed", d["D1"]["converted_int8"]["test"]["auc"], "QAT", False),
+            ("PTQ per-ch.\ndeployed", d["D2"]["none (PTQ-perchannel)"]["test"]["auc"], "PTQ-perchannel", False)]
+    rows = []
+    for x, (lab, val, v, hatch) in enumerate(bars):
+        a.bar(x, val, width=0.55, color="white" if hatch else VCOLOR[v], edgecolor=VCOLOR[v],
+              hatch="////" if hatch else None, linewidth=1.2, zorder=3)
+        rows.append({"panel": "a", "label": lab.replace("\n", " "), "test_auc": round(val, 4)})
+    a.axhline(0.5, color=RULE, linewidth=0.8)
+    a.set_xticks(range(len(bars)))
+    a.set_xticklabels([x[0] for x in bars], fontsize=7)
+    a.set_ylim(0, 1)
+    a.set_ylabel("Test ROC-AUC (fold 0)")
+    a.set_title("(a) Simulated vs deployed INT8", fontsize=8.5)
+    a.grid(axis="x", visible=False)
+    ks = list(range(len(d["D3"])))
+    aucs = [d["D3"][f"blocks 0..{k} INT8"]["test"]["auc"] for k in ks]
+    b.axhline(d["FP32"]["test"]["auc"], color=VCOLOR["FP32"], linewidth=1.2)
+    b.text(len(ks) - 1, d["FP32"]["test"]["auc"] - 0.03, "FP32", color=INK2, ha="right", va="top", fontsize=7.5)
+    b.axhline(0.5, color=RULE, linewidth=0.8)
+    b.text(len(ks) - 1, 0.52, "chance", color=INK2, ha="right", va="bottom", fontsize=7.5)
+    b.plot(ks, aucs, color=VCOLOR["PTQ-perchannel"], linewidth=2, marker="o", markersize=4,
+           markeredgecolor="white", markeredgewidth=0.8, zorder=3)
+    for k, v in zip(ks, aucs):
+        rows.append({"panel": "b", "label": f"blocks 0..{k} INT8", "test_auc": round(v, 4)})
+    b.set_xticks(ks)
+    b.set_xlabel("Last feature block quantized (blocks 0..k INT8, rest FP32)")
+    b.set_ylim(0, 1)
+    b.set_title("(b) PTQ per-channel, quantized depth", fontsize=8.5)
+    fig.text(0.5, -0.05, "MobileNetV3-Small, fold 0, official test set. Hatched: fake-quantized (simulated) "
+             "model before conversion.", ha="center", color=INK2, fontsize=7.5)
+    fig.tight_layout()
+    save(fig, "fig6_mobilenetv3_diagnostic", rows)
+
+
+def main() -> None:
+    analysis = json.loads((R / "analysis/ptq_analysis.json").read_text())
+    fig_rq1(analysis)
+    fig_reliability()
+    fig_efficiency()
+    fig_agreement()
+    fig_examples()
+    fig_mnv3()
+
+
+if __name__ == "__main__":
+    main()

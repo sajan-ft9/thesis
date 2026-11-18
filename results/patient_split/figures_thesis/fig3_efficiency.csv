@@ -1,0 +1,16 @@
+model,variant,measure,value
+efficientnet_b0,FP32,File size (MB),17.058
+efficientnet_b0,QAT,File size (MB),4.976
+resnet18,FP32,File size (MB),43.285
+resnet18,PTQ-perchannel,File size (MB),10.953
+mobilenetv3_small,FP32,File size (MB),4.42
+efficientnet_b0,FP32,"Peak memory increase, single image (MB)",80.2
+efficientnet_b0,QAT,"Peak memory increase, single image (MB)",45.0
+resnet18,FP32,"Peak memory increase, single image (MB)",33.3
+resnet18,PTQ-perchannel,"Peak memory increase, single image (MB)",24.5
+mobilenetv3_small,FP32,"Peak memory increase, single image (MB)",37.5
+efficientnet_b0,FP32,"Latency, single image (ms)",119.317
+efficientnet_b0,QAT,"Latency, single image (ms)",11.086
+resnet18,FP32,"Latency, single image (ms)",10.846
+resnet18,PTQ-perchannel,"Latency, single image (ms)",13.647
+mobilenetv3_small,FP32,"Latency, single image (ms)",40.757
