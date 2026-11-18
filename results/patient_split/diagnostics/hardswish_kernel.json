@@ -1,0 +1,65 @@
+{
+  "engine": "qnnpack",
+  "torch": "2.12.0",
+  "synthetic": {
+    "hardswish": {
+      "mean_lsb": 0.0,
+      "max_lsb": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0,
+      "out_scale": 0.02500000037252903,
+      "out_zero_point": 15
+    },
+    "relu_control": {
+      "mean_lsb": 0.0,
+      "max_lsb": 0.0,
+      "frac_off_by_more_than_1_lsb": 0.0,
+      "out_scale": 0.047058823529411764,
+      "out_zero_point": 128
+    },
+    "hardswish_worst_inputs": [
+      {
+        "x": -5.976470470428467,
+        "int8_out": 0.0,
+        "float_out": 0.0
+      },
+      {
+        "x": -5.976470470428467,
+        "int8_out": 0.0,
+        "float_out": 0.0
+      },
+      {
+        "x": -6.023529529571533,
+        "int8_out": 0.0,
+        "float_out": 0.0
+      },
+      {
+        "x": -5.976470470428467,
+        "int8_out": 0.0,
+        "float_out": 0.0
+      },
+      {
+        "x": -5.976470470428467,
+        "int8_out": 0.0,
+        "float_out": 0.0
+      }
+    ]
+  },
+  "model_first_hardswish": {
+    "mean_lsb": 0.0,
+    "max_lsb": 0.0,
+    "frac_off_by_more_than_1_lsb": 0.0,
+    "out_scale": 0.3312620222568512,
+    "out_zero_point": 1,
+    "module_types": [
+      "torch.ao.nn.quantized.modules.conv.Conv2d",
+      "torch.ao.nn.quantized.modules.activation.Hardswish"
+    ],
+    "input_scale": 0.6822325587272644,
+    "input_zero_point": 132,
+    "input_range": [
+      -90.05469512939453,
+      83.91460418701172
+    ],
+    "n_values": 6422528
+  }
+}

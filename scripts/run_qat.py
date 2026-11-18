@@ -96,9 +96,36 @@ def calibrate_activations(qat: nn.Module, calib) -> int:
     return frozen
 
 
-def run_fold(cfg, fold: int, all_train, test_samples, split, rsna, out_dir: Path) -> dict:
+def fine_tune(qat: nn.Module, train_loader, label_smoothing: float, name: str) -> list[dict]:
+    """The §5.5 QAT fine-tuning loop (shared with scripts/diagnose_mnv3_quant.py)."""
     from torch.ao.nn.intrinsic.qat import freeze_bn_stats
-    from torch.ao.quantization import QConfigMapping, disable_observer
+    from torch.ao.quantization import disable_observer
+
+    criterion = SmoothBCELoss(label_smoothing)
+    optimizer = torch.optim.AdamW(qat.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
+    epoch_log = []
+    for epoch in range(EPOCHS):
+        if epoch >= FREEZE_BN_AFTER:
+            qat.apply(freeze_bn_stats)
+        if epoch >= FREEZE_OBS_AFTER:
+            qat.apply(disable_observer)
+        t0, total, n = time.time(), 0.0, 0
+        for imgs, labels in train_loader:
+            optimizer.zero_grad(set_to_none=True)
+            loss = criterion(qat(imgs).reshape(-1), labels)
+            loss.backward()
+            nn.utils.clip_grad_norm_(qat.parameters(), GRAD_CLIP)
+            optimizer.step()
+            total += loss.item() * imgs.size(0)
+            n += imgs.size(0)
+        epoch_log.append({"epoch": epoch + 1, "train_loss": total / n, "seconds": round(time.time() - t0, 1),
+                          "bn_frozen": epoch >= FREEZE_BN_AFTER, "observers_frozen": epoch >= FREEZE_OBS_AFTER})
+        logger.info("%s QAT epoch %d/%d loss %.4f (%.0fs)", name, epoch + 1, EPOCHS, total / n, time.time() - t0)
+    return epoch_log
+
+
+def run_fold(cfg, fold: int, all_train, test_samples, split, rsna, out_dir: Path) -> dict:
+    from torch.ao.quantization import QConfigMapping
     from torch.ao.quantization.quantize_fx import convert_fx, prepare_qat_fx
 
     name = f"{cfg.experiment_name}_kfold{fold}"
@@ -126,26 +153,7 @@ def run_fold(cfg, fold: int, all_train, test_samples, split, rsna, out_dir: Path
     logger.info("%s: calibrated and froze %d activation quantizers on %d validation images",
                 name, n_frozen, len(calib_samples))
 
-    criterion = SmoothBCELoss(cfg.train.label_smoothing)
-    optimizer = torch.optim.AdamW(qat.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
-    epoch_log = []
-    for epoch in range(EPOCHS):
-        if epoch >= FREEZE_BN_AFTER:
-            qat.apply(freeze_bn_stats)
-        if epoch >= FREEZE_OBS_AFTER:
-            qat.apply(disable_observer)
-        t0, total, n = time.time(), 0.0, 0
-        for imgs, labels in data.train_loader:
-            optimizer.zero_grad(set_to_none=True)
-            loss = criterion(qat(imgs).reshape(-1), labels)
-            loss.backward()
-            nn.utils.clip_grad_norm_(qat.parameters(), GRAD_CLIP)
-            optimizer.step()
-            total += loss.item() * imgs.size(0)
-            n += imgs.size(0)
-        epoch_log.append({"epoch": epoch + 1, "train_loss": total / n, "seconds": round(time.time() - t0, 1),
-                          "bn_frozen": epoch >= FREEZE_BN_AFTER, "observers_frozen": epoch >= FREEZE_OBS_AFTER})
-        logger.info("%s QAT epoch %d/%d loss %.4f (%.0fs)", name, epoch + 1, EPOCHS, total / n, time.time() - t0)
+    epoch_log = fine_tune(qat, data.train_loader, cfg.train.label_smoothing, name)
 
     qat.eval()
     int8 = convert_fx(qat)

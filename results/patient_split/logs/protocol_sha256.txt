@@ -18,3 +18,17 @@ night-efficiency rule logged Tue Nov 17 14:26:47 +0545 2026
 idle-run timing change logged Tue Nov 17 17:09:44 +0545 2026
 76748335f57af4c670191bf6658c16eef48c4c68c0a8895f5a6ee2b78fa627f8  reports/RESEARCH_PROTOCOL.md
 idle-run 30-min fallback logged Tue Nov 17 17:13:59 +0545 2026
+38da20a96fbe7de3b03f2ac693a894c6ce289bed7545f5716a08cf52fef8210f  reports/RESEARCH_PROTOCOL.md
+amendment C (MNv3 diagnostic) before running Wed Nov 18 11:08:13 +0545 2026
+de8ca0a176e2c633b0cd9753c1410a275fd28b959c552ac385c45864b53bea08  reports/RESEARCH_PROTOCOL.md
+addendum C.1 before rerun Wed Nov 18 11:19:09 +0545 2026
+74b4904ca6b4f38d70a3aa876eb1eefbe91b2c1c0384b1e8db99f32c7b0cce8a  reports/RESEARCH_PROTOCOL.md
+addendum C.2 before D4 Wed Nov 18 11:54:50 +0545 2026
+7487da4980746fe7edcb6fae62be28ea26a2e47d967bfd1ecba79d769e0b8b5a  reports/RESEARCH_PROTOCOL.md
+C.2 D4 result + D5 before running Wed Nov 18 11:56:45 +0545 2026
+314205262549e453398a3b7122ee2c9bb5e307e37c4048e77cb101f500f4750d  reports/RESEARCH_PROTOCOL.md
+C.2 D5 result + D6 before running Wed Nov 18 11:59:16 +0545 2026
+e20f8babb7a91627dce34d711293db8eeb3757726cca539b3a256dae7285f768  reports/RESEARCH_PROTOCOL.md
+C.2 D6 result + D6b correction before running Wed Nov 18 12:16:44 +0545 2026
+60864c16ddaaf120b1227311ac6796b8b937f0680945094cad8870f37404747a  reports/RESEARCH_PROTOCOL.md
+Amendment C concluded Wed Nov 18 12:29:26 +0545 2026

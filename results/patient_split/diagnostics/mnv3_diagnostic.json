@@ -1,0 +1,349 @@
+{
+  "fold": 0,
+  "backend": "qnnpack",
+  "deployed_threshold_fp32": 0.8157411698736909,
+  "FP32": {
+    "val": {
+      "auc": 0.9978956796425063,
+      "ece": 0.024519555876314846,
+      "specificity": 0.9962825278810409,
+      "sensitivity": 0.9507772020725389
+    },
+    "test": {
+      "auc": 0.9800679377602455,
+      "ece": 0.03749569396291984,
+      "specificity": 0.8461538461538461,
+      "sensitivity": 0.9717948717948718
+    }
+  },
+  "D2": {
+    "none (PTQ-perchannel)": {
+      "val": {
+        "auc": 0.4934559007646821,
+        "ece": 0.23194883856530413,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.4419844400613631,
+        "ece": 0.34905268895195285,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "status": "ok",
+      "seconds": 57.4
+    },
+    "Hardswish in FP32 (by name)": {
+      "val": {
+        "auc": 0.4934559007646821,
+        "ece": 0.23194883856530413,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.4419844400613631,
+        "ece": 0.34905268895195285,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "status": "ok",
+      "seconds": 56.8
+    },
+    "SqueezeExcitation blocks in FP32": {
+      "val": {
+        "auc": 0.6058347939981124,
+        "ece": 0.2330225058973191,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.5764902476440938,
+        "ece": 0.34965480496637436,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "status": "ok",
+      "seconds": 56.7
+    },
+    "first conv block in FP32": {
+      "val": {
+        "auc": 0.5768582545216403,
+        "ece": 0.2283302869436401,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.4316129739206663,
+        "ece": 0.34534226553136393,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "status": "ok",
+      "seconds": 56.7
+    },
+    "classifier head in FP32": {
+      "val": {
+        "auc": 0.5064285301538995,
+        "ece": 0.2322525194897872,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.44790707867630947,
+        "ece": 0.3493564287026819,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "status": "ok",
+      "seconds": 58.7
+    }
+  },
+  "D1": {
+    "epoch_log": [
+      {
+        "epoch": 1,
+        "train_loss": 0.3866842354719455,
+        "seconds": 301.1,
+        "bn_frozen": false,
+        "observers_frozen": false
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.25220696054972136,
+        "seconds": 291.8,
+        "bn_frozen": true,
+        "observers_frozen": false
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.23028289824724196,
+        "seconds": 292.5,
+        "bn_frozen": true,
+        "observers_frozen": true
+      }
+    ],
+    "seconds": 971.8,
+    "fake_quant_eval": {
+      "val": {
+        "auc": 0.9874342700849432,
+        "ece": 0.013155982093717426,
+        "specificity": 0.9776951672862454,
+        "sensitivity": 0.917098445595855
+      },
+      "test": {
+        "auc": 0.9597852290159982,
+        "ece": 0.037845361733271375,
+        "specificity": 0.8589743589743589,
+        "sensitivity": 0.9282051282051282
+      }
+    },
+    "converted_int8": {
+      "val": {
+        "auc": 0.914093649478976,
+        "ece": 0.23375708358345745,
+        "specificity": 0.007434944237918215,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.7981974578128423,
+        "ece": 0.3509581066446239,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "reported_qat_test_from_main_run": {
+      "auc": 0.7869548542625465,
+      "ece": 0.3440580266968016,
+      "specificity": 0.0,
+      "sensitivity": 1.0
+    }
+  },
+  "D2_notes": {
+    "Hardsigmoid": "never quantized by FX (fixed-qparams op, qconfig ignored); SE gates are FP32 in every run",
+    "Hardswish by object type": "first run's type-based exclusion had no effect (18/18 stayed INT8); superseded by name-based exclusion"
+  },
+  "D3": {
+    "blocks 0..0 INT8": {
+      "val": {
+        "auc": 0.5000337076487471,
+        "ece": 0.2492927577744035,
+        "specificity": 0.011152416356877323,
+        "sensitivity": 0.9572538860103627
+      },
+      "test": {
+        "auc": 0.40192855577470954,
+        "ece": 0.35905766177345444,
+        "specificity": 0.004273504273504274,
+        "sensitivity": 0.9615384615384616
+      }
+    },
+    "blocks 0..1 INT8": {
+      "val": {
+        "auc": 0.5554346360537011,
+        "ece": 0.2338600306291695,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.428227043611659,
+        "ece": 0.35100831296819757,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..2 INT8": {
+      "val": {
+        "auc": 0.5671986054664175,
+        "ece": 0.23372606810038932,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.45033968880122727,
+        "ece": 0.3508750445932276,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..3 INT8": {
+      "val": {
+        "auc": 0.5537299921027794,
+        "ece": 0.23380434267287464,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.44590729783037475,
+        "ece": 0.35094360605345887,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..4 INT8": {
+      "val": {
+        "auc": 0.5901101758576188,
+        "ece": 0.23436394778308933,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.46414639491562565,
+        "ece": 0.3515787390591777,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..5 INT8": {
+      "val": {
+        "auc": 0.5862337962517095,
+        "ece": 0.23394994302885064,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.4706004821389437,
+        "ece": 0.3510491589957113,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..6 INT8": {
+      "val": {
+        "auc": 0.584620644490244,
+        "ece": 0.2329503756796112,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.47890642121411353,
+        "ece": 0.34993833586660494,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..7 INT8": {
+      "val": {
+        "auc": 0.5520157173950729,
+        "ece": 0.23389466996063446,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.46633793556870484,
+        "ece": 0.35080444445923975,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..8 INT8": {
+      "val": {
+        "auc": 0.545028603347651,
+        "ece": 0.2340730041958592,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.46101249178172254,
+        "ece": 0.3509470684026621,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..9 INT8": {
+      "val": {
+        "auc": 0.5500630814569409,
+        "ece": 0.23228844113433889,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.47387135656366425,
+        "ece": 0.34929318510380625,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..10 INT8": {
+      "val": {
+        "auc": 0.5212189648862607,
+        "ece": 0.23179779208299267,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.4400942362480823,
+        "ece": 0.3487801043593183,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..11 INT8": {
+      "val": {
+        "auc": 0.5065970683976346,
+        "ece": 0.23185818658630275,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.4469647161954854,
+        "ece": 0.3489217851617269,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    },
+    "blocks 0..12 INT8": {
+      "val": {
+        "auc": 0.5064285301538995,
+        "ece": 0.2322525194897872,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      },
+      "test": {
+        "auc": 0.44790707867630947,
+        "ece": 0.3493564287026819,
+        "specificity": 0.0,
+        "sensitivity": 1.0
+      }
+    }
+  }
+}

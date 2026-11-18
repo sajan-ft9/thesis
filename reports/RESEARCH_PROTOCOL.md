@@ -181,6 +181,72 @@ Every number in the thesis must trace to a file there.
 | 2026-11-17 14:30 (before the QAT efficiency run) | The **reported** efficiency numbers (§5.6) are those from a re-run on an **idle machine at night** (scheduled 23:30, same script, 5 repeats, all variants incl. QAT). The afternoon run inside the QAT chain is kept on disk as `efficiency_daytime.json` but not reported. Decided before either measurement existed. | The afternoon run overlaps with the author's normal use of the machine, which would add CPU contention to the latency timings. Accuracy, calibration and RQ3 results are unaffected by machine load. |
 | 2026-11-17 17:10 | The idle re-run is moved from 23:30 to now: the author restarted the machine and confirmed it will be idle. It starts once the 1-minute load average is < 2.0 (post-boot activity settled), or — if that has not happened after 30 min (added 17:14, before any measurement) — at the 30-min mark at whatever load there is; the load at start and end is logged and will be reported. Same script, 5 repeats, all variants. | The machine was idle earlier than planned; the requirement (idle machine) is unchanged. Disclosure: the daytime run's model sizes and peak-RAM values were displayed in the provisional RQ2 table at 15:44 (sizes are file sizes and do not depend on load); daytime latencies were not inspected. |
 
+### Amendment C — exploratory diagnostic of the MobileNetV3-Small INT8 failure (2026-11-18, before running)
+
+Not a pre-registered hypothesis test: it explains an observed result and changes no
+reported number. MobileNetV3-Small QAT reached a healthy training loss (~0.22) yet its
+converted INT8 model stayed collapsed (test AUC 0.75 ± 0.09, specificity ≈ 0). Two
+explanations are distinguished on **fold 0 only**, scored on the fold's validation set and
+the official test set (AUC, ECE, specificity at the carried-over FP32 threshold):
+
+- **D1 — simulation vs deployment.** QAT is re-run on fold 0 with exactly the §5.5 /
+  deviation-log settings, and both the fake-quantized model (eval mode) and the converted
+  INT8 model are evaluated. A working fake-quant model with a failing converted model
+  points to the conversion / `qnnpack` kernels, not to MobileNetV3's quantizability.
+- **D2 — which component breaks.** PTQ-perchannel is repeated with one component group
+  left in FP32 at a time: (a) all `Hardswish`, (b) all `Hardsigmoid` (SE gates), (c) all
+  `SqueezeExcitation` blocks, (d) first convolution, (e) classifier head. Recovery of
+  test AUC ≥ 0.90 when a group is excluded identifies that group.
+
+Outputs: `results/patient_split/diagnostics/mnv3_*`. Reported as a diagnostic in the
+discussion of RQ4b; the protocol's RQ4b verdict for MobileNetV3-Small is not changed.
+
+*Addendum C.1 (2026-11-18, after the first D2 run, before D1 finished):* inspecting the
+converted model showed (i) `Hardsigmoid` is never quantized by PyTorch FX (a fixed-qparams
+op whose qconfig is ignored), so D2(b) is a no-op and the SE gates are FP32 in every run;
+(ii) excluding `Hardswish` by object type had no effect (all 18 stayed INT8), so D2(a) and
+D2(f) were invalid. D2(a)/(f) are re-run excluding Hardswish **by module name**. Because no
+single group restored accuracy, **D3 — depth localisation** is added: PTQ-perchannel with
+only feature blocks 0..k quantized (blocks > k and the classifier head in FP32), for every
+k, to find the first block at which test AUC falls below 0.90.
+
+*Addendum C.2 (2026-11-18, after D1–D3):* D1 showed the fake-quant QAT model is healthy
+(test AUC 0.960) while its converted INT8 model collapses (0.798); D3 showed that quantizing
+only feature block 0 (conv → BN → Hardswish) already collapses the model; Hardswish could not
+be excluded by type or name (identical outputs). **D4 — kernel unit test:** the quantized
+`Hardswish` operator on `qnnpack` is compared with float `hardswish` on the same quantized
+inputs, using both synthetic inputs and the scale/zero-point of the model's first quantized
+Hardswish; the error is compared with that of a control quantized op (ReLU) and with the
+INT8 rounding step. *Result:* the quantized Hardswish kernel is exact (0 LSB error, synthetic and in-model),
+so it is **not** the cause. The model's first quantized conv output spans about −90 to +84
+(scale 0.68). **D5 — layer comparison:** for the "only block 0 quantized" model, each
+converted layer of block 0 is compared with the corresponding FP32 layer (conv+BN output,
+Hardswish output) on the same 64 validation images (range, SQNR in dB). *Result:* block-0 SQNR ≈ 18 dB (moderate), but FP32 block-0 activations have extreme
+outliers (1st–99th percentile −6.8…4.9, extremes ±229; INT8 grid step 0.68, clipped at ±90),
+and the network output SQNR collapses to −2.3 dB. **D6 — sensitivity test without any
+quantization:** in the FP32 model only, block 0's output is perturbed by (a) Gaussian noise
+with the 8-bit rounding standard deviation (step/√12 at the observed step 0.68) and (b)
+clipping to the observed INT8 range [−90.05, 83.91]; test AUC and specificity at the
+carried-over threshold are reported (noise: mean of 5 seeds). *Result:* MobileNetV3 FP32 with 8-bit-sized noise at block 0 → test AUC 0.587
+(clean 0.980); clipping alone → no change. The EfficientNet-B0 contrast used MobileNetV3's
+step (0.68), not its own, and also collapsed (0.38) — so that contrast is uninformative.
+**D6b (correction):** EfficientNet-B0's own block-0 INT8 step and FP32 activation
+percentiles are measured from its PTQ-perchannel model, and the noise test is repeated with
+that step; the MobileNetV3 vs EfficientNet difference is then judged by step size relative to
+the typical activation range. *Result:* EfficientNet-B0's own block-0 step is 0.57 (3.6 % of its p1–p99 span, vs
+12.8 % for MobileNetV3). With its own-step noise, FP32 EfficientNet-B0 **also** collapses (AUC
+0.61) although its real PTQ model works (0.94): i.i.d. noise is **not** a valid proxy for INT8
+rounding, so D6 does **not** establish the mechanism and that interpretation is withdrawn.
+
+**Conclusion of Amendment C (stated for the thesis):** established — (1) the MobileNetV3-Small
+QAT model works in fake-quant simulation (test AUC 0.960) but not after conversion to real INT8
+on `qnnpack` (0.798); (2) quantizing feature block 0 alone suffices to collapse PTQ; (3) the
+quantized Hardswish kernel is exact; (4) block-0 INT8 resolution relative to the typical
+activation range is ~3.5× coarser than EfficientNet-B0's, owing to extreme activation
+outliers (up to ±229). Not established — the causal mechanism; it is reported as an open
+limitation. Methodological consequence: fake-quant (simulated) accuracy is not a reliable
+stand-in for the deployed INT8 model's accuracy and must not be reported in its place.
+
 ## 10. Known limitations (stated in advance)
 
 Single backend (`qnnpack`, ARM CPU) — no x86/`fbgemm` or physical edge device; RSNA is
