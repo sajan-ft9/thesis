@@ -1,7 +1,7 @@
 % =============================================================================
 % CHAPTER 4: IMPLEMENTATION
 % =============================================================================
-\chapter{Chapter 4: Implementation}
+\chapter{Implementation}
 \label{ch:impl}
 
 \section{Tools and Techniques}
@@ -30,27 +30,27 @@ CPU path. The laptop is a stand-in for an edge device, not one (Section~\ref{sec
 The study runs as a sequence of scripts, each reading the previous step's files:
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Data validation} (\texttt{src/dataset.py}): duplicate removal, patient parsing and a
+\item \textbf{Data validation} (\code{src/dataset.py}): duplicate removal, patient parsing and a
   leakage report covering file paths, image content and patient identifiers.
-\item \textbf{Training} (\texttt{scripts/run\_kfold\_cv.py}): five patient-grouped folds per model.
+\item \textbf{Training} (\code{scripts/run_kfold_cv.py}): five patient-grouped folds per model.
   The 15 runs took 2~h~42~min (EfficientNet-B0), 1~h~34~min (ResNet-18) and 1~h~24~min
   (MobileNetV3-Small) on the GPU.
-\item \textbf{Quantization} (\texttt{scripts/run\_ptq\_study.py}, \texttt{scripts/run\_qat.py}):
+\item \textbf{Quantization} (\code{scripts/run_ptq_study.py}, \code{scripts/run_qat.py}):
   builds the INT8 variants of every checkpoint and stores the raw logits of every model on each
   fold's validation set, the official test set and the RSNA subset. One QAT epoch took a median
   of \QatEpochMin~min for EfficientNet-B0 and \QatEpochMinMnv~min for MobileNetV3-Small on the
   CPU.
-\item \textbf{Analysis} (\texttt{scripts/analyze\_ptq\_study.py}): applies every pre-specified rule
+\item \textbf{Analysis} (\code{scripts/analyze_ptq_study.py}): applies every pre-specified rule
   of Section~\ref{sec:opoint} to the stored logits. All thresholds, statistics and verdicts live
   in this one script.
-\item \textbf{Efficiency} (\texttt{scripts/run\_efficiency.py}, \texttt{scripts/run\_memory\_batch1.py}):
+\item \textbf{Efficiency} (\code{scripts/run_efficiency.py}, \code{scripts/run_memory_batch1.py}):
   measures the saved TorchScript files in freshly started processes.
-\item \textbf{Explanations} (\texttt{scripts/run\_occlusion.py},
-  \texttt{scripts/run\_explanation\_stability.py}): occlusion maps on RSNA and Kermany images.
-\item \textbf{Diagnostics} (\texttt{scripts/diagnose\_*.py}): the MobileNetV3-Small investigation
+\item \textbf{Explanations} (\code{scripts/run_occlusion.py},
+  \code{scripts/run_explanation_stability.py}): occlusion maps on RSNA and Kermany images.
+\item \textbf{Diagnostics} (\code{scripts/diagnose_*.py}): the MobileNetV3-Small investigation
   of Section~\ref{sec:mnv3}.
-\item \textbf{Report} (\texttt{scripts/make\_thesis\_figures.py},
-  \texttt{scripts/make\_thesis\_tables.py}): generate every figure, table and number in this
+\item \textbf{Report} (\code{scripts/make_thesis_figures.py},
+  \code{scripts/make_thesis_tables.py}): generate every figure, table and number in this
   report from the stored results.
 \end{enumerate}
 

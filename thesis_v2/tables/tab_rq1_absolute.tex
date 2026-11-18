@@ -3,6 +3,7 @@
 \caption{Discrimination and calibration on the official test set ($n=624$), mean $\pm$ SD over the five folds. Specificity and sensitivity are at the deployed operating point (threshold chosen on FP32 validation for sensitivity $\geq 0.95$, carried over unchanged to every INT8 variant).}
 \label{tab:rq1abs}
 \small
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}llcccc@{}}
 \toprule
 Model & Variant & ROC-AUC & ECE & Specificity & Sensitivity \\
@@ -22,4 +23,5 @@ MobileNetV3-Small & FP32 & 0.972 $\pm$ 0.008 & 0.046 $\pm$ 0.010 & 0.845 $\pm$ 0
  & QAT & 0.752 $\pm$ 0.089 & 0.352 $\pm$ 0.010 & 0.012 $\pm$ 0.020 & 1.000 $\pm$ 0.000 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}

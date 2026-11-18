@@ -13,6 +13,7 @@ from __future__ import annotations
 import collections
 import csv
 import json
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -54,7 +55,7 @@ def f3(x: float) -> str:
 
 
 def f2(x: float) -> str:
-    return f"{x:.2f}"
+    return f"{x:.2f}".replace("-", "$-$")
 
 
 def sgn(x: float, d: int = 3) -> str:
@@ -66,6 +67,9 @@ def pm(s: dict) -> str:
 
 
 def write(name: str, body: str) -> None:
+    # Shrink a table to the text width only if it is wider (narrow tables keep their size).
+    body = re.sub(r"(\\begin\{tabular\}\{[^\n]*\}\n)", r"\\begin{adjustbox}{max width=\\linewidth}\n\1", body, count=1)
+    body = body.replace("\\end{tabular}\n", "\\end{tabular}\n\\end{adjustbox}\n", 1)
     (TAB / f"{name}.tex").write_text(body)
 
 
@@ -288,14 +292,14 @@ Model & Variant & ROC-AUC & ECE & Specificity & Sensitivity \\
         rows.append("\\addlinespace")
     write("tab_rq4a", r"""\begin{table}[htbp]
 \centering
-\caption{Post-hoc recalibration of the INT8 models without retraining (fitted on each fold's validation outputs of the quantized model, applied unchanged to the test set). Mean over folds.}
+\caption{Post-hoc recalibration of the INT8 models without retraining (fitted on each fold's validation outputs of the quantized model, applied unchanged to the test set). ``Carried'': FP32 threshold; ``re-selected'': threshold chosen on the quantized model's validation outputs. Mean over folds.}
 \label{tab:rq4a}
 \small
 \begin{tabular}{@{}llccccc@{}}
 \toprule
- & & \multicolumn{2}{c}{ECE} & \multicolumn{3}{c}{Operating point} \\
-\cmidrule(lr){3-4}\cmidrule(l){5-7}
-Model & Variant & as quantized & temp.\ scaled & spec.\ (carried) & spec.\ (re-selected) & sens.\ (re-selected) \\
+ & & \multicolumn{2}{c}{ECE} & \multicolumn{2}{c}{Specificity} & Sensitivity \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+Model & Variant & quantized & $T$-scaled & carried & re-selected & re-selected \\
 \midrule
 """ + "\n".join(rows[:-1]) + r"""
 \bottomrule

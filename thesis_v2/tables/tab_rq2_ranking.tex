@@ -3,6 +3,7 @@
 \caption{Deployment ranking by the pre-specified rule (eligibility: AUC $\geq 0.90$, size $<50$~MB, peak RAM $<2$~GB; rank by mean deployed specificity, ties $<0.01$ broken by lower ECE). Values are fold means on the official test set.}
 \label{tab:rq2}
 \small
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}llp{5.2cm}ccc@{}}
 \toprule
 Precision & Rank & Model (variant) & Specificity & ECE & AUC \\
@@ -16,4 +17,5 @@ INT8 (variant chosen on validation) & 1 & ResNet-18 (PTQ (per-channel)) & 0.842 
  & -- & MobileNetV3-Small & \multicolumn{3}{c}{no usable INT8 variant} \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}

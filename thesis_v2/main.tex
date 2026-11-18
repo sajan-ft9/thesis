@@ -30,6 +30,7 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{xcolor}
+\usepackage{adjustbox}
 \usepackage{url}
 \makeatletter
 \def\UrlBreaks{\do\/\do\_\do\.\do\-\do\*}
@@ -86,6 +87,7 @@
 
 % =============================================================================
 \begin{document}
+\pagenumbering{Alph} % unique (invisible) page labels for the unnumbered front pages
 
 \input{frontmatter/title}
 \input{frontmatter/declaration}
@@ -114,7 +116,7 @@
 \setcounter{page}{1}
 \pagestyle{bodyfoot}
 \titleformat{\chapter}[block]
-  {\centering\normalfont\bfseries\fontsize{16}{19}\selectfont}{}{0pt}{}
+  {\centering\normalfont\bfseries\fontsize{16}{19}\selectfont}{Chapter \thechapter:}{0.4em}{}
 \titlespacing*{\chapter}{0pt}{0pt}{24pt}
 
 \input{chapters/ch1_introduction}

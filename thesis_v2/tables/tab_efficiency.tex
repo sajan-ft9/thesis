@@ -3,6 +3,7 @@
 \caption{Efficiency of the fold-0 deployable TorchScript artefacts on an Apple-silicon CPU (\texttt{qnnpack}), median of five isolated runs on an idle machine. Peak memory is the increase in the kernel's resident-set high-water mark: single image = model loading plus batch-1 inference over 100 test images; batch 32 = one pass over the test set after loading.}
 \label{tab:efficiency}
 \small
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{@{}llccccc@{}}
 \toprule
  & & File & \multicolumn{2}{c}{Peak memory increase (MB)} & \multicolumn{2}{c}{Latency, batch 1 (ms)} \\
@@ -24,4 +25,5 @@ MobileNetV3-Small & FP32 & 4.42 & 37.5 & 356 & 40.8 & 41.0 \\
  & QAT & 1.35 & 25.2 & 254 & 2.0 & 2.1 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}

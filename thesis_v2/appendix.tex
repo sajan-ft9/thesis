@@ -13,7 +13,7 @@ Every number, table and figure in this report is generated from
 \code{results/patient_split/} by \code{scripts/make_thesis_tables.py} and
 \code{scripts/make_thesis_figures.py}.
 
-\begin{tabularx}{\linewidth}{@{}lX@{}}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
 \toprule
 Item & Location \\
 \midrule
@@ -32,16 +32,26 @@ Report figures, tables, numbers & \code{scripts/make_thesis_figures.py}, \code{s
 \bottomrule
 \end{tabularx}
 
-\textbf{Reproducing the study.}
-\begin{enumerate}[leftmargin=*,noitemsep]
-\item Download the original Kermany release (Mendeley Data, \texttt{ChestXRay2017}) to
-  \code{data/raw/kermany_original/} and the RSNA Pneumonia Detection data to \code{data/raw/rsna/}.
-\item \code{python scripts/run_kfold_cv.py --config configs/patient_split/<model>.yaml --folds 5}
-  for each model.
-\item \code{bash scripts/run_protocol_step2.sh} (PTQ, analysis, efficiency, explanations), then
-  \code{python scripts/run_qat.py --config ... --only-fold <k>} per fold.
-\item \code{python scripts/make_thesis_tables.py} and \code{python scripts/make_thesis_figures.py}.
-\end{enumerate}
+\textbf{Reproducing the study.} Download the original Kermany release (Mendeley Data,
+\texttt{ChestXRay2017}) to \code{data/raw/kermany_original/} and the RSNA Pneumonia
+Detection data to \code{data/raw/rsna/}, then run, from the repository root:
+
+{\small
+\begin{verbatim}
+# 1. train 5 patient-grouped folds per model (<model>: efficientnet_b0,
+#    resnet18, mobilenetv3)
+python scripts/run_kfold_cv.py --config configs/patient_split/<model>.yaml \
+       --folds 5
+# 2. PTQ, analysis, efficiency and explanations
+bash scripts/run_protocol_step2.sh
+# 3. QAT, per fold k = 0..4
+python scripts/run_qat.py --config configs/patient_split/<model>.yaml \
+       --only-fold <k>
+# 4. regenerate the report's numbers, tables and figures
+python scripts/make_thesis_tables.py
+python scripts/make_thesis_figures.py
+\end{verbatim}
+}
 
 Environment: Python 3.12.13, PyTorch 2.12.0, torchvision 0.27.0, Apple M1, macOS 26.6.2.
 
@@ -51,7 +61,8 @@ Environment: Python 3.12.13, PyTorch 2.12.0, torchvision 0.27.0, Apple M1, macOS
 The protocol was written before any result existed. Table~\ref{tab:deviations} lists every
 later change. None alters a pre-specified verdict.
 
-\begin{longtable}{@{}p{3.2cm}p{11.3cm}@{}}
+\renewcommand{\thetable}{B.\arabic{table}}\setcounter{table}{0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{11.3cm}@{}}
 \caption{Changes to the pre-specified protocol.}\label{tab:deviations}\\
 \toprule
 When & Change \\

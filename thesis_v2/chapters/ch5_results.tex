@@ -1,7 +1,7 @@
 % =============================================================================
 % CHAPTER 5: RESULT AND ANALYSIS
 % =============================================================================
-\chapter{Chapter 5: Result and Analysis}
+\chapter{Result and Analysis}
 \label{ch:results}
 
 \section{Findings and Observations}
@@ -57,7 +57,7 @@ calling every image pneumonia.
 
 \textbf{Hypotheses.} H1a is supported for EfficientNet-B0, where per-channel PTQ turns a collapse
 into a usable model, and not for MobileNetV3-Small, where neither configuration works. H1b is
-supported for EfficientNet-B0: per-channel PTQ costs \EffPtqcdAuc{} in AUC but multiplies ECE
+supported for EfficientNet-B0: per-channel PTQ changes AUC by \EffPtqcdAuc{} but multiplies ECE
 by about four. For ResNet-18 neither quantity degrades.
 
 \textbf{Calibration in detail.} Figure~\ref{fig:reliability} shows that per-channel PTQ makes
@@ -73,7 +73,7 @@ lies below the diagonal), while its QAT version tracks the FP32 curve. MobileNet
 
 \textbf{External data.} On the adult RSNA subset (Table~\ref{tab:rsna}), the same pattern holds.
 ResNet-18 per-channel PTQ keeps its specificity (change \ResPtqcRsnadSpec), while EfficientNet-B0
-per-channel PTQ loses \EffPtqcRsnadSpec. EfficientNet-B0 QAT recovers less here than on the
+per-channel PTQ's specificity changes by \EffPtqcRsnadSpec. EfficientNet-B0 QAT recovers less here than on the
 in-domain test set: specificity \EffQatRsnaSpec{} against \EffFpRsnaSpec{} for FP32.
 
 \input{tables/tab_rsna}
@@ -127,7 +127,7 @@ inside the radiologist boxes is \EffFpBoxE{} for EfficientNet-B0, \ResFpBoxE{} f
 \MnvFpBoxE{} for MobileNetV3-Small, against a chance level of \ChanceBox.
 
 \textbf{EfficientNet-B0 INT8 explanations move away from the opacity and from the FP32
-explanation.} Box energy falls by \EffPtqcdBoxE{} with per-channel PTQ and by \EffQatdBoxE{} with
+explanation.} Box energy changes by \EffPtqcdBoxE{} with per-channel PTQ and by \EffQatdBoxE{} with
 QAT (both confidence intervals exclude zero), and the share of maps whose maximum falls inside a
 box drops from \EffFpHit\% to \EffPtqcHit\% and \EffQatHit\%. ResNet-18 moves the other way:
 its INT8 maps place slightly more attribution inside the boxes (\ResPtqcdBoxE{} per-channel,
