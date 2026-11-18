@@ -1,0 +1,31 @@
+{
+  "backend": "qnnpack",
+  "torch": "2.12.0",
+  "timm": "1.0.27",
+  "results": {
+    "resnet18": {
+      "failed_at": "INT8 forward",
+      "error": "NotImplementedError: Could not run 'aten::add.out' with arguments from the 'QuantizedCPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom build proces"
+    },
+    "resnet50": {
+      "failed_at": "INT8 forward",
+      "error": "NotImplementedError: Could not run 'aten::add.out' with arguments from the 'QuantizedCPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom build proces"
+    },
+    "efficientnet_b0": {
+      "failed_at": "INT8 forward",
+      "error": "NotImplementedError: Could not run 'aten::native_batch_norm' with arguments from the 'QuantizedCPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom bu"
+    },
+    "mobilenetv2_100": {
+      "failed_at": "INT8 forward",
+      "error": "NotImplementedError: Could not run 'aten::native_batch_norm' with arguments from the 'QuantizedCPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom bu"
+    },
+    "densenet121": {
+      "failed_at": "INT8 forward",
+      "error": "NotImplementedError: Could not run 'aten::native_batch_norm' with arguments from the 'QuantizedCPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom bu"
+    },
+    "convnext_tiny": {
+      "failed_at": "INT8 forward",
+      "error": "NotImplementedError: Could not run 'aten::native_batch_norm' with arguments from the 'QuantizedCPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom bu"
+    }
+  }
+}
