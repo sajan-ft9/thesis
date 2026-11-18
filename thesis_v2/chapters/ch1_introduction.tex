@@ -9,10 +9,11 @@
 Pneumonia killed 740{,}180 children under the age of five in 2019, 14\% of all deaths in
 that age group \cite{who2022}. A chest X-ray (CXR) is a common way to confirm it, but reading
 one requires expertise that is often missing where the burden is highest, which makes
-automated CXR screening an attractive aid \cite{kermany2018}. The models that make this possible are now small: lightweight
-convolutional neural networks (CNNs) such as EfficientNet-B0, ResNet-18 and MobileNetV3
-reach ROC-AUC above 0.95 on the standard pediatric pneumonia benchmark, and have been run
-on edge devices \cite{benmalek2025,saranyaraj2026}.
+automated CXR screening an attractive aid \cite{kermany2018}. The models that make this possible are now small.
+Lightweight convolutional neural networks (CNNs) have been proposed for the standard pediatric
+pneumonia benchmark \cite{saranyaraj2026} and deployed on an edge device \cite{benmalek2025},
+and in this study EfficientNet-B0, ResNet-18 and MobileNetV3-Small reach a mean ROC-AUC of
+\EffFpAuc, \ResFpAuc{} and \MnvFpAuc{} on its official test set (Chapter~5).
 
 To run on low-cost hardware, these models are usually converted from 32-bit floating point
 (FP32) to 8-bit integers (INT8). Quantization cuts model size by about four times and speeds
