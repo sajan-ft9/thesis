@@ -1,0 +1,11 @@
+efficientnet_b0 FP32 {'file_size_mb': 17.058, 'model_load_mb': 23.2, 'batch1_inference_mb': 56.8, 'total_mb': 80.2}
+efficientnet_b0 PTQ-default {'file_size_mb': 4.473, 'model_load_mb': 17.3, 'batch1_inference_mb': 25.7, 'total_mb': 43.0}
+efficientnet_b0 PTQ-perchannel {'file_size_mb': 4.983, 'model_load_mb': 18.2, 'batch1_inference_mb': 25.6, 'total_mb': 44.1}
+efficientnet_b0 QAT {'file_size_mb': 4.976, 'model_load_mb': 18.6, 'batch1_inference_mb': 26.4, 'total_mb': 45.0}
+resnet18 FP32 {'file_size_mb': 43.285, 'model_load_mb': 7.3, 'batch1_inference_mb': 26.0, 'total_mb': 33.3}
+resnet18 PTQ-default {'file_size_mb': 10.865, 'model_load_mb': 8.0, 'batch1_inference_mb': 16.2, 'total_mb': 24.2}
+resnet18 PTQ-perchannel {'file_size_mb': 10.953, 'model_load_mb': 8.0, 'batch1_inference_mb': 16.5, 'total_mb': 24.5}
+mobilenetv3_small FP32 {'file_size_mb': 4.42, 'model_load_mb': 8.9, 'batch1_inference_mb': 28.6, 'total_mb': 37.5}
+mobilenetv3_small PTQ-default {'file_size_mb': 1.181, 'model_load_mb': 9.5, 'batch1_inference_mb': 15.4, 'total_mb': 24.8}
+mobilenetv3_small PTQ-perchannel {'file_size_mb': 1.351, 'model_load_mb': 10.3, 'batch1_inference_mb': 15.4, 'total_mb': 25.5}
+mobilenetv3_small QAT {'file_size_mb': 1.346, 'model_load_mb': 9.5, 'batch1_inference_mb': 15.7, 'total_mb': 25.2}

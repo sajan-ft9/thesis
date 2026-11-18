@@ -1,9 +1,13 @@
 # Literature Review and Positioning
 
-*Scope note.* This is a structured, targeted review (themed web/database searches, then
-reading the closest works), not a PRISMA systematic review. Every reference below was
-verified on 2026-11-18 against Crossref (DOI) or the arXiv API (identifier); none is cited
-from memory.
+*Method.* Structured narrative review organised by theme: (1) integer quantization of CNNs,
+(2) effects of compression beyond accuracy, (3) quantization in medical imaging,
+(4) explanation evaluation and stability under quantization, (5) dataset integrity in chest
+X-ray AI. For each theme, literature searches identified the foundational and most recent
+works, the closest studies were read in full (including the released code of Ozdemir & Li,
+2026), and every reference was verified on 2026-11-18 against Crossref (DOI) or the arXiv
+API (identifier). It is not a PRISMA systematic review: no fixed search strings or
+screening counts are reported.
 
 ---
 

@@ -1,0 +1,212 @@
+{
+  "n_images": 100,
+  "repeats": 5,
+  "load1_start": 1.86279296875,
+  "models": {
+    "efficientnet_b0": {
+      "FP32": {
+        "model_load_mb": 23.2,
+        "batch1_inference_mb": 56.8,
+        "total_mb": 80.2,
+        "model_load_mb_range": [
+          22.9,
+          23.4
+        ],
+        "batch1_inference_mb_range": [
+          56.7,
+          58.5
+        ],
+        "total_mb_range": [
+          79.6,
+          81.5
+        ],
+        "file_size_mb": 17.058
+      },
+      "PTQ-default": {
+        "model_load_mb": 17.3,
+        "batch1_inference_mb": 25.7,
+        "total_mb": 43.0,
+        "model_load_mb_range": [
+          16.9,
+          17.5
+        ],
+        "batch1_inference_mb_range": [
+          24.9,
+          26.1
+        ],
+        "total_mb_range": [
+          42.2,
+          43.3
+        ],
+        "file_size_mb": 4.473
+      },
+      "PTQ-perchannel": {
+        "model_load_mb": 18.2,
+        "batch1_inference_mb": 25.6,
+        "total_mb": 44.1,
+        "model_load_mb_range": [
+          18.0,
+          18.7
+        ],
+        "batch1_inference_mb_range": [
+          25.4,
+          25.9
+        ],
+        "total_mb_range": [
+          43.5,
+          44.2
+        ],
+        "file_size_mb": 4.983
+      },
+      "QAT": {
+        "model_load_mb": 18.6,
+        "batch1_inference_mb": 26.4,
+        "total_mb": 45.0,
+        "model_load_mb_range": [
+          18.1,
+          18.7
+        ],
+        "batch1_inference_mb_range": [
+          26.3,
+          26.8
+        ],
+        "total_mb_range": [
+          44.4,
+          45.5
+        ],
+        "file_size_mb": 4.976
+      }
+    },
+    "resnet18": {
+      "FP32": {
+        "model_load_mb": 7.3,
+        "batch1_inference_mb": 26.0,
+        "total_mb": 33.3,
+        "model_load_mb_range": [
+          7.3,
+          7.5
+        ],
+        "batch1_inference_mb_range": [
+          25.6,
+          26.3
+        ],
+        "total_mb_range": [
+          33.0,
+          33.8
+        ],
+        "file_size_mb": 43.285
+      },
+      "PTQ-default": {
+        "model_load_mb": 8.0,
+        "batch1_inference_mb": 16.2,
+        "total_mb": 24.2,
+        "model_load_mb_range": [
+          7.7,
+          8.3
+        ],
+        "batch1_inference_mb_range": [
+          16.1,
+          16.5
+        ],
+        "total_mb_range": [
+          23.9,
+          24.7
+        ],
+        "file_size_mb": 10.865
+      },
+      "PTQ-perchannel": {
+        "model_load_mb": 8.0,
+        "batch1_inference_mb": 16.5,
+        "total_mb": 24.5,
+        "model_load_mb_range": [
+          7.9,
+          8.3
+        ],
+        "batch1_inference_mb_range": [
+          16.3,
+          16.9
+        ],
+        "total_mb_range": [
+          24.2,
+          25.3
+        ],
+        "file_size_mb": 10.953
+      }
+    },
+    "mobilenetv3_small": {
+      "FP32": {
+        "model_load_mb": 8.9,
+        "batch1_inference_mb": 28.6,
+        "total_mb": 37.5,
+        "model_load_mb_range": [
+          8.8,
+          9.4
+        ],
+        "batch1_inference_mb_range": [
+          28.3,
+          28.8
+        ],
+        "total_mb_range": [
+          37.2,
+          38.0
+        ],
+        "file_size_mb": 4.42
+      },
+      "PTQ-default": {
+        "model_load_mb": 9.5,
+        "batch1_inference_mb": 15.4,
+        "total_mb": 24.8,
+        "model_load_mb_range": [
+          9.3,
+          10.1
+        ],
+        "batch1_inference_mb_range": [
+          15.1,
+          15.6
+        ],
+        "total_mb_range": [
+          24.6,
+          25.3
+        ],
+        "file_size_mb": 1.181
+      },
+      "PTQ-perchannel": {
+        "model_load_mb": 10.3,
+        "batch1_inference_mb": 15.4,
+        "total_mb": 25.5,
+        "model_load_mb_range": [
+          10.0,
+          10.3
+        ],
+        "batch1_inference_mb_range": [
+          15.2,
+          15.5
+        ],
+        "total_mb_range": [
+          25.4,
+          25.8
+        ],
+        "file_size_mb": 1.351
+      },
+      "QAT": {
+        "model_load_mb": 9.5,
+        "batch1_inference_mb": 15.7,
+        "total_mb": 25.2,
+        "model_load_mb_range": [
+          9.5,
+          10.2
+        ],
+        "batch1_inference_mb_range": [
+          15.4,
+          15.8
+        ],
+        "total_mb_range": [
+          25.1,
+          25.6
+        ],
+        "file_size_mb": 1.346
+      }
+    }
+  },
+  "load1_end": 2.32470703125
+}

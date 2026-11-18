@@ -32,3 +32,5 @@ e20f8babb7a91627dce34d711293db8eeb3757726cca539b3a256dae7285f768  reports/RESEAR
 C.2 D6 result + D6b correction before running Wed Nov 18 12:16:44 +0545 2026
 60864c16ddaaf120b1227311ac6796b8b937f0680945094cad8870f37404747a  reports/RESEARCH_PROTOCOL.md
 Amendment C concluded Wed Nov 18 12:29:26 +0545 2026
+527a0bb75964dcc5a3e4d650e641980de68d47d3c8bf4cf06847dfa325341ed6  reports/RESEARCH_PROTOCOL.md
+amendment D before running Wed Nov 18 13:19:26 +0545 2026

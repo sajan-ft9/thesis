@@ -1,0 +1,5 @@
+[Wed Nov 18 13:20:08 +0545 2026] D-1 explanation stability
+[Wed Nov 18 13:46:20 +0545 2026] chain stopped after D-1 by request: D-2 (memory) will start only after the author confirms the machine is idle
+[Wed Nov 18 14:17:14 +0545 2026] author confirmed idle; waiting for load < 2.0 (max 10 min), now 2.53
+[Wed Nov 18 14:17:59 +0545 2026] D-2 batch-1 memory start (load 1.86)
+[Wed Nov 18 14:23:44 +0545 2026] amendment D complete

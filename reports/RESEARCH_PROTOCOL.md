@@ -247,6 +247,26 @@ outliers (up to ±229). Not established — the causal mechanism; it is reported
 limitation. Methodological consequence: fake-quant (simulated) accuracy is not a reliable
 stand-in for the deployed INT8 model's accuracy and must not be reported in its place.
 
+### Amendment D — exploratory additions after the main results (2026-11-18, before running)
+
+Added after a critical review of the completed study; labelled exploratory, they do not
+change any pre-specified verdict.
+
+- **D-1 In-domain explanation stability.** RQ3 used only adult RSNA images, so explanation
+  drift could be confounded with domain shift. FP32-vs-INT8 occlusion-map agreement
+  (Spearman over the 13×13 grid, excluding and counting constant grids; IoU of the top-10%
+  pixels) is computed on the **official Kermany test set** — a seeded stratified sample of
+  300 images (150 per class, seed 42) — for fold 0, for every non-collapsed INT8 variant
+  (same occlusion settings as §5.7). Medians with 95% bootstrap CIs are compared with the
+  RSNA values. Interpretation fixed now: drift is "not explained by domain shift" if
+  EfficientNet-B0's INT8 median agreement is below ResNet-18 PTQ-perchannel's with
+  non-overlapping CIs in-domain as well.
+- **D-2 Single-image memory.** The §5.6 RAM figure is the increase during a batch-32 pass.
+  For deployment, each fold-0 artefact is also measured in a fresh process: (a) resident
+  memory added by loading the model, (b) peak increase during batch-1 inference over 100
+  test images; 5 repeats, median and range, idle machine (1-min load average < 2.0, or the
+  load at start is reported).
+
 ## 10. Known limitations (stated in advance)
 
 Single backend (`qnnpack`, ARM CPU) — no x86/`fbgemm` or physical edge device; RSNA is
