@@ -35,10 +35,10 @@ ResNet-18 and MobileNetV3-Small were trained with patient-grouped five-fold cros
 the pediatric Kermany dataset, converted with post-training quantization (PTQ) in two
 configurations and with quantization-aware training (QAT), and evaluated only as converted
 integer models, at a decision threshold fixed on FP32 validation data and under rules
-pre-specified before any result was seen. ResNet-18 kept its discrimination, calibration and
-operating point under per-channel PTQ (ROC-AUC \ResPtqcAuc, specificity \ResPtqcSpec).
-EfficientNet-B0 lost specificity under PTQ (\EffFpSpec{} to \EffPtqcSpec) and regained it with
-QAT (\EffQatSpec), but its explanations did not recover: occlusion maps of the QAT model agreed
+pre-specified before any result was seen. ResNet-18 with per-channel PTQ was formally equivalent
+to its FP32 model (ROC-AUC \ResPtqcAuc, specificity \ResPtqcSpec).
+EfficientNet-B0 lost specificity under PTQ (\EffFpSpec{} to \EffPtqcSpec) and largely regained
+it with QAT (\EffQatSpec), but its explanations did not recover: occlusion maps of the QAT model agreed
 with the FP32 maps at Spearman $\rho=\EffQatRhoKer$, against $\rho=\ResPtqcRhoKer$ for ResNet-18.
 MobileNetV3-Small collapsed under every INT8 method, and on a diagnostic fold its QAT model
 reached AUC \DiagFakeAuc{} in simulation but \DiagConvAuc{} after conversion. The best FP32 model
@@ -176,8 +176,8 @@ EfficientNet-B0 overestimate pneumonia probability; QAT restores the FP32 curve.
 \subsection{The FP32 model choice does not transfer}
 By the pre-specified rule, EfficientNet-B0 ranked first in FP32 and ResNet-18 first in INT8,
 while MobileNetV3-Small had no usable INT8 variant (Table~\ref{tab:deploy}). The two leading INT8
-models are close (specificity \ResPtqcSpec{} vs \EffQatSpec, SD of the latter \EffQatSpecSd), so
-the robust finding is that the FP32 leader needed QAT to stay competitive and one model dropped
+models are not significantly different (specificity difference 95\% CI \RqTwoDiffLo{} to
+\RqTwoDiffHi), so the robust finding is that the FP32 leader needed QAT to stay competitive and one model dropped
 out. File size did not predict runtime memory: EfficientNet-B0's INT8 file is less than half the
 size of ResNet-18's, yet needs more memory per image.
 
@@ -229,9 +229,12 @@ $n=300$ per set; median and 95\% bootstrap CI).}
 For EfficientNet-B0 per-channel PTQ, threshold re-selection raised specificity only to
 \EffPtqcResSpec, and temperature scaling raised ECE from \EffPtqcEce{} to \EffPtqcTsEce; the
 validation set is easier than the test set (FP32 validation AUC \ValAucMin--\ValAucMax), so
-fitted corrections did not transfer. QAT brought EfficientNet-B0 within the margins (AUC change
-\EffQatdAuc, ECE change \EffQatdEce, specificity change \EffQatdSpec), although its weakest fold
-reached only \EffQatSpecMin{} specificity, and it did not recover MobileNetV3-Small.
+fitted corrections did not transfer. QAT brought EfficientNet-B0 within the margins on fold means (AUC change
+\EffQatdAuc, ECE change \EffQatdEce, specificity change \EffQatdSpec), and it did not recover
+MobileNetV3-Small. A bootstrap over the test images (same resample for all folds) shows that only
+ResNet-18 per-channel PTQ is formally equivalent to FP32 (two one-sided tests, $\alpha=0.05$);
+for EfficientNet-B0 QAT the 90\% CI of the specificity change (\EffQatdSpecLo{} to
+\EffQatdSpecHi) narrowly crosses the margin.
 
 \subsection{MobileNetV3-Small: healthy in simulation, failed after conversion}
 On fold 0, the fake-quantized QAT model reached test AUC \DiagFakeAuc{} and specificity
@@ -263,8 +266,8 @@ describe a model that is never deployed; converted-model accuracy should be repo
 
 The study has limitations. All INT8 results come from one backend (\texttt{qnnpack}) on a laptop
 CPU standing in for an edge device; the default PTQ configuration and the latency differ on x86.
-All folds share one test set of \TestN{} images, so fold-to-fold spread understates uncertainty and
-the margin verdicts are statements about fold means, not equivalence tests. Each fold used one
+All folds share one test set of \TestN{} images; the bootstrap covers its sampling uncertainty but
+not variation between independent test populations. Each fold used one
 training recipe and seed, the validation set was easier than the test set, the explanation
 analysis used one fold and coarse occlusion maps, and radiologist boxes were available only for
 adult images. Cross-layer equalization \cite{nagel2019} was not tested for MobileNetV3-Small.

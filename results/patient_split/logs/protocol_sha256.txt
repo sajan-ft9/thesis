@@ -38,3 +38,5 @@ cf11648564239b8ba2d85395171a2010f3c013237096e76bdd1eabea1c92a328  reports/RESEAR
 correction of QAT smoke-test citation Wed Nov 18 15:14:13 +0545 2026
 35d4335da5e9ab4c22c13f8f8a841e882846f8c5ab8c7caa8e9cf0e4f306ea9d  reports/RESEARCH_PROTOCOL.md
 table row join Wed Nov 18 15:14:18 +0545 2026
+ac6a34afbe9031df30eb9ad04a94291c4e75588b6c60f5d2160d3a5f93fc6ea0  reports/RESEARCH_PROTOCOL.md
+amendment E before running Sat Nov 28 08:45:45 +0545 2026

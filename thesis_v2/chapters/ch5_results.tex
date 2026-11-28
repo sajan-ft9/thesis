@@ -84,8 +84,9 @@ Table~\ref{tab:rq2} applies the pre-specified ranking rule. In FP32, EfficientNe
 (specificity \EffFpSpec). Among the INT8 models, chosen per architecture on validation data,
 ResNet-18 with per-channel PTQ ranks first (\ResPtqcSpec), EfficientNet-B0 with QAT second
 (\EffQatSpec), and MobileNetV3-Small has no usable INT8 variant. H2 is therefore supported by the
-rule. The size of the reversal is small and uncertain: the two leading INT8 models differ by
-less than the fold-to-fold spread of EfficientNet-B0 QAT (SD \EffQatSpecSd). The robust parts of
+rule, but the reversal itself is not statistically supported: the specificity difference between
+the two leading INT8 models has a 95\% bootstrap CI of \RqTwoDiffLo{} to \RqTwoDiffHi, which
+includes zero (Section~\ref{sec:equiv}). The robust parts of
 the result are that EfficientNet-B0 needs retraining to stay competitive in INT8, and that
 MobileNetV3-Small, within 0.01 specificity of ResNet-18 in FP32, drops out.
 
@@ -177,12 +178,27 @@ recovers a usable operating point.
 
 \input{tables/tab_rq4a}
 
-\textbf{With QAT, yes for EfficientNet-B0.} QAT brings EfficientNet-B0 back within the margins:
+\textbf{With QAT, largely for EfficientNet-B0.} QAT brings EfficientNet-B0 back within the margins on fold means:
 AUC \EffQatAuc{} ($\Delta$ \EffQatdAuc), ECE \EffQatEce{} ($\Delta$ \EffQatdEce), specificity
 \EffQatSpec{} ($\Delta$ \EffQatdSpec), sensitivity \EffQatSens. Two qualifications apply. ECE is
 higher than FP32 in all five folds, although by a small amount, and specificity in the weakest
-fold is \EffQatSpecMin, against \EffQatSpecMax{} in the best. H4b is supported for EfficientNet-B0
-and not for MobileNetV3-Small, whose QAT model remains collapsed (AUC \MnvQatAuc).
+fold is \EffQatSpecMin, against \EffQatSpecMax{} in the best. Once test-set uncertainty is taken into
+account, equivalence is narrowly not shown: the 90\% CI of the specificity change
+(\EffQatdSpecLo{} to \EffQatdSpecHi) crosses the $-0.05$ margin (Table~\ref{tab:equiv}). H4b is
+therefore supported only in part for EfficientNet-B0, and not for MobileNetV3-Small, whose QAT model
+remains collapsed (AUC \MnvQatAuc).
+
+\subsection{Test-set uncertainty and formal equivalence}
+\label{sec:equiv}
+
+Because all folds share one test set, the fold-to-fold spread does not capture the sampling
+uncertainty of the test images. An exploratory bootstrap over the \TestN{} test images, with the
+same resample for every fold (Appendix~B), gives the confidence intervals in
+Table~\ref{tab:equiv}. Only ResNet-18 with per-channel PTQ is formally equivalent to its FP32 model
+by two one-sided tests. ResNet-18 with default PTQ narrowly fails on calibration (90\% CI of the
+ECE change up to \ResPtqddEceHi), and EfficientNet-B0 with QAT narrowly fails on specificity.
+
+\input{tables/tab_equivalence}
 
 \subsection{Why MobileNetV3-Small fails in INT8}
 \label{sec:mnv3}
@@ -283,9 +299,9 @@ study; it shows why converted-model evaluation should be reported explicitly.
   \texttt{qnnpack} backend on an Apple M1 CPU. The default PTQ configuration differs on x86
   (\texttt{fbgemm}), and latency and memory differ on other hardware, so the comparison with
   studies on x86 is not like-for-like.
-\item \textbf{One test set for all folds.} Every fold is evaluated on the same \TestN{} images, so the
-  spread across folds understates the uncertainty, and the ``within margins'' verdicts are statements
-  about fold means, not formal equivalence tests.
+\item \textbf{One test set for all folds.} Every fold is evaluated on the same \TestN{} images. The
+  bootstrap of Section~\ref{sec:equiv} accounts for the sampling uncertainty of these images, but not
+  for variation between independent test populations.
 \item \textbf{One training recipe and seed per fold.} MobileNetV3-Small's extreme activations may be
   a product of this recipe; ``not deployable in INT8'' applies to the models as trained here.
 \item \textbf{Validation unlike test.} The validation set is easier than the official test set, which

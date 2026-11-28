@@ -23,7 +23,8 @@ The answer depends on the architecture, and for two of the three it is no.
   method.
 \item \textbf{The model choice does not transfer (RQ2).} The best FP32 model by the
   pre-specified rule, EfficientNet-B0, was not the best INT8 model, and MobileNetV3-Small had no
-  usable INT8 version. The two leading INT8 models were close, so the robust conclusion is that
+  usable INT8 version. The two leading INT8 models were not significantly different, so the robust
+  conclusion is that
   model selection must be repeated on the deployed models, not that one of them is clearly
   better. File size did not predict runtime memory.
 \item \textbf{Explanations do not transfer for EfficientNet-B0 (RQ3).} Its INT8 explanations
@@ -31,8 +32,9 @@ The answer depends on the architecture, and for two of the three it is no.
   moved away from radiologist-marked opacity. ResNet-18's explanations were largely preserved.
 \item \textbf{Post-hoc fixes do not restore reliability; QAT partly does (RQ4).} Threshold
   re-selection and temperature scaling, fitted on validation data, did not recover
-  EfficientNet-B0's FP32 behaviour. QAT did recover its predictions and calibration within the
-  pre-specified margins, but not its explanations. For MobileNetV3-Small, the QAT model worked in
+  EfficientNet-B0's FP32 behaviour. QAT recovered most of its predictive behaviour (within the
+  margins on fold means, though formal equivalence narrowly failed on specificity), but not its
+  explanations. Only ResNet-18 with per-channel PTQ was formally equivalent to its FP32 model. For MobileNetV3-Small, the QAT model worked in
   simulation (AUC \DiagFakeAuc) and failed after conversion (\DiagConvAuc).
 \end{enumerate}
 
@@ -53,7 +55,7 @@ from a simulated model should not be taken as the accuracy of the deployed one.
   explanation close to the FP32 one, and test whether predictions and explanations can be
   restored together.
 \item \textbf{Stronger evaluation design.} Use several seeds per fold, independent test sets per
-  fold, and formal equivalence testing of the INT8 and FP32 models.
+  fold, and equivalence margins chosen with clinical input.
 \item \textbf{In-domain localisation ground truth.} Evaluate explanations against
   radiologist annotations on pediatric images, and include a clinical reader study.
 \item \textbf{Other datasets and tasks.} Extend to multi-centre and multi-label CXR datasets, where

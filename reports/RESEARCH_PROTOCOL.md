@@ -268,6 +268,15 @@ change any pre-specified verdict.
   test images; 5 repeats, median and range, idle machine (1-min load average < 2.0, or the
   load at start is reported).
 
+### Amendment E — exploratory uncertainty analysis (2026-11-28, before running)
+
+Added after review; does not change any pre-specified verdict. For each INT8 variant, the 624
+official test images are resampled with replacement (2,000 resamples, seed 42; the same resample
+for all five folds), and the FP32-minus-INT8 differences in AUC, ECE and deployed specificity
+are averaged over folds. Reported: 90% and 95% percentile CIs. **Equivalence (TOST, α = 0.05):**
+the 90% CI lies entirely inside the §6 margins. The same bootstrap gives a CI for the
+specificity difference between the two leading INT8 models of RQ2.
+
 ## 10. Known limitations (stated in advance)
 
 Single backend (`qnnpack`, ARM CPU) — no x86/`fbgemm` or physical edge device; RSNA is

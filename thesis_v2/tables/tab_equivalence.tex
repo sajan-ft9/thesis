@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Test-set uncertainty of the INT8$-$FP32 differences (90\% bootstrap CIs over the 624 test images, same resample for all folds, differences averaged over folds) and equivalence by two one-sided tests ($\alpha=0.05$): equivalent if every 90\% CI lies inside the margins $\Delta$AUC $\geq -0.01$, $\Delta$ECE $\leq +0.02$, $\Delta$specificity $\geq -0.05$. Exploratory (Appendix~B).}
+\label{tab:equiv}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model & Variant & $\Delta$AUC & $\Delta$ECE & $\Delta$Specificity & Equivalent \\
+\midrule
+EfficientNet-B0 & PTQ (default) & [$-$0.576, $-$0.533] & [+0.271, +0.333] & [$-$0.895, $-$0.834] & no \\
+EfficientNet-B0 & PTQ (per-channel) & [$-$0.041, $-$0.026] & [+0.062, +0.091] & [$-$0.308, $-$0.264] & no \\
+EfficientNet-B0 & QAT & [$-$0.008, +0.001] & [+0.001, +0.014] & [$-$0.055, $-$0.024] & no \\
+ResNet-18 & PTQ (default) & [$-$0.005, +0.007] & [+0.000, +0.023] & [+0.029, +0.068] & no \\
+ResNet-18 & PTQ (per-channel) & [$-$0.003, +0.001] & [$-$0.005, +0.004] & [$-$0.015, +0.003] & yes \\
+MobileNetV3-Small & PTQ (default) & [$-$0.437, $-$0.403] & [+0.272, +0.332] & [$-$0.879, $-$0.812] & no \\
+MobileNetV3-Small & PTQ (per-channel) & [$-$0.415, $-$0.375] & [+0.275, +0.334] & [$-$0.879, $-$0.812] & no \\
+MobileNetV3-Small & QAT & [$-$0.242, $-$0.199] & [+0.275, +0.334] & [$-$0.868, $-$0.801] & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

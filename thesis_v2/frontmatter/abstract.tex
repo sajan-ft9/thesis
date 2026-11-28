@@ -24,10 +24,11 @@ CPU; occlusion explanations were compared with each model's FP32 explanation and
 radiologist-drawn boxes. All rules were fixed in a protocol before results existed.
 
 \textbf{Results:} In FP32 the three models reached ROC-AUC \EffFpAuc, \ResFpAuc{} and
-\MnvFpAuc. INT8 effects depended on architecture. ResNet-18 stayed within the
-pre-specified margins (AUC \ResPtqcAuc, specificity \ResPtqcSpec). EfficientNet-B0 lost
-specificity under post-training quantization (\EffFpSpec{} to \EffPtqcSpec) and recovered
-it with QAT (AUC \EffQatAuc, specificity \EffQatSpec), but QAT did not restore its
+\MnvFpAuc. INT8 effects depended on architecture. ResNet-18 with per-channel PTQ was formally
+equivalent to its FP32 model (AUC \ResPtqcAuc, specificity \ResPtqcSpec). EfficientNet-B0 lost
+specificity under post-training quantization (\EffFpSpec{} to \EffPtqcSpec) and largely
+recovered it with QAT (AUC \EffQatAuc, specificity \EffQatSpec; equivalence narrowly not shown),
+but QAT did not restore its
 explanations: agreement with the FP32 maps was \EffQatRhoKer{} on Kermany images, against
 \ResPtqcRhoKer{} for ResNet-18. MobileNetV3-Small collapsed under every INT8 method; on a
 diagnostic fold its QAT model reached AUC \DiagFakeAuc{} in simulation but \DiagConvAuc{}
