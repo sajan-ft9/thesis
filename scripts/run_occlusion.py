@@ -132,38 +132,40 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="RQ3 occlusion study.")
     parser.add_argument("--analysis", default="results/patient_split/analysis/ptq_analysis.json")
     parser.add_argument("--out", default="results/patient_split/rq3")
+    parser.add_argument("--fold", type=int, default=0, help="Amendment F: folds 1-4 write to <out>/fold<k>/")
     parser.add_argument("--limit", type=int, default=None, help="debug: first N images only")
     args = parser.parse_args()
 
     analysis = json.loads(Path(args.analysis).read_text())
     boxes = load_boxes()
     pids = rq3_subset(boxes)[: args.limit]
-    out_dir = ensure_dir(args.out)
+    fold = args.fold
+    out_dir = ensure_dir(Path(args.out) if fold == 0 else Path(args.out) / f"fold{fold}")
     fp32_device = torch.device("mps") if torch.backends.mps.is_available() else torch.device("cpu")
     if "qnnpack" in torch.backends.quantized.supported_engines:
         torch.backends.quantized.engine = "qnnpack"
 
     from PIL import Image
 
-    report: dict[str, dict] = {"n_images": len(pids), "patch": PATCH, "stride": STRIDE, "models": {}}
+    report: dict[str, dict] = {"fold": fold, "n_images": len(pids), "patch": PATCH, "stride": STRIDE, "models": {}}
     for model_name, cfg_file in MODELS.items():
-        ckpt = Path(f"models/patient_split/{model_name}_kfold0_best.pth")
+        ckpt = Path(f"models/patient_split/{model_name}_kfold{fold}_best.pth")
         if not ckpt.exists() or model_name not in analysis["per_fold"]:
             continue
         cfg = load_config(f"configs/patient_split/{cfg_file}.yaml")
         tf = build_eval_transform(cfg)
-        fold0 = analysis["per_fold"][model_name][0]["variants"]
+        fold0 = analysis["per_fold"][model_name][fold]["variants"]
         fp32, _ = load_checkpoint(ckpt, fp32_device)
         fp32.eval()
         variants = {"FP32": (fp32, fp32_device)}
         excluded = {}
         for v in ("PTQ-default", "PTQ-perchannel", "QAT"):
-            art = Path(f"models/patient_split/ptq/{model_name}_kfold0_{v}.pt")
+            art = Path(f"models/patient_split/ptq/{model_name}_kfold{fold}_{v}.pt")
             if not art.exists() or v not in fold0:
                 continue
             auc = fold0[v]["test"]["auc"]
             if auc < COLLAPSE_AUC:
-                excluded[v] = f"collapsed (fold-0 test AUC {auc:.4f})"
+                excluded[v] = f"collapsed (fold-{fold} test AUC {auc:.4f})"
                 continue
             variants[v] = (torch.jit.load(str(art)).eval(), torch.device("cpu"))
 

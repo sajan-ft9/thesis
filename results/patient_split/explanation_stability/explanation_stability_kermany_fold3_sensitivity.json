@@ -1,0 +1,26 @@
+{
+  "n_images": 300,
+  "seed": 42,
+  "fold": 3,
+  "models": {
+    "efficientnet_b0": {
+      "excluded_variants": {},
+      "variants": {
+        "PTQ-perchannel": {
+          "spearman_median": 0.09245441799478982,
+          "spearman_ci95": [
+            0.07139383168443128,
+            0.11954583255866846
+          ],
+          "spearman_n": 300,
+          "n_constant_grid": 0,
+          "top10_iou_median": 0.07894736842105263,
+          "top10_iou_ci95": [
+            0.05263157894736842,
+            0.08108108108108109
+          ]
+        }
+      }
+    }
+  }
+}

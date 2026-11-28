@@ -1,0 +1,44 @@
+{
+  "variant_status": {
+    "QAT": "ok"
+  },
+  "qat": {
+    "epochs": 3,
+    "lr": 1e-05,
+    "weight_decay": 0.0001,
+    "grad_clip": 1.0,
+    "activation_calibration_images": 512,
+    "activation_quantizers_frozen": 186,
+    "freeze_bn_after_epoch": 1,
+    "freeze_observers_after_epoch": 2,
+    "backend": "qnnpack",
+    "device": "cpu",
+    "threads": 4,
+    "epoch_log": [
+      {
+        "epoch": 1,
+        "train_loss": 0.16261029512836384,
+        "seconds": 1113.4,
+        "bn_frozen": false,
+        "observers_frozen": false
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.1585507524701265,
+        "seconds": 1096.7,
+        "bn_frozen": true,
+        "observers_frozen": false
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.15298794691379253,
+        "seconds": 1095.5,
+        "bn_frozen": true,
+        "observers_frozen": true
+      }
+    ],
+    "train_plus_convert_seconds": 3363.0,
+    "total_seconds": 3437.0,
+    "saved_artifact": "models/patient_split/ptq/efficientnet_b0_kfold2_QAT.pt"
+  }
+}

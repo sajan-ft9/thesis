@@ -177,8 +177,9 @@ of radiologist boxes, with the box-area fraction as the chance level; a \emph{po
 occurs when the maximum of the map falls inside a box. \emph{Agreement} between an INT8 map and
 the same model's FP32 map is the Spearman correlation over the $13\times13$ occlusion grid
 (images where a grid is constant are excluded and counted) and the intersection over union of
-the top 10\% of pixels. Variants with fold-0 test AUC below 0.90 are excluded from the
-explanation analysis.
+the top 10\% of pixels. The analysis is run separately in each of the five folds, with that fold's
+FP32 and INT8 models; a variant is excluded in a fold where its test AUC is below 0.90. Results
+are reported as the median over folds of the per-fold values, with the range.
 
 \subsection{Efficiency metrics}
 

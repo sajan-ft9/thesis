@@ -29,7 +29,7 @@ equivalent to its FP32 model (AUC \ResPtqcAuc, specificity \ResPtqcSpec). Effici
 specificity under post-training quantization (\EffFpSpec{} to \EffPtqcSpec) and largely
 recovered it with QAT (AUC \EffQatAuc, specificity \EffQatSpec; equivalence narrowly not shown),
 but QAT did not restore its
-explanations: agreement with the FP32 maps was \EffQatRhoKer{} on Kermany images, against
+explanations: agreement with the FP32 maps was \EffQatRhoKer{} on Kermany images (median over five folds), against
 \ResPtqcRhoKer{} for ResNet-18. MobileNetV3-Small collapsed under every INT8 method; on a
 diagnostic fold its QAT model reached AUC \DiagFakeAuc{} in simulation but \DiagConvAuc{}
 after conversion. The best

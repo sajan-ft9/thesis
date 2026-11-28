@@ -1,0 +1,113 @@
+{
+  "fold": 2,
+  "n_images": 300,
+  "patch": 32,
+  "stride": 16,
+  "models": {
+    "efficientnet_b0": {
+      "excluded_variants": {},
+      "variants": {
+        "FP32": {
+          "box_energy_median": 0.07804210100461718,
+          "box_energy_mean": 0.1250662905100699,
+          "pointing_hit_rate": 0.19,
+          "chance_box_area_median": 0.09510522959183673
+        },
+        "PTQ-perchannel": {
+          "box_energy_median": 0.06125376714350972,
+          "box_energy_mean": 0.10619581519183444,
+          "pointing_hit_rate": 0.11333333333333333,
+          "chance_box_area_median": 0.09510522959183673,
+          "paired_n": 284,
+          "box_energy_median_diff_vs_fp32": -0.007533137532227972,
+          "box_energy_median_diff_ci95": [
+            -0.014948952263187864,
+            -0.0002411064173366423
+          ],
+          "wilcoxon_p": 0.0007227336769389505,
+          "agreement_spearman_median": 0.13260086349406408,
+          "agreement_spearman_n": 300,
+          "n_constant_occlusion_grid": 0,
+          "n_no_positive_attribution": 14,
+          "agreement_top10_iou_median": 0.08108108108108109
+        },
+        "QAT": {
+          "box_energy_median": 0.059215136492040264,
+          "box_energy_mean": 0.09727305406277696,
+          "pointing_hit_rate": 0.04666666666666667,
+          "chance_box_area_median": 0.09510522959183673,
+          "paired_n": 280,
+          "box_energy_median_diff_vs_fp32": -0.010734205208509448,
+          "box_energy_median_diff_ci95": [
+            -0.02888423518373105,
+            -0.0029037802046780912
+          ],
+          "wilcoxon_p": 8.024921540547493e-07,
+          "agreement_spearman_median": 0.11444953342109943,
+          "agreement_spearman_n": 300,
+          "n_constant_occlusion_grid": 0,
+          "n_no_positive_attribution": 18,
+          "agreement_top10_iou_median": 0.08108108108108109
+        }
+      }
+    },
+    "resnet18": {
+      "excluded_variants": {},
+      "variants": {
+        "FP32": {
+          "box_energy_median": 0.1104817071987263,
+          "box_energy_mean": 0.1650407317020078,
+          "pointing_hit_rate": 0.19666666666666666,
+          "chance_box_area_median": 0.09510522959183673
+        },
+        "PTQ-default": {
+          "box_energy_median": 0.1598360655737705,
+          "box_energy_mean": 0.2057953291852682,
+          "pointing_hit_rate": 0.2633333333333333,
+          "chance_box_area_median": 0.09510522959183673,
+          "paired_n": 297,
+          "box_energy_median_diff_vs_fp32": 0.012597660099624333,
+          "box_energy_median_diff_ci95": [
+            0.0017928115133233613,
+            0.03908818643610501
+          ],
+          "wilcoxon_p": 1.179564294484683e-05,
+          "agreement_spearman_median": 0.4957104345523858,
+          "agreement_spearman_n": 300,
+          "n_constant_occlusion_grid": 0,
+          "n_no_positive_attribution": 3,
+          "agreement_top10_iou_median": 0.1779788838612368
+        },
+        "PTQ-perchannel": {
+          "box_energy_median": 0.14624835272772574,
+          "box_energy_mean": 0.19443620533947023,
+          "pointing_hit_rate": 0.24666666666666667,
+          "chance_box_area_median": 0.09510522959183673,
+          "paired_n": 298,
+          "box_energy_median_diff_vs_fp32": 0.01318348921374142,
+          "box_energy_median_diff_ci95": [
+            0.004280821917808219,
+            0.021134144757210125
+          ],
+          "wilcoxon_p": 2.556109374008711e-06,
+          "agreement_spearman_median": 0.710585937607761,
+          "agreement_spearman_n": 300,
+          "n_constant_occlusion_grid": 0,
+          "n_no_positive_attribution": 2,
+          "agreement_top10_iou_median": 0.3333333333333333
+        }
+      }
+    },
+    "mobilenetv3_small": {
+      "excluded_variants": {},
+      "variants": {
+        "FP32": {
+          "box_energy_median": 0.008015477460402683,
+          "box_energy_mean": 0.07998242871738986,
+          "pointing_hit_rate": 0.11333333333333333,
+          "chance_box_area_median": 0.09510522959183673
+        }
+      }
+    }
+  }
+}

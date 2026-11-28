@@ -39,7 +39,7 @@ pre-specified before any result was seen. ResNet-18 with per-channel PTQ was for
 to its FP32 model (ROC-AUC \ResPtqcAuc, specificity \ResPtqcSpec).
 EfficientNet-B0 lost specificity under PTQ (\EffFpSpec{} to \EffPtqcSpec) and largely regained
 it with QAT (\EffQatSpec), but its explanations did not recover: occlusion maps of the QAT model agreed
-with the FP32 maps at Spearman $\rho=\EffQatRhoKer$, against $\rho=\ResPtqcRhoKer$ for ResNet-18.
+with the FP32 maps at a median Spearman $\rho=\EffQatRhoKer$ over five folds, against $\rho=\ResPtqcRhoKer$ for ResNet-18.
 MobileNetV3-Small collapsed under every INT8 method, and on a diagnostic fold its QAT model
 reached AUC \DiagFakeAuc{} in simulation but \DiagConvAuc{} after conversion. The best FP32 model
 was not the best INT8 model, and file size did not predict runtime memory. Model selection,
@@ -210,18 +210,20 @@ MobileNetV3-S (INT8) & \multicolumn{4}{c}{no usable INT8 variant} & -- \\
 FP32 occlusion maps placed little attribution inside the radiologist boxes on adult RSNA images
 (EfficientNet-B0 \EffFpBoxE, ResNet-18 \ResFpBoxE, chance \ChanceBox), consistent with
 \cite{arun2021,saporta2022}. Under INT8, EfficientNet-B0's maps moved further away (box energy
-change \EffPtqcdBoxE{} with PTQ and \EffQatdBoxE{} with QAT, Wilcoxon $p\RqThreeMaxP$), while
-ResNet-18's moved slightly closer. Because RSNA is adult data, agreement with the FP32 maps was
-also measured on in-domain Kermany test images (Fig.~\ref{fig:agree}): EfficientNet-B0's INT8 maps
-agreed at $\rho=\EffPtqcRhoKer$ (PTQ) and $\rho=\EffQatRhoKer$ (QAT), against $\rho=\ResPtqcRhoKer$
-for ResNet-18, with non-overlapping 95\% CIs. The drift is therefore not caused by the domain
+change \EffPtqcdBoxE{} with PTQ and \EffQatdBoxE{} with QAT, medians over folds; significant in
+\EffPtqcdBoxESig{} of \EffPtqcNF{} and \EffQatdBoxESig{} of \EffQatNF{} folds), while ResNet-18's moved
+slightly closer (significant in \ResPtqcdBoxESig{} of \ResPtqcNF{} folds). Because RSNA is adult data, agreement with the FP32 maps was
+also measured on in-domain Kermany test images, in every fold (Fig.~\ref{fig:agree}):
+EfficientNet-B0's INT8 maps agreed at a median $\rho=\EffPtqcRhoKer$ (PTQ; range
+\EffPtqcRhoKerMin--\EffPtqcRhoKerMax) and $\rho=\EffQatRhoKer$ (QAT; \EffQatRhoKerMin--\EffQatRhoKerMax),
+against $\rho=\ResPtqcRhoKer$ for ResNet-18 (\ResPtqcRhoKerMin--\ResPtqcRhoKerMax), with
+non-overlapping 95\% CIs in \DOneRuleMet{} of \DOneRuleTotal{} fold-wise comparisons. The drift is therefore not caused by the domain
 shift, and in-domain QAT moved the explanation further from FP32 than PTQ did.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.85\textwidth]{fig4_explanation_agreement}
-\caption{Agreement between each INT8 model's occlusion map and the same model's FP32 map (fold 0,
-$n=300$ per set; median and 95\% bootstrap CI).}
+\caption{Agreement between each INT8 model's occlusion map and the same model's FP32 map ($n=300$ per set; dot = one fold, bar = median over folds).}
 \label{fig:agree}
 \end{figure*}
 
@@ -269,7 +271,7 @@ CPU standing in for an edge device; the default PTQ configuration and the latenc
 All folds share one test set of \TestN{} images; the bootstrap covers its sampling uncertainty but
 not variation between independent test populations. Each fold used one
 training recipe and seed, the validation set was easier than the test set, the explanation
-analysis used one fold and coarse occlusion maps, and radiologist boxes were available only for
+analysis used coarse occlusion maps, and radiologist boxes were available only for
 adult images. Cross-layer equalization \cite{nagel2019} was not tested for MobileNetV3-Small.
 
 \section{Conclusion}

@@ -132,28 +132,37 @@ explanation.} Box energy changes by \EffPtqcdBoxE{} with per-channel PTQ and by 
 QAT (both confidence intervals exclude zero), and the share of maps whose maximum falls inside a
 box drops from \EffFpHit\% to \EffPtqcHit\% and \EffQatHit\%. ResNet-18 moves the other way:
 its INT8 maps place slightly more attribution inside the boxes (\ResPtqcdBoxE{} per-channel,
-\ResPtqddBoxE{} default). All paired differences are significant (Wilcoxon $p\RqThreeMaxP$).
-H3 is supported for EfficientNet-B0 and reversed for ResNet-18.
+\ResPtqddBoxE{} default). These are medians over the five folds of the per-fold paired
+differences. The shift is not significant in every fold: the 95\% CI excludes zero in
+\EffPtqcdBoxESig{} of \EffPtqcNF{} folds for EfficientNet-B0 per-channel PTQ, \EffQatdBoxESig{} of
+\EffQatNF{} for QAT, and \ResPtqcdBoxESig{} of \ResPtqcNF{} for ResNet-18 per-channel PTQ, and no
+fold shows a significant shift in the opposite direction. H3 is supported for EfficientNet-B0 in
+most folds and reversed for ResNet-18.
 
 \textbf{The drift is not caused by the adult/child domain shift.} Because RSNA images are adult,
 agreement between INT8 and FP32 maps was also measured on Kermany test images (exploratory,
-Appendix~B). In-domain, EfficientNet-B0's INT8 maps agree with its FP32 maps at
-$\rho=\EffPtqcRhoKer$ (per-channel PTQ; 95\% CI \EffPtqcRhoKerLo--\EffPtqcRhoKerHi) and
-$\rho=\EffQatRhoKer$ (QAT; \EffQatRhoKerLo--\EffQatRhoKerHi), against $\rho=\ResPtqcRhoKer$ for
-ResNet-18 per-channel PTQ (\ResPtqcRhoKerLo--\ResPtqcRhoKerHi). The intervals do not overlap,
-which meets the interpretation rule fixed before the analysis. Agreement is lower on RSNA for
+Appendix~B), in all five folds. In-domain, EfficientNet-B0's INT8 maps agree with its FP32 maps
+at a median over folds of $\rho=\EffPtqcRhoKer$ (per-channel PTQ; range \EffPtqcRhoKerMin--\EffPtqcRhoKerMax
+over \EffPtqcNF{} folds) and $\rho=\EffQatRhoKer$ (QAT; \EffQatRhoKerMin--\EffQatRhoKerMax), against
+$\rho=\ResPtqcRhoKer$ for ResNet-18 per-channel PTQ (\ResPtqcRhoKerMin--\ResPtqcRhoKerMax). The
+highest EfficientNet-B0 value in any fold (\EffRhoKerMaxAll) lies far below the lowest ResNet-18
+value. The interpretation rule fixed before the analysis (non-overlapping 95\% bootstrap CIs) is
+met in \DOneRuleMet{} of \DOneRuleTotal{} fold-wise comparisons. In fold 3, EfficientNet-B0
+per-channel PTQ fell below the collapse threshold (test AUC \EffPtqcAucFthree) and was excluded as
+pre-specified; computed anyway, its agreement was $\rho=\EffPtqcRhoKerFthree$, so the exclusion
+does not favour the result. Agreement is lower on RSNA for
 every model, so the domain shift amplifies the drift but does not explain it.
 
 \textbf{QAT restores EfficientNet-B0's predictions but not its explanations.} QAT moves the
 explanation further from FP32 than per-channel PTQ does ($\rho$ \EffQatRhoKer{} vs
-\EffPtqcRhoKer{} in-domain), while restoring AUC, ECE and specificity
+\EffPtqcRhoKer{} in-domain, medians over folds), while restoring AUC, ECE and specificity
 (Section~\ref{sec:rq4}).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{fig4_explanation_agreement}
 \caption{Agreement between each INT8 model's occlusion map and the same model's FP32 map,
-in-domain (Kermany) and on adult RSNA images.}
+in-domain (Kermany) and on adult RSNA images. Each dot is one fold; the bar marks the median over folds.}
 \label{fig:agreement}
 \end{figure}
 
@@ -161,7 +170,7 @@ in-domain (Kermany) and on adult RSNA images.}
 \centering
 \includegraphics[width=\linewidth]{fig5_explanation_examples}
 \caption{Occlusion maps for three RSNA Lung-Opacity cases, selected by a rule fixed in advance
-(closest to the median EfficientNet-B0 FP32--INT8 agreement).}
+(closest to the median EfficientNet-B0 FP32--INT8 agreement), fold-0 models.}
 \label{fig:examples}
 \end{figure}
 
@@ -309,7 +318,7 @@ study; it shows why converted-model evaluation should be reported explicitly.
 \item \textbf{The benchmark itself.} The Kermany dataset is a single-centre pediatric collection.
   CXR models are known to exploit site-specific and other non-clinical cues
   \cite{zech2018,degrave2021}, so in-domain results may overstate real-world performance.
-\item \textbf{Explanation analysis.} One fold, 300 images per set, coarse $32\times32$ occlusion maps,
+\item \textbf{Explanation analysis.} 300 images per set and fold, coarse $32\times32$ occlusion maps,
   and radiologist boxes only on adult images. Occlusion spreads attribution up to one patch width
   around the true region, which affects FP32 and INT8 equally.
 \item \textbf{Scope of QAT and of the diagnostic.} QAT was run for two architectures and three epochs.

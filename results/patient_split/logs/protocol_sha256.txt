@@ -40,3 +40,7 @@ correction of QAT smoke-test citation Wed Nov 18 15:14:13 +0545 2026
 table row join Wed Nov 18 15:14:18 +0545 2026
 ac6a34afbe9031df30eb9ad04a94291c4e75588b6c60f5d2160d3a5f93fc6ea0  reports/RESEARCH_PROTOCOL.md
 amendment E before running Sat Nov 28 08:45:45 +0545 2026
+40ab25c9279c5f68447d87fd0d7918d0a62c5d5de46e8943d3915621f9395837  reports/RESEARCH_PROTOCOL.md
+amendment F before running Sat Nov 28 09:08:31 +0545 2026
+e2ae20bc8f6db987671eb9bf7f53c018ff3c9c17fcc969a2acb042c271166a4d  reports/RESEARCH_PROTOCOL.md
+amendment F-2/F-3 and F results recorded Sat Nov 28 23:01:53 +0545 2026

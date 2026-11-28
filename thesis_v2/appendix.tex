@@ -99,5 +99,15 @@ single-image memory. \\
 Exploratory, after results & Bootstrap over the test images (same resample for all folds) giving
 confidence intervals for the INT8$-$FP32 differences, a two-one-sided-tests equivalence check, and
 a confidence interval for the RQ2 ranking difference (Section~\ref{sec:equiv}). \\
+Exploratory, after results & The explanation analysis (RSNA and Kermany) was extended from fold~0
+to all five folds, using INT8 models rebuilt for folds 1--4. The rebuilt PTQ models reproduce the
+stored test outputs exactly and the re-run QAT models reproduce the original test AUCs. Results
+are reported as medians over folds. \\
+Sensitivity, after results & EfficientNet-B0 per-channel PTQ is excluded in fold 3 by the collapse
+rule; its in-domain agreement, computed anyway, was $\rho=\EffPtqcRhoKerFthree$ and is not pooled. \\
+Sensitivity, after results & EfficientNet-B0 fold 3 stopped training one epoch after the backbone
+was unfrozen, because the early-stopping counter was not reset at that point. Retrained with the
+counter reset, fine-tuning ran for seven epochs but never exceeded the earlier validation AUC, so
+the same checkpoint was selected; the model and its test outputs were identical. \\
 \bottomrule
 \end{longtable}

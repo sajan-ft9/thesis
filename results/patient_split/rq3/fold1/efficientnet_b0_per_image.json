@@ -1,0 +1,6302 @@
+[
+  {
+    "patientId": "0022073f-cec8-42ec-ab5f-bc2314649235",
+    "FP32": {
+      "base_logit": 3.777618646621704,
+      "box_energy": 0.024730134335828727,
+      "pointing_hit": false,
+      "box_area_fraction": 0.23274075255102042
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.8185816889959606,
+      "pointing_hit": true,
+      "box_area_fraction": 0.23274075255102042
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.22589926733902693,
+      "pointing_hit": false,
+      "box_area_fraction": 0.23274075255102042
+    }
+  },
+  {
+    "patientId": "01be392f-a46d-4aef-a57e-9cd1a80dd47e",
+    "FP32": {
+      "base_logit": 3.5219228267669678,
+      "box_energy": 0.005440606612043153,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06090561224489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.540827751159668,
+      "box_energy": 0.09837048262058105,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06090561224489796
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.09206283720949063,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06090561224489796
+    }
+  },
+  {
+    "patientId": "035789b1-3736-405d-9910-f8f23c62ae9f",
+    "FP32": {
+      "base_logit": 2.4601874351501465,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03786670918367347
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.248790979385376,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03786670918367347
+    },
+    "QAT": {
+      "base_logit": 3.1110832691192627,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03786670918367347
+    }
+  },
+  {
+    "patientId": "03cd7a5b-d5d7-40a1-81b1-c4264920530a",
+    "FP32": {
+      "base_logit": 4.5474348068237305,
+      "box_energy": 0.5183730276345367,
+      "pointing_hit": true,
+      "box_area_fraction": 0.30797592474489793
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.21250168837433672,
+      "pointing_hit": false,
+      "box_area_fraction": 0.30797592474489793
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.41169467925860515,
+      "pointing_hit": false,
+      "box_area_fraction": 0.30797592474489793
+    }
+  },
+  {
+    "patientId": "05b22cd6-c876-4360-8361-92845c6de8ba",
+    "FP32": {
+      "base_logit": 4.307224273681641,
+      "box_energy": 0.06274876431784962,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09351084183673469
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.36904740522324453,
+      "pointing_hit": true,
+      "box_area_fraction": 0.09351084183673469
+    },
+    "QAT": {
+      "base_logit": 4.8038787841796875,
+      "box_energy": 0.05997022340800341,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09351084183673469
+    }
+  },
+  {
+    "patientId": "06420c87-02ee-4315-aa3a-63e911174435",
+    "FP32": {
+      "base_logit": 3.9233944416046143,
+      "box_energy": 0.29789226026259763,
+      "pointing_hit": true,
+      "box_area_fraction": 0.33003826530612246
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.48007355792048884,
+      "pointing_hit": true,
+      "box_area_fraction": 0.33003826530612246
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.18921518682406477,
+      "pointing_hit": false,
+      "box_area_fraction": 0.33003826530612246
+    }
+  },
+  {
+    "patientId": "07349035-d546-41ec-813a-612614536f5a",
+    "FP32": {
+      "base_logit": 3.817898750305176,
+      "box_energy": 0.06734953634537105,
+      "pointing_hit": false,
+      "box_area_fraction": 0.060267857142857144
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.8974804878234863,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.060267857142857144
+    },
+    "QAT": {
+      "base_logit": 4.209112644195557,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.060267857142857144
+    }
+  },
+  {
+    "patientId": "07c379f0-8ceb-4ba9-84be-cfbb29de8ba5",
+    "FP32": {
+      "base_logit": 3.188596487045288,
+      "box_energy": 0.10109854877915207,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12739158163265307
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.38387131690979,
+      "box_energy": 0.3333333333333333,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12739158163265307
+    },
+    "QAT": {
+      "base_logit": 3.156834602355957,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12739158163265307
+    }
+  },
+  {
+    "patientId": "08da8f40-b186-473b-9fa3-1caa4ecdc02b",
+    "FP32": {
+      "base_logit": 4.322307109832764,
+      "box_energy": 0.6547372925565209,
+      "pointing_hit": true,
+      "box_area_fraction": 0.5012755102040817
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.021875858306885,
+      "box_energy": 0.5916147271539394,
+      "pointing_hit": true,
+      "box_area_fraction": 0.5012755102040817
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.5161307621384483,
+      "pointing_hit": true,
+      "box_area_fraction": 0.5012755102040817
+    }
+  },
+  {
+    "patientId": "0918aae8-b873-4510-b975-c6e87df90f58",
+    "FP32": {
+      "base_logit": 3.5381321907043457,
+      "box_energy": 0.3542849101045023,
+      "pointing_hit": false,
+      "box_area_fraction": 0.38928970025510207
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.5120635566616204,
+      "pointing_hit": true,
+      "box_area_fraction": 0.38928970025510207
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.2837671676172453,
+      "pointing_hit": true,
+      "box_area_fraction": 0.38928970025510207
+    }
+  },
+  {
+    "patientId": "09bfe52b-201a-435a-b04f-ada40a64b5b5",
+    "FP32": {
+      "base_logit": 4.258666515350342,
+      "box_energy": 0.054602957533156436,
+      "pointing_hit": false,
+      "box_area_fraction": 0.023138552295918366
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.040631095985514044,
+      "pointing_hit": false,
+      "box_area_fraction": 0.023138552295918366
+    },
+    "QAT": {
+      "base_logit": 4.209112644195557,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.023138552295918366
+    }
+  },
+  {
+    "patientId": "0a374967-8ef8-4d34-94cc-a06929836723",
+    "FP32": {
+      "base_logit": 4.168725967407227,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.017617984693877552
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.9839725494384766,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.017617984693877552
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.0056074764989641895,
+      "pointing_hit": false,
+      "box_area_fraction": 0.017617984693877552
+    }
+  },
+  {
+    "patientId": "0a578f72-dced-4550-8851-d8005549b724",
+    "FP32": {
+      "base_logit": 1.6834187507629395,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1211734693877551
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.1190528869628906,
+      "box_energy": 0.17752817316295533,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1211734693877551
+    },
+    "QAT": {
+      "base_logit": 3.2483370304107666,
+      "box_energy": 0.19008123165877153,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1211734693877551
+    }
+  },
+  {
+    "patientId": "0a66f58c-f98d-41d1-89af-4e0136888e13",
+    "FP32": {
+      "base_logit": 3.5172159671783447,
+      "box_energy": 0.26387001251597825,
+      "pointing_hit": true,
+      "box_area_fraction": 0.18235809948979592
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18235809948979592
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": 0.15970559038863102,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18235809948979592
+    }
+  },
+  {
+    "patientId": "0e08846c-ab58-48d1-9919-f5ea1f47d032",
+    "FP32": {
+      "base_logit": 4.175433158874512,
+      "box_energy": 0.048404182658880225,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07387994260204081
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.3678436279296875,
+      "box_energy": 0.1013788668511493,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07387994260204081
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.05549666309280447,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07387994260204081
+    }
+  },
+  {
+    "patientId": "0f1644c9-4f2e-4681-a36d-af69c7ae0e6d",
+    "FP32": {
+      "base_logit": 3.9410245418548584,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.021045918367346938
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.021875858306885,
+      "box_energy": 0.0024020827647230716,
+      "pointing_hit": false,
+      "box_area_fraction": 0.021045918367346938
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.021045918367346938
+    }
+  },
+  {
+    "patientId": "0f831256-0a69-4fe5-9719-1563d2b6b7b9",
+    "FP32": {
+      "base_logit": 3.972554922103882,
+      "box_energy": 0.14964173238834477,
+      "pointing_hit": true,
+      "box_area_fraction": 0.03706951530612245
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.021875858306885,
+      "box_energy": 0.0421323172426762,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03706951530612245
+    },
+    "QAT": {
+      "base_logit": 4.666625022888184,
+      "box_energy": 0.03656143634577176,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03706951530612245
+    }
+  },
+  {
+    "patientId": "11a2e0cb-ee1f-4d53-a211-b8faff6bf888",
+    "FP32": {
+      "base_logit": 3.6627118587493896,
+      "box_energy": 0.041409749502930616,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07579320790816327
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.09195476980791653,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07579320790816327
+    },
+    "QAT": {
+      "base_logit": 4.758127212524414,
+      "box_energy": 0.09224995191893869,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07579320790816327
+    }
+  },
+  {
+    "patientId": "13bf28d4-fa19-4ba0-966a-938f676d6d04",
+    "FP32": {
+      "base_logit": 3.041607618331909,
+      "box_energy": 0.01628110827167719,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1175063775510204
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.205544948577881,
+      "box_energy": 0.20791968654602483,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1175063775510204
+    },
+    "QAT": {
+      "base_logit": 3.47709321975708,
+      "box_energy": 0.06330648866333805,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1175063775510204
+    }
+  },
+  {
+    "patientId": "14f630ba-5e88-4944-9040-9861c91dc362",
+    "FP32": {
+      "base_logit": 3.5437910556793213,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07397959183673469
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.2813520431518555,
+      "box_energy": 0.0801991146258874,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07397959183673469
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.07185512342273692,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07397959183673469
+    }
+  },
+  {
+    "patientId": "156a563f-4580-41d9-b930-2c6859478b50",
+    "FP32": {
+      "base_logit": 2.3826258182525635,
+      "box_energy": 0.5887884836949533,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06598772321428571
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.773085117340088,
+      "box_energy": 0.11694452649072644,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06598772321428571
+    },
+    "QAT": {
+      "base_logit": 3.5685956478118896,
+      "box_energy": 0.04909752534127016,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06598772321428571
+    }
+  },
+  {
+    "patientId": "159eced6-02dd-4c88-ba1e-e34c4c9a00b5",
+    "FP32": {
+      "base_logit": 4.367762565612793,
+      "box_energy": 0.09341749810584617,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04412468112244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9353840351104736,
+      "box_energy": 0.04734969588143984,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04412468112244898
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.006307279057477131,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04412468112244898
+    }
+  },
+  {
+    "patientId": "160d4148-6c88-47fb-ad49-b4965eb8a931",
+    "FP32": {
+      "base_logit": 2.5459940433502197,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.050860969387755105
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.76774263381958,
+      "box_energy": 0.04600814726815228,
+      "pointing_hit": false,
+      "box_area_fraction": 0.050860969387755105
+    },
+    "QAT": {
+      "base_logit": 4.209112644195557,
+      "box_energy": 0.07326764820540996,
+      "pointing_hit": false,
+      "box_area_fraction": 0.050860969387755105
+    }
+  },
+  {
+    "patientId": "16d8d1b9-1430-4043-acb3-d3938a354028",
+    "FP32": {
+      "base_logit": 3.1677067279815674,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19533242984693877
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.0780466404533884,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19533242984693877
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.18458697686371867,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19533242984693877
+    }
+  },
+  {
+    "patientId": "16f580c9-9242-4535-8fb6-a1724f4bbf34",
+    "FP32": {
+      "base_logit": 4.621705532073975,
+      "box_energy": 0.34882655410998786,
+      "pointing_hit": true,
+      "box_area_fraction": 0.28902264030612246
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.5473044372544001,
+      "pointing_hit": true,
+      "box_area_fraction": 0.28902264030612246
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.236981624780689,
+      "pointing_hit": false,
+      "box_area_fraction": 0.28902264030612246
+    }
+  },
+  {
+    "patientId": "177648ba-1d97-4195-bd33-f4d11e826aa8",
+    "FP32": {
+      "base_logit": 3.612879991531372,
+      "box_energy": 0.31683241427737674,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20577566964285715
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.08763194786612265,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20577566964285715
+    },
+    "QAT": {
+      "base_logit": 3.9803566932678223,
+      "box_energy": NaN,
+      "pointing_hit": true,
+      "box_area_fraction": 0.20577566964285715
+    }
+  },
+  {
+    "patientId": "17af8e70-3af0-4a47-a5ba-f16938c87c7e",
+    "FP32": {
+      "base_logit": 3.8687589168548584,
+      "box_energy": 0.10772699102007739,
+      "pointing_hit": true,
+      "box_area_fraction": 0.0966796875
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0966796875
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.05612064369885089,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0966796875
+    }
+  },
+  {
+    "patientId": "17faf806-5b26-418b-8d5d-a1ff45539ea7",
+    "FP32": {
+      "base_logit": 3.4738123416900635,
+      "box_energy": 0.10848768078386216,
+      "pointing_hit": false,
+      "box_area_fraction": 0.25785235969387754
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.294117799670123,
+      "pointing_hit": false,
+      "box_area_fraction": 0.25785235969387754
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.24916125982351592,
+      "pointing_hit": false,
+      "box_area_fraction": 0.25785235969387754
+    }
+  },
+  {
+    "patientId": "18221e7c-d8f0-4d76-b9b0-eee4aff2a191",
+    "FP32": {
+      "base_logit": 3.4438936710357666,
+      "box_energy": 0.3035404711025826,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07499601403061225
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.5947587490081787,
+      "box_energy": 0.21200467293266273,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07499601403061225
+    },
+    "QAT": {
+      "base_logit": 3.934605360031128,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07499601403061225
+    }
+  },
+  {
+    "patientId": "18792f05-1f16-4343-884c-c33420e6b104",
+    "FP32": {
+      "base_logit": 3.7486770153045654,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.043845663265306124
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.02319364413489483,
+      "pointing_hit": false,
+      "box_area_fraction": 0.043845663265306124
+    },
+    "QAT": {
+      "base_logit": 3.8431029319763184,
+      "box_energy": 0.0006813230158794992,
+      "pointing_hit": false,
+      "box_area_fraction": 0.043845663265306124
+    }
+  },
+  {
+    "patientId": "188218bc-84f2-4103-8e34-0dd6d3103b2f",
+    "FP32": {
+      "base_logit": 3.810016393661499,
+      "box_energy": 0.01585443425497288,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07537468112244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.024719483513141745,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07537468112244898
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07537468112244898
+    }
+  },
+  {
+    "patientId": "18858e0d-b651-4ea1-91c9-62268b06d1a6",
+    "FP32": {
+      "base_logit": 3.777804136276245,
+      "box_energy": 0.0841590183195584,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09351084183673469
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9353840351104736,
+      "box_energy": 0.2621809286886554,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09351084183673469
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.09669322920747155,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09351084183673469
+    }
+  },
+  {
+    "patientId": "19a62d7a-3d7d-4b5b-8dca-3247af94f339",
+    "FP32": {
+      "base_logit": 2.6910769939422607,
+      "box_energy": 0.007850640908977654,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03587372448979592
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 0.41536480736240033,
+      "pointing_hit": true,
+      "box_area_fraction": 0.03587372448979592
+    },
+    "QAT": {
+      "base_logit": 4.0261077880859375,
+      "box_energy": 0.023041148467719208,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03587372448979592
+    }
+  },
+  {
+    "patientId": "1b2fcebf-3743-40ef-92e7-e0802c77a5c2",
+    "FP32": {
+      "base_logit": 3.703504800796509,
+      "box_energy": 0.19388976838635905,
+      "pointing_hit": false,
+      "box_area_fraction": 0.23796237244897958
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.3884151347402138,
+      "pointing_hit": true,
+      "box_area_fraction": 0.23796237244897958
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 0.19640017103048918,
+      "pointing_hit": true,
+      "box_area_fraction": 0.23796237244897958
+    }
+  },
+  {
+    "patientId": "1b874f35-21ac-4e21-a292-c96165ad870b",
+    "FP32": {
+      "base_logit": 4.766258239746094,
+      "box_energy": 0.09728095382076524,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08667490433673469
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.930041790008545,
+      "box_energy": 0.152992589589022,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08667490433673469
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.09717583382961133,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08667490433673469
+    }
+  },
+  {
+    "patientId": "1e8fbc6f-08f6-4801-b437-69d9e5bde269",
+    "FP32": {
+      "base_logit": 3.8226470947265625,
+      "box_energy": 0.09333418563313255,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07724808673469388
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.09386623304293486,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07724808673469388
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": 0.04440681559565401,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07724808673469388
+    }
+  },
+  {
+    "patientId": "1f45c8c0-4475-45e9-85e5-0cf139d0572b",
+    "FP32": {
+      "base_logit": 3.886566400527954,
+      "box_energy": 0.03476579317830631,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02529097576530612
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.02149009567488622,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02529097576530612
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02529097576530612
+    }
+  },
+  {
+    "patientId": "220e0278-363d-431b-8094-1e28085ddb0f",
+    "FP32": {
+      "base_logit": 4.348886013031006,
+      "box_energy": 0.04736154700895208,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13319116709183673
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.021875858306885,
+      "box_energy": 0.10719136816842313,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13319116709183673
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.125517887854531,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13319116709183673
+    }
+  },
+  {
+    "patientId": "237fb342-b23b-44dd-803f-b63161c3f0cc",
+    "FP32": {
+      "base_logit": 3.657118320465088,
+      "box_energy": 0.041971776127256354,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06248007015306122
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3731863498687744,
+      "box_energy": 0.10507685825484987,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06248007015306122
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.09675122725546259,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06248007015306122
+    }
+  },
+  {
+    "patientId": "23997b8b-5726-4b2d-bd45-b15fc1c4c2af",
+    "FP32": {
+      "base_logit": -0.22740280628204346,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.042091836734693876
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.9460690021514893,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.042091836734693876
+    },
+    "QAT": {
+      "base_logit": -2.2418100833892822,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.042091836734693876
+    }
+  },
+  {
+    "patientId": "239f7e39-e679-4892-9c87-04d1e4fd240f",
+    "FP32": {
+      "base_logit": -2.013528823852539,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025948660714285716
+    },
+    "PTQ-perchannel": {
+      "base_logit": -0.17298391461372375,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025948660714285716
+    },
+    "QAT": {
+      "base_logit": 0.9607757329940796,
+      "box_energy": 0.022211083292262148,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025948660714285716
+    }
+  },
+  {
+    "patientId": "23b10103-d1f2-4180-896a-efde9c4ad10a",
+    "FP32": {
+      "base_logit": 0.7312058806419373,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.021524234693877552
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.3785288333892822,
+      "box_energy": 0.018778850573506794,
+      "pointing_hit": false,
+      "box_area_fraction": 0.021524234693877552
+    },
+    "QAT": {
+      "base_logit": 2.7450735569000244,
+      "box_energy": 0.013219233621150005,
+      "pointing_hit": false,
+      "box_area_fraction": 0.021524234693877552
+    }
+  },
+  {
+    "patientId": "254d15d9-dfc5-42a2-b2d6-f208527d6396",
+    "FP32": {
+      "base_logit": 3.717768430709839,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01171875
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.200202465057373,
+      "box_energy": 0.02069325405684144,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01171875
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.009459091388046216,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01171875
+    }
+  },
+  {
+    "patientId": "2554df23-d5d3-4ffc-86c7-952a535998fc",
+    "FP32": {
+      "base_logit": 3.728658437728882,
+      "box_energy": 0.1989517530051475,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12360491071428571
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.20196132688429821,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12360491071428571
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12360491071428571
+    }
+  },
+  {
+    "patientId": "25d34f4c-7ebe-4fb7-a609-f0d98f5b06c5",
+    "FP32": {
+      "base_logit": 4.33730411529541,
+      "box_energy": 0.02967053504767998,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01992984693877551
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.037187782304745856,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01992984693877551
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 0.005671102560595852,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01992984693877551
+    }
+  },
+  {
+    "patientId": "2635357b-8865-4551-9ed8-3f90b996c982",
+    "FP32": {
+      "base_logit": 4.694677352905273,
+      "box_energy": 0.0362585459107139,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03960060586734694
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.286694288253784,
+      "box_energy": 0.034130312451841865,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03960060586734694
+    },
+    "QAT": {
+      "base_logit": 4.666625022888184,
+      "box_energy": 0.03392327274136102,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03960060586734694
+    }
+  },
+  {
+    "patientId": "27ee75df-d2e3-40c0-994f-3efd14e6dafb",
+    "FP32": {
+      "base_logit": 3.4516360759735107,
+      "box_energy": 0.04579467242842113,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2513950892857143
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.15688104771098021,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2513950892857143
+    },
+    "QAT": {
+      "base_logit": 3.934605360031128,
+      "box_energy": 0.0844851394497967,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2513950892857143
+    }
+  },
+  {
+    "patientId": "28dfbd38-b24a-4cfb-a355-34c226dd2aa2",
+    "FP32": {
+      "base_logit": 4.189006328582764,
+      "box_energy": 0.0826708514906638,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07374043367346939
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.194859981536865,
+      "box_energy": 0.05116830254066831,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07374043367346939
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": 0.3085938691441158,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07374043367346939
+    }
+  },
+  {
+    "patientId": "28fd01f3-ea55-450e-934c-df01b11cfbc9",
+    "FP32": {
+      "base_logit": 3.71697998046875,
+      "box_energy": 0.09350592210787835,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11826371173469388
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": 0.41762509666541825,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11826371173469388
+    },
+    "QAT": {
+      "base_logit": 4.071858882904053,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11826371173469388
+    }
+  },
+  {
+    "patientId": "2bb1db95-73ad-46b0-8567-8a03d9a83def",
+    "FP32": {
+      "base_logit": 3.8257007598876953,
+      "box_energy": 0.1011383637974842,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03786670918367347
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.497581958770752,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03786670918367347
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03786670918367347
+    }
+  },
+  {
+    "patientId": "2cfbc16c-f1e4-4ed2-b9eb-4d0c40b90800",
+    "FP32": {
+      "base_logit": 3.260230779647827,
+      "box_energy": 0.022092423302619034,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025390625
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.0272185802459717,
+      "box_energy": 0.0075756626927807125,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025390625
+    },
+    "QAT": {
+      "base_logit": 3.4313418865203857,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025390625
+    }
+  },
+  {
+    "patientId": "2d32deab-9bd2-465a-8e7f-9b14452fb055",
+    "FP32": {
+      "base_logit": 3.5657613277435303,
+      "box_energy": 0.027837992801628034,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06905691964285714
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 0.0808824760434043,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06905691964285714
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.08139486190132936,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06905691964285714
+    }
+  },
+  {
+    "patientId": "2e4b20f7-69c4-4680-9c8b-6984c195b1cf",
+    "FP32": {
+      "base_logit": 3.088689088821411,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06365593112244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.200202465057373,
+      "box_energy": 0.024325179628925536,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06365593112244898
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": 0.0467959293673007,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06365593112244898
+    }
+  },
+  {
+    "patientId": "2e853bc6-714b-4092-b570-ec70dcc13911",
+    "FP32": {
+      "base_logit": 3.9928882122039795,
+      "box_energy": 0.3053807810552315,
+      "pointing_hit": true,
+      "box_area_fraction": 0.21799266581632654
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.26705611968248805,
+      "pointing_hit": false,
+      "box_area_fraction": 0.21799266581632654
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.34241121991641565,
+      "pointing_hit": false,
+      "box_area_fraction": 0.21799266581632654
+    }
+  },
+  {
+    "patientId": "2f42fe81-bd2a-4b14-966b-589873d13663",
+    "FP32": {
+      "base_logit": 4.144946575164795,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.008769132653061224
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.012238105490201772,
+      "pointing_hit": false,
+      "box_area_fraction": 0.008769132653061224
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.004109173472559673,
+      "pointing_hit": false,
+      "box_area_fraction": 0.008769132653061224
+    }
+  },
+  {
+    "patientId": "3041969c-8db3-448c-98fd-10ff11dd59d4",
+    "FP32": {
+      "base_logit": 3.2683260440826416,
+      "box_energy": 0.0001790658875765226,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013153698979591837
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3731863498687744,
+      "box_energy": 0.002980035137773049,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013153698979591837
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013153698979591837
+    }
+  },
+  {
+    "patientId": "31e4e2fe-9d21-4cf9-ba57-3174ebc32a43",
+    "FP32": {
+      "base_logit": 3.5015029907226562,
+      "box_energy": 0.12480127369979445,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11256377551020408
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 0.3125,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11256377551020408
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.009943266943821933,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11256377551020408
+    }
+  },
+  {
+    "patientId": "327684d0-5fb9-405d-826f-5c8954cea401",
+    "FP32": {
+      "base_logit": 4.015597343444824,
+      "box_energy": 0.04687673907764871,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07342155612244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.108367919921875,
+      "box_energy": 0.08911049979174522,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07342155612244898
+    },
+    "QAT": {
+      "base_logit": 4.8038787841796875,
+      "box_energy": 0.07804224540948813,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07342155612244898
+    }
+  },
+  {
+    "patientId": "32a9a619-a589-47b7-8eeb-7f341cd4e0d4",
+    "FP32": {
+      "base_logit": 4.043231010437012,
+      "box_energy": 0.004247047035771046,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11507493622448979
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.194859981536865,
+      "box_energy": 0.17640331101897008,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11507493622448979
+    },
+    "QAT": {
+      "base_logit": 4.8038787841796875,
+      "box_energy": 0.12289365946356202,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11507493622448979
+    }
+  },
+  {
+    "patientId": "32fbc636-5413-419b-8539-6e6a7cca9f4b",
+    "FP32": {
+      "base_logit": 4.112396240234375,
+      "box_energy": 0.05139089693362715,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09229512117346939
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.454335689544678,
+      "box_energy": 0.005572791759486377,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09229512117346939
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.026843629222070044,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09229512117346939
+    }
+  },
+  {
+    "patientId": "33d21874-f7b1-413c-8013-0b4a98d12fb9",
+    "FP32": {
+      "base_logit": 3.586378335952759,
+      "box_energy": 0.3869578644891535,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1419403698979592
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.10735932882948515,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1419403698979592
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.08878278060085162,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1419403698979592
+    }
+  },
+  {
+    "patientId": "34b275e2-88a3-44a1-a8ad-16d8d79b1999",
+    "FP32": {
+      "base_logit": 2.083228826522827,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09458705357142858
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.113710403442383,
+      "box_energy": 0.16353765812346632,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09458705357142858
+    },
+    "QAT": {
+      "base_logit": 2.058805227279663,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09458705357142858
+    }
+  },
+  {
+    "patientId": "34e283d8-3c14-4d47-8882-fb53ec242f87",
+    "FP32": {
+      "base_logit": 4.23396110534668,
+      "box_energy": 0.24021500044479788,
+      "pointing_hit": false,
+      "box_area_fraction": 0.22464923469387754
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": 0.04191616272268042,
+      "pointing_hit": false,
+      "box_area_fraction": 0.22464923469387754
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.31409657274046965,
+      "pointing_hit": false,
+      "box_area_fraction": 0.22464923469387754
+    }
+  },
+  {
+    "patientId": "3502cf28-bcc2-4cf4-84bc-749ccc2dd222",
+    "FP32": {
+      "base_logit": 2.940241575241089,
+      "box_energy": 0.2427294047811741,
+      "pointing_hit": false,
+      "box_area_fraction": 0.36178651147959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.773085117340088,
+      "box_energy": 0.5853365747469012,
+      "pointing_hit": true,
+      "box_area_fraction": 0.36178651147959184
+    },
+    "QAT": {
+      "base_logit": 1.8300490379333496,
+      "box_energy": 0.14129707919607487,
+      "pointing_hit": false,
+      "box_area_fraction": 0.36178651147959184
+    }
+  },
+  {
+    "patientId": "3574c226-b39c-48d4-ab38-362c4e52ee82",
+    "FP32": {
+      "base_logit": 4.071892261505127,
+      "box_energy": 0.09629955198309811,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19228316326530612
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.04468912168940021,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19228316326530612
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.20893734361161667,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19228316326530612
+    }
+  },
+  {
+    "patientId": "36fb7333-2dbf-4be3-a424-6739b2090dee",
+    "FP32": {
+      "base_logit": 4.778677463531494,
+      "box_energy": 0.1249272094311003,
+      "pointing_hit": true,
+      "box_area_fraction": 0.1112484056122449
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.12049509457155955,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1112484056122449
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.1443975477439605,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1112484056122449
+    }
+  },
+  {
+    "patientId": "37541ec6-57df-4f39-8318-e18663fafd0d",
+    "FP32": {
+      "base_logit": 3.8154704570770264,
+      "box_energy": 0.23152447797190615,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18307557397959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.108367919921875,
+      "box_energy": 0.12003076911162196,
+      "pointing_hit": true,
+      "box_area_fraction": 0.18307557397959184
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.19966625686289938,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18307557397959184
+    }
+  },
+  {
+    "patientId": "37f025d9-05c0-4e27-9a75-2e6a2085fa30",
+    "FP32": {
+      "base_logit": 1.0146455764770508,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0243343431122449
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.2108874320983887,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0243343431122449
+    },
+    "QAT": {
+      "base_logit": -0.549014687538147,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0243343431122449
+    }
+  },
+  {
+    "patientId": "382db3e8-f756-48c5-8def-e0630634a680",
+    "FP32": {
+      "base_logit": 1.9616081714630127,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03264508928571429
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.156956434249878,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03264508928571429
+    },
+    "QAT": {
+      "base_logit": 4.117610454559326,
+      "box_energy": 0.009477583590661493,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03264508928571429
+    }
+  },
+  {
+    "patientId": "3838db1d-2236-4c84-b6bc-2c81606dd34d",
+    "FP32": {
+      "base_logit": 3.331413984298706,
+      "box_energy": 0.1510448487339726,
+      "pointing_hit": true,
+      "box_area_fraction": 0.13530373086734693
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.113710403442383,
+      "box_energy": 0.17699146757849293,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13530373086734693
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.2459642392704747,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13530373086734693
+    }
+  },
+  {
+    "patientId": "38929efc-a8ad-42b5-9fff-8ba881a7873e",
+    "FP32": {
+      "base_logit": 3.449382781982422,
+      "box_energy": 0.3357529115565985,
+      "pointing_hit": false,
+      "box_area_fraction": 0.21910873724489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.22848815711087297,
+      "pointing_hit": true,
+      "box_area_fraction": 0.21910873724489796
+    },
+    "QAT": {
+      "base_logit": 4.758127212524414,
+      "box_energy": 0.2077133385517733,
+      "pointing_hit": false,
+      "box_area_fraction": 0.21910873724489796
+    }
+  },
+  {
+    "patientId": "38c31493-fc1c-49e2-8e16-88abd447dcfe",
+    "FP32": {
+      "base_logit": -1.286919116973877,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05181760204081633
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.17298391461372375,
+      "box_energy": 0.005602497816689186,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05181760204081633
+    },
+    "QAT": {
+      "base_logit": -1.098029375076294,
+      "box_energy": 0.005309378575379918,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05181760204081633
+    }
+  },
+  {
+    "patientId": "38e001a1-f518-4dc3-bdf7-b568ba90f512",
+    "FP32": {
+      "base_logit": 4.1252360343933105,
+      "box_energy": 0.002143692577293696,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04496173469387755
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.0029705943107412145,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04496173469387755
+    },
+    "QAT": {
+      "base_logit": 2.7908246517181396,
+      "box_energy": 0.032619138780687264,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04496173469387755
+    }
+  },
+  {
+    "patientId": "393e9541-7b37-47cb-a706-a3e518f440af",
+    "FP32": {
+      "base_logit": -0.9128356575965881,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.049326371173469385
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.2594758868217468,
+      "box_energy": 0.002646581414539416,
+      "pointing_hit": false,
+      "box_area_fraction": 0.049326371173469385
+    },
+    "QAT": {
+      "base_logit": 1.3267855644226074,
+      "box_energy": 0.046662299826157105,
+      "pointing_hit": false,
+      "box_area_fraction": 0.049326371173469385
+    }
+  },
+  {
+    "patientId": "39919c47-0f93-417f-96fb-1aa8a6d6e7ab",
+    "FP32": {
+      "base_logit": 4.58107852935791,
+      "box_energy": 0.1749653467303485,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19706632653061223
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.238105773925781,
+      "box_energy": 0.19644011256398602,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19706632653061223
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.1598410721749313,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19706632653061223
+    }
+  },
+  {
+    "patientId": "3a5c1a62-279d-4c69-b3e5-394e34518b73",
+    "FP32": {
+      "base_logit": 3.988189935684204,
+      "box_energy": 0.22286772850934802,
+      "pointing_hit": false,
+      "box_area_fraction": 0.36680883290816324
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.243448495864868,
+      "box_energy": 0.3046949165649259,
+      "pointing_hit": true,
+      "box_area_fraction": 0.36680883290816324
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.18837755853053562,
+      "pointing_hit": false,
+      "box_area_fraction": 0.36680883290816324
+    }
+  },
+  {
+    "patientId": "3bb0913d-db75-4c66-81bd-fdd9143eef15",
+    "FP32": {
+      "base_logit": 3.8190479278564453,
+      "box_energy": 0.1696506017016143,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1632453762755102
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.16021996490561094,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1632453762755102
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.23663794566049226,
+      "pointing_hit": true,
+      "box_area_fraction": 0.1632453762755102
+    }
+  },
+  {
+    "patientId": "3c77978d-d287-470c-9bef-b47836b7fa55",
+    "FP32": {
+      "base_logit": 4.171758651733398,
+      "box_energy": 0.30879265069701434,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1802654655612245
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1802654655612245
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.227026872980007,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1802654655612245
+    }
+  },
+  {
+    "patientId": "3d7fb4b4-5e62-4591-aa4d-cbbc1ca3ffb7",
+    "FP32": {
+      "base_logit": -3.318021535873413,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19060905612244897
+    },
+    "PTQ-perchannel": {
+      "base_logit": -1.2541333436965942,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19060905612244897
+    },
+    "QAT": {
+      "base_logit": -0.4575122594833374,
+      "box_energy": 0.20344770665447937,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19060905612244897
+    }
+  },
+  {
+    "patientId": "3d824fdb-8d06-4e9b-84dd-67f121be3874",
+    "FP32": {
+      "base_logit": 3.3732597827911377,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030253507653061226
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030253507653061226
+    },
+    "QAT": {
+      "base_logit": 4.071858882904053,
+      "box_energy": 0.08978058623238566,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030253507653061226
+    }
+  },
+  {
+    "patientId": "3db7e979-5f97-4985-bf0c-cdea7951e246",
+    "FP32": {
+      "base_logit": 4.194687843322754,
+      "box_energy": 0.10293871025408304,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20454001913265307
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.0538510138089517,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20454001913265307
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.15013500320794035,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20454001913265307
+    }
+  },
+  {
+    "patientId": "3ddd8bc8-e9a2-42f2-b6fc-ef95c5a11d5c",
+    "FP32": {
+      "base_logit": 4.029032230377197,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04603794642857143
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04603794642857143
+    },
+    "QAT": {
+      "base_logit": 4.0261077880859375,
+      "box_energy": 0.03626010825946415,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04603794642857143
+    }
+  },
+  {
+    "patientId": "3ee66e0c-e360-4e76-ba81-b65f8600ae32",
+    "FP32": {
+      "base_logit": 4.082205772399902,
+      "box_energy": 0.16117239055442076,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13560267857142858
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13560267857142858
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.10747868534279403,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13560267857142858
+    }
+  },
+  {
+    "patientId": "3ef0d810-9e16-45af-a3f9-8d9bb371c308",
+    "FP32": {
+      "base_logit": 3.9461121559143066,
+      "box_energy": 0.13614787094214864,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04400510204081633
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.01171875538386405,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04400510204081633
+    },
+    "QAT": {
+      "base_logit": 3.9803566932678223,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04400510204081633
+    }
+  },
+  {
+    "patientId": "3f2c6378-2869-4f4f-86a8-c83cc15d8580",
+    "FP32": {
+      "base_logit": 0.5473560690879822,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030133928571428572
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.691935658454895,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030133928571428572
+    },
+    "QAT": {
+      "base_logit": 1.967302680015564,
+      "box_energy": 0.0011605932403283645,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030133928571428572
+    }
+  },
+  {
+    "patientId": "414e4ca5-583d-4518-9e9a-de70d68dc8af",
+    "FP32": {
+      "base_logit": 4.328112602233887,
+      "box_energy": 0.10985464445907425,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0810546875
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.76774263381958,
+      "box_energy": 0.12389786982703534,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0810546875
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.15345575048981244,
+      "pointing_hit": true,
+      "box_area_fraction": 0.0810546875
+    }
+  },
+  {
+    "patientId": "41e4abf6-897e-464d-9cec-ed3c51d8809e",
+    "FP32": {
+      "base_logit": 3.8546669483184814,
+      "box_energy": 0.05481748047755395,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06606744260204081
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.08939438159063853,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06606744260204081
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.05343448162923369,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06606744260204081
+    }
+  },
+  {
+    "patientId": "426a8a7e-a02a-43fe-aee1-b052cbf0ed57",
+    "FP32": {
+      "base_logit": 3.370776414871216,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04017857142857143
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.1942822064705503,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04017857142857143
+    },
+    "QAT": {
+      "base_logit": 3.614346742630005,
+      "box_energy": 0.007019438326415742,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04017857142857143
+    }
+  },
+  {
+    "patientId": "42c5154e-192b-4b06-baab-ebecff1d2eed",
+    "FP32": {
+      "base_logit": 4.069212913513184,
+      "box_energy": 0.051526373408000155,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17432637117346939
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.18889929491845275,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17432637117346939
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.25632139264658627,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17432637117346939
+    }
+  },
+  {
+    "patientId": "44a23bfa-5c34-4919-9b41-a31f1ff4fcf8",
+    "FP32": {
+      "base_logit": 4.026632308959961,
+      "box_energy": 0.43128336547282625,
+      "pointing_hit": true,
+      "box_area_fraction": 0.15888073979591838
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.22436439946887402,
+      "pointing_hit": true,
+      "box_area_fraction": 0.15888073979591838
+    },
+    "QAT": {
+      "base_logit": 3.2025856971740723,
+      "box_energy": 0.07142859136938098,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15888073979591838
+    }
+  },
+  {
+    "patientId": "45128bfb-0967-46b2-a4b8-23ba3f4f247b",
+    "FP32": {
+      "base_logit": -1.3108209371566772,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025809151785714284
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.4757057726383209,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025809151785714284
+    },
+    "QAT": {
+      "base_logit": 0.7320196032524109,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025809151785714284
+    }
+  },
+  {
+    "patientId": "46e6b4be-e2aa-4b5a-8917-9c0846ac0430",
+    "FP32": {
+      "base_logit": 3.3853914737701416,
+      "box_energy": 0.014483716550571102,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1358219068877551
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.151614189147949,
+      "box_energy": 0.17925534824818934,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1358219068877551
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.3333333333333333,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1358219068877551
+    }
+  },
+  {
+    "patientId": "4736f2b8-2834-467c-a8a4-49fbd25a18af",
+    "FP32": {
+      "base_logit": 3.931504487991333,
+      "box_energy": 0.347479118123228,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1904296875
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.19323009167135044,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1904296875
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.12550399076316077,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1904296875
+    }
+  },
+  {
+    "patientId": "474c28ea-3798-48df-b93c-c90472423623",
+    "FP32": {
+      "base_logit": -0.1940900981426239,
+      "box_energy": 0.0022996946810649186,
+      "pointing_hit": false,
+      "box_area_fraction": 0.059072066326530615
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.09063097323372477,
+      "pointing_hit": false,
+      "box_area_fraction": 0.059072066326530615
+    },
+    "QAT": {
+      "base_logit": 3.614346742630005,
+      "box_energy": 0.08195419448853383,
+      "pointing_hit": false,
+      "box_area_fraction": 0.059072066326530615
+    }
+  },
+  {
+    "patientId": "47ba820c-c63e-4efa-90af-7b88e6741151",
+    "FP32": {
+      "base_logit": 3.8131368160247803,
+      "box_energy": 0.021976898627489784,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2128308354591837
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 0.014354026471426992,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2128308354591837
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2128308354591837
+    }
+  },
+  {
+    "patientId": "47bb2ad1-6ee1-4bd2-858e-ade3df967177",
+    "FP32": {
+      "base_logit": 4.529544830322266,
+      "box_energy": 0.12353177589377942,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03599330357142857
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.7570576667785645,
+      "box_energy": 0.04897706135810974,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03599330357142857
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.022463704534501375,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03599330357142857
+    }
+  },
+  {
+    "patientId": "491ff1d8-9dc1-4855-96b0-874870c611e0",
+    "FP32": {
+      "base_logit": 3.9265763759613037,
+      "box_energy": 0.4303045908339632,
+      "pointing_hit": true,
+      "box_area_fraction": 0.2002551020408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.2273314211223518,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2002551020408163
+    },
+    "QAT": {
+      "base_logit": 4.071858882904053,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2002551020408163
+    }
+  },
+  {
+    "patientId": "49f0fa25-89cd-41a7-9c70-4d7d8d9be572",
+    "FP32": {
+      "base_logit": 1.3653185367584229,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08083545918367346
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.7298390865325928,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08083545918367346
+    },
+    "QAT": {
+      "base_logit": 3.660098075866699,
+      "box_energy": 0.04444280543631618,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08083545918367346
+    }
+  },
+  {
+    "patientId": "4bfc4e8c-ee7b-4997-bcdd-e0734cba30b9",
+    "FP32": {
+      "base_logit": 3.583361864089966,
+      "box_energy": 0.020472141655939875,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2051379145408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.238105773925781,
+      "box_energy": 0.16274192608020632,
+      "pointing_hit": true,
+      "box_area_fraction": 0.2051379145408163
+    },
+    "QAT": {
+      "base_logit": 4.758127212524414,
+      "box_energy": 0.1869650065761498,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2051379145408163
+    }
+  },
+  {
+    "patientId": "4cb68d48-e377-4079-a094-2b863723204f",
+    "FP32": {
+      "base_logit": 4.1217546463012695,
+      "box_energy": 0.19542559370468743,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1853077168367347
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.33514611036517905,
+      "pointing_hit": true,
+      "box_area_fraction": 0.1853077168367347
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.07890572658753504,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1853077168367347
+    }
+  },
+  {
+    "patientId": "4cbb68e5-1ca0-4a2a-b3d2-022110364d7c",
+    "FP32": {
+      "base_logit": 3.8514204025268555,
+      "box_energy": 0.21465762327089793,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2780213647959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.3678436279296875,
+      "box_energy": 0.2623043662326794,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2780213647959184
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 3.0793393196953027e-07,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2780213647959184
+    }
+  },
+  {
+    "patientId": "4db53f6a-d873-4ef7-b321-f505473504e6",
+    "FP32": {
+      "base_logit": 3.819444417953491,
+      "box_energy": 0.14091812613513693,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16751036352040816
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.286694288253784,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16751036352040816
+    },
+    "QAT": {
+      "base_logit": 3.934605360031128,
+      "box_energy": 0.6346150955331288,
+      "pointing_hit": true,
+      "box_area_fraction": 0.16751036352040816
+    }
+  },
+  {
+    "patientId": "4f146c9c-d0f0-41ae-b9df-e0f7a7c75328",
+    "FP32": {
+      "base_logit": 3.4192686080932617,
+      "box_energy": 0.1151560931723708,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11766581632653061
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9353840351104736,
+      "box_energy": 0.10439550413081351,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11766581632653061
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.20362030430691147,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11766581632653061
+    }
+  },
+  {
+    "patientId": "4f34c638-80de-4e77-92c7-87ccd0453b32",
+    "FP32": {
+      "base_logit": 4.221029758453369,
+      "box_energy": 0.3538409203169707,
+      "pointing_hit": false,
+      "box_area_fraction": 0.28603316326530615
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.194859981536865,
+      "box_energy": 0.26001246568610153,
+      "pointing_hit": false,
+      "box_area_fraction": 0.28603316326530615
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.23098456937716988,
+      "pointing_hit": false,
+      "box_area_fraction": 0.28603316326530615
+    }
+  },
+  {
+    "patientId": "515ab870-a80e-47f1-bd51-05a6fc02cba0",
+    "FP32": {
+      "base_logit": 3.4783248901367188,
+      "box_energy": 0.049150374407756985,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17970742984693877
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3731863498687744,
+      "box_energy": 0.2103535390780064,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17970742984693877
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.15754426180952785,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17970742984693877
+    }
+  },
+  {
+    "patientId": "52188e35-d9e9-47de-a3c9-71a22f5de52c",
+    "FP32": {
+      "base_logit": 3.971323251724243,
+      "box_energy": 0.3227004315124814,
+      "pointing_hit": true,
+      "box_area_fraction": 0.23026945153061223
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.3389595043391398,
+      "pointing_hit": true,
+      "box_area_fraction": 0.23026945153061223
+    },
+    "QAT": {
+      "base_logit": 4.8038787841796875,
+      "box_energy": 0.2461665704574579,
+      "pointing_hit": false,
+      "box_area_fraction": 0.23026945153061223
+    }
+  },
+  {
+    "patientId": "5337cc53-2e5d-4583-8173-c130cbe8fc74",
+    "FP32": {
+      "base_logit": 3.275304079055786,
+      "box_energy": 0.02732754674301884,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07653061224489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.816331148147583,
+      "box_energy": 0.10165987789685164,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07653061224489796
+    },
+    "QAT": {
+      "base_logit": 3.8431029319763184,
+      "box_energy": 0.14430993455061283,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07653061224489796
+    }
+  },
+  {
+    "patientId": "545a0775-e301-4093-860f-dd10ff6dde3e",
+    "FP32": {
+      "base_logit": 4.07794189453125,
+      "box_energy": 0.22776709862708566,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12109375
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.07247738966925713,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12109375
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.12132353068968933,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12109375
+    }
+  },
+  {
+    "patientId": "55d5fe58-1dd5-454e-8628-92ef7f2993dc",
+    "FP32": {
+      "base_logit": 4.259084701538086,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06527024872448979
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.584073543548584,
+      "box_energy": 0.0558672709191608,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06527024872448979
+    },
+    "QAT": {
+      "base_logit": 4.758127212524414,
+      "box_energy": 0.1150818049721256,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06527024872448979
+    }
+  },
+  {
+    "patientId": "56b5e2ac-86d7-439e-b061-2ce718710d76",
+    "FP32": {
+      "base_logit": 4.519322872161865,
+      "box_energy": 0.11523654964929572,
+      "pointing_hit": true,
+      "box_area_fraction": 0.043048469387755105
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.3245978355407715,
+      "box_energy": 0.03843254395825405,
+      "pointing_hit": false,
+      "box_area_fraction": 0.043048469387755105
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.008095978556088797,
+      "pointing_hit": false,
+      "box_area_fraction": 0.043048469387755105
+    }
+  },
+  {
+    "patientId": "56b6e64a-0697-4768-a23c-11e2b2cbdea3",
+    "FP32": {
+      "base_logit": 3.915268898010254,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0166812818877551
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 0.036867950122820674,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0166812818877551
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.022085035891515125,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0166812818877551
+    }
+  },
+  {
+    "patientId": "573957bf-09b6-40d0-aca6-389696465e7b",
+    "FP32": {
+      "base_logit": 3.885108709335327,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07565369897959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.108367919921875,
+      "box_energy": 0.13013063585460727,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07565369897959184
+    },
+    "QAT": {
+      "base_logit": 4.666625022888184,
+      "box_energy": 0.05790127359330737,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07565369897959184
+    }
+  },
+  {
+    "patientId": "57906d1b-d8dc-473e-8be1-c0e11e217054",
+    "FP32": {
+      "base_logit": 0.8032711148262024,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03419961734693878
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.9839725494384766,
+      "box_energy": 0.024460006715084713,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03419961734693878
+    },
+    "QAT": {
+      "base_logit": 3.0653321743011475,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03419961734693878
+    }
+  },
+  {
+    "patientId": "57ddcf7d-96d4-4529-a2f9-9d3c9d25ca89",
+    "FP32": {
+      "base_logit": 3.8489644527435303,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.011738679846938776
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.011738679846938776
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.03005116519772608,
+      "pointing_hit": false,
+      "box_area_fraction": 0.011738679846938776
+    }
+  },
+  {
+    "patientId": "584dfe20-9b9c-476f-80a5-90204394360e",
+    "FP32": {
+      "base_logit": 3.8896212577819824,
+      "box_energy": 0.07155332085940512,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08143335459183673
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08143335459183673
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.06967866548178636,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08143335459183673
+    }
+  },
+  {
+    "patientId": "591142fb-40d8-4c86-81e3-f6437d671c37",
+    "FP32": {
+      "base_logit": 4.248296737670898,
+      "box_energy": 0.014738085852621296,
+      "pointing_hit": false,
+      "box_area_fraction": 0.011957908163265306
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3299403190612793,
+      "box_energy": 0.05065524415401955,
+      "pointing_hit": false,
+      "box_area_fraction": 0.011957908163265306
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.0038730530777115356,
+      "pointing_hit": false,
+      "box_area_fraction": 0.011957908163265306
+    }
+  },
+  {
+    "patientId": "5e3d34c0-03f0-4c4e-86b3-ecffbc624f87",
+    "FP32": {
+      "base_logit": 4.13755464553833,
+      "box_energy": 0.016471915296822598,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0166812818877551
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.0002793361435201383,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0166812818877551
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.04353680602239191,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0166812818877551
+    }
+  },
+  {
+    "patientId": "5e875cfe-01a5-4433-a953-f460c315838a",
+    "FP32": {
+      "base_logit": 1.1827704906463623,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.039381377551020405
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.08649195730686188,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.039381377551020405
+    },
+    "QAT": {
+      "base_logit": 0.41176101565361023,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.039381377551020405
+    }
+  },
+  {
+    "patientId": "5f1863c0-7804-419a-878d-b9719f354b22",
+    "FP32": {
+      "base_logit": 4.229239463806152,
+      "box_energy": 0.03343530334435828,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01482780612244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.013518716921349028,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01482780612244898
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.01482780612244898
+    }
+  },
+  {
+    "patientId": "5f40e828-88a4-4f07-8286-b5446f4d4790",
+    "FP32": {
+      "base_logit": 3.8146777153015137,
+      "box_energy": 0.16811663384883946,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11092952806122448
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.4947309486733608,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11092952806122448
+    },
+    "QAT": {
+      "base_logit": 4.666625022888184,
+      "box_energy": 0.034532582179696306,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11092952806122448
+    }
+  },
+  {
+    "patientId": "5f52ae89-20ba-4536-8313-4395f5742f49",
+    "FP32": {
+      "base_logit": 4.225771903991699,
+      "box_energy": 0.011281427028417406,
+      "pointing_hit": false,
+      "box_area_fraction": 0.061403858418367346
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.4956895986321464,
+      "pointing_hit": false,
+      "box_area_fraction": 0.061403858418367346
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.05238922495508281,
+      "pointing_hit": false,
+      "box_area_fraction": 0.061403858418367346
+    }
+  },
+  {
+    "patientId": "60670c26-f00c-4139-973e-280d02a2d74d",
+    "FP32": {
+      "base_logit": 4.051942825317383,
+      "box_energy": 0.08824600723556637,
+      "pointing_hit": true,
+      "box_area_fraction": 0.03970025510204082
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.200202465057373,
+      "box_energy": 0.018824075342437095,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03970025510204082
+    },
+    "QAT": {
+      "base_logit": 3.5228443145751953,
+      "box_energy": 0.006450688588979128,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03970025510204082
+    }
+  },
+  {
+    "patientId": "60930f08-9007-42ae-8c36-68442442c6b0",
+    "FP32": {
+      "base_logit": 3.99984073638916,
+      "box_energy": 0.0003219717138214932,
+      "pointing_hit": false,
+      "box_area_fraction": 0.026426977040816327
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.026426977040816327
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.015200645130290392,
+      "pointing_hit": false,
+      "box_area_fraction": 0.026426977040816327
+    }
+  },
+  {
+    "patientId": "60c3a86e-4268-45f6-ae8c-003a5833287d",
+    "FP32": {
+      "base_logit": 3.814534902572632,
+      "box_energy": 0.051420711336966116,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030313297193877552
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.151614189147949,
+      "box_energy": 0.030543591205381037,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030313297193877552
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": 0.02816977743609766,
+      "pointing_hit": false,
+      "box_area_fraction": 0.030313297193877552
+    }
+  },
+  {
+    "patientId": "628a64f3-01e6-48ae-9430-57e5a4f7b188",
+    "FP32": {
+      "base_logit": 3.6171836853027344,
+      "box_energy": 0.007174537637977414,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06905691964285714
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.5833332950480075,
+      "pointing_hit": true,
+      "box_area_fraction": 0.06905691964285714
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.05342680903536303,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06905691964285714
+    }
+  },
+  {
+    "patientId": "6520137b-c98c-42be-9689-dbce52e1df6b",
+    "FP32": {
+      "base_logit": 3.4354310035705566,
+      "box_energy": 0.3235309526607456,
+      "pointing_hit": true,
+      "box_area_fraction": 0.12946428571428573
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3731863498687744,
+      "box_energy": 0.09007419220252227,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12946428571428573
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.19308542999899317,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12946428571428573
+    }
+  },
+  {
+    "patientId": "664cb381-ccdf-4c19-8a86-a664d402221c",
+    "FP32": {
+      "base_logit": 4.761462688446045,
+      "box_energy": 8.931820139217102e-05,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013452646683673469
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.286694288253784,
+      "box_energy": 0.0038422089747229215,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013452646683673469
+    },
+    "QAT": {
+      "base_logit": 4.254863739013672,
+      "box_energy": 0.009030933343183624,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013452646683673469
+    }
+  },
+  {
+    "patientId": "666dc889-847f-491f-ad5e-300f859dd70a",
+    "FP32": {
+      "base_logit": 3.402890920639038,
+      "box_energy": 0.10849648318679184,
+      "pointing_hit": true,
+      "box_area_fraction": 0.16978236607142858
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.3261286185843892,
+      "pointing_hit": true,
+      "box_area_fraction": 0.16978236607142858
+    },
+    "QAT": {
+      "base_logit": 4.254863739013672,
+      "box_energy": 0.16844873696611867,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16978236607142858
+    }
+  },
+  {
+    "patientId": "6672d139-1fd5-42d4-9c2c-55b25002e6ed",
+    "FP32": {
+      "base_logit": 3.65053391456604,
+      "box_energy": 0.12089043064780032,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1646404655612245
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.10220873823564633,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1646404655612245
+    },
+    "QAT": {
+      "base_logit": 4.071858882904053,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1646404655612245
+    }
+  },
+  {
+    "patientId": "66bcb6f8-946f-4f66-8d18-06f17b01d3cd",
+    "FP32": {
+      "base_logit": 2.4926111698150635,
+      "box_energy": 0.019428381196794842,
+      "pointing_hit": false,
+      "box_area_fraction": 0.016043526785714284
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.638004779815674,
+      "box_energy": 0.007861052061184056,
+      "pointing_hit": false,
+      "box_area_fraction": 0.016043526785714284
+    },
+    "QAT": {
+      "base_logit": 3.5228443145751953,
+      "box_energy": 0.042798915536004366,
+      "pointing_hit": false,
+      "box_area_fraction": 0.016043526785714284
+    }
+  },
+  {
+    "patientId": "6c490407-f039-4eaf-94c8-1bff41b09f6c",
+    "FP32": {
+      "base_logit": -0.0035489723086357117,
+      "box_energy": 0.04690708897939921,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05096061862244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.7784276008605957,
+      "box_energy": 0.03960395641025639,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05096061862244898
+    },
+    "QAT": {
+      "base_logit": 1.1437805891036987,
+      "box_energy": 0.06221269758151153,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05096061862244898
+    }
+  },
+  {
+    "patientId": "6df264b0-ab7f-471c-b371-7c4018fb43a4",
+    "FP32": {
+      "base_logit": 0.9116292595863342,
+      "box_energy": 0.0019022284731784974,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028698979591836735
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.1190528869628906,
+      "box_energy": 0.007080576482305586,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028698979591836735
+    },
+    "QAT": {
+      "base_logit": 1.098029375076294,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028698979591836735
+    }
+  },
+  {
+    "patientId": "6e01cefa-becc-4ad7-b8fb-c8172fc9e7da",
+    "FP32": {
+      "base_logit": 3.8240320682525635,
+      "box_energy": 0.14939041211763526,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09984853316326531
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.049952836968695506,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09984853316326531
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 0.0027721778853653815,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09984853316326531
+    }
+  },
+  {
+    "patientId": "701ee1cc-5bb4-4b0d-b1df-437d8a5fdcb3",
+    "FP32": {
+      "base_logit": 1.0377957820892334,
+      "box_energy": 0.1533968211229013,
+      "pointing_hit": true,
+      "box_area_fraction": 0.09626116071428571
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.292036771774292,
+      "box_energy": 0.09368020603564915,
+      "pointing_hit": true,
+      "box_area_fraction": 0.09626116071428571
+    },
+    "QAT": {
+      "base_logit": 2.9280784130096436,
+      "box_energy": 0.10891647387274302,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09626116071428571
+    }
+  },
+  {
+    "patientId": "72a10e64-2d93-4b61-8b90-8efef7284ced",
+    "FP32": {
+      "base_logit": 3.458498239517212,
+      "box_energy": 0.21688278405848926,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13233418367346939
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.0902775565735036,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13233418367346939
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.12777243486828255,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13233418367346939
+    }
+  },
+  {
+    "patientId": "739bd043-d62e-41ef-bf20-20ed762dca13",
+    "FP32": {
+      "base_logit": 4.012119770050049,
+      "box_energy": 0.11256330076257012,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11031170280612244
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.03613813822592459,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11031170280612244
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.1603102667688598,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11031170280612244
+    }
+  },
+  {
+    "patientId": "747f9c4b-8bba-439f-8e31-d8529cb41850",
+    "FP32": {
+      "base_logit": 3.3106257915496826,
+      "box_energy": 0.08713645601909517,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04017857142857143
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.4650208950042725,
+      "box_energy": 0.16047212479641526,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04017857142857143
+    },
+    "QAT": {
+      "base_logit": 3.8888540267944336,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04017857142857143
+    }
+  },
+  {
+    "patientId": "74ed4f73-33e6-4607-8842-57aec6c318c6",
+    "FP32": {
+      "base_logit": 4.039102554321289,
+      "box_energy": 0.15328709963379206,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19802295918367346
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.151614189147949,
+      "box_energy": 0.22163839469920124,
+      "pointing_hit": true,
+      "box_area_fraction": 0.19802295918367346
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19802295918367346
+    }
+  },
+  {
+    "patientId": "7834a7b0-6064-4f9c-bf5c-a526393af472",
+    "FP32": {
+      "base_logit": 3.5318944454193115,
+      "box_energy": 0.014481846121762714,
+      "pointing_hit": false,
+      "box_area_fraction": 0.044064891581632654
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.044064891581632654
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.02136914142515622,
+      "pointing_hit": false,
+      "box_area_fraction": 0.044064891581632654
+    }
+  },
+  {
+    "patientId": "783cc3b7-1d84-45f8-b42d-96ceb9fc7e43",
+    "FP32": {
+      "base_logit": 4.024449825286865,
+      "box_energy": 0.08926887735067669,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2727200255102041
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 0.17895091214435657,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2727200255102041
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.23786322603648294,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2727200255102041
+    }
+  },
+  {
+    "patientId": "79df0c01-2397-4d31-8318-435a1c80ae47",
+    "FP32": {
+      "base_logit": 3.7316527366638184,
+      "box_energy": 0.013089189466338687,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13444674744897958
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13444674744897958
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.4024393312969772,
+      "pointing_hit": true,
+      "box_area_fraction": 0.13444674744897958
+    }
+  },
+  {
+    "patientId": "7c9248d5-b2bc-4359-9667-108109a2de2e",
+    "FP32": {
+      "base_logit": 3.5049054622650146,
+      "box_energy": 0.0164708582069289,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10584741709183673
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.194859981536865,
+      "box_energy": 0.10002790191486541,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10584741709183673
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10584741709183673
+    }
+  },
+  {
+    "patientId": "7d80378b-b46b-4dbc-a8b5-70982536ea06",
+    "FP32": {
+      "base_logit": 3.71091890335083,
+      "box_energy": 0.24494023589457464,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17721619897959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17721619897959184
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.1322780836272989,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17721619897959184
+    }
+  },
+  {
+    "patientId": "7e7765a1-8baa-4c1b-abdd-34113781994d",
+    "FP32": {
+      "base_logit": 4.121196746826172,
+      "box_energy": 0.07118886036683018,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0380859375
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.055976991375093405,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0380859375
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.02396728265088994,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0380859375
+    }
+  },
+  {
+    "patientId": "7efc355d-92be-4776-8134-7c3daa100a00",
+    "FP32": {
+      "base_logit": 0.7921457886695862,
+      "box_energy": 0.010075228231822601,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029177295918367346
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.6001012325286865,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029177295918367346
+    },
+    "QAT": {
+      "base_logit": 2.1045563220977783,
+      "box_energy": 0.03934425787933838,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029177295918367346
+    }
+  },
+  {
+    "patientId": "7efe1069-9223-445f-a8d5-64b5a35438d2",
+    "FP32": {
+      "base_logit": 3.2901339530944824,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013452646683673469
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9353840351104736,
+      "box_energy": 0.01539545737974247,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013452646683673469
+    },
+    "QAT": {
+      "base_logit": 3.5228443145751953,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.013452646683673469
+    }
+  },
+  {
+    "patientId": "80b493e1-a3a6-47a2-ae68-6a502c081507",
+    "FP32": {
+      "base_logit": 3.767071008682251,
+      "box_energy": 0.06194047910652493,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10626594387755102
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.03992025362393722,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10626594387755102
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.08606323423082582,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10626594387755102
+    }
+  },
+  {
+    "patientId": "84309ddd-319f-4e6d-b312-2bc70537b074",
+    "FP32": {
+      "base_logit": 4.0631842613220215,
+      "box_energy": 0.07037770984025653,
+      "pointing_hit": false,
+      "box_area_fraction": 0.049107142857142856
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.049107142857142856
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.05682868233299495,
+      "pointing_hit": false,
+      "box_area_fraction": 0.049107142857142856
+    }
+  },
+  {
+    "patientId": "849217ad-5cb2-4a87-9796-420b69722b14",
+    "FP32": {
+      "base_logit": 3.9571354389190674,
+      "box_energy": 0.171456020671695,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10630580357142858
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.4705001910009209,
+      "pointing_hit": true,
+      "box_area_fraction": 0.10630580357142858
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.14347054148079944,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10630580357142858
+    }
+  },
+  {
+    "patientId": "85d53fe7-2778-4b82-bf1d-e1d8796be73e",
+    "FP32": {
+      "base_logit": 3.7534680366516113,
+      "box_energy": 0.24384899096745966,
+      "pointing_hit": false,
+      "box_area_fraction": 0.38863201530612246
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.5046547129764573,
+      "pointing_hit": true,
+      "box_area_fraction": 0.38863201530612246
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.41472787345119033,
+      "pointing_hit": false,
+      "box_area_fraction": 0.38863201530612246
+    }
+  },
+  {
+    "patientId": "86f92091-0f8b-400e-9a13-f3d61ad724a5",
+    "FP32": {
+      "base_logit": 3.6752593517303467,
+      "box_energy": 0.32871926679673324,
+      "pointing_hit": false,
+      "box_area_fraction": 0.45180963010204084
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.0272185802459717,
+      "box_energy": 0.39673518000158314,
+      "pointing_hit": true,
+      "box_area_fraction": 0.45180963010204084
+    },
+    "QAT": {
+      "base_logit": 3.614346742630005,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.45180963010204084
+    }
+  },
+  {
+    "patientId": "8715ecee-c904-4336-9809-c4744ae07ea0",
+    "FP32": {
+      "base_logit": 4.883379936218262,
+      "box_energy": 0.2886428881316869,
+      "pointing_hit": false,
+      "box_area_fraction": 0.26175860969387754
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.2813520431518555,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.26175860969387754
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.1390772101005426,
+      "pointing_hit": false,
+      "box_area_fraction": 0.26175860969387754
+    }
+  },
+  {
+    "patientId": "8759fcb4-1a14-4724-959d-235060495181",
+    "FP32": {
+      "base_logit": 3.5803911685943604,
+      "box_energy": 0.07889171529384822,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09121890943877552
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": 0.014027760686351155,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09121890943877552
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": 0.07659725331998755,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09121890943877552
+    }
+  },
+  {
+    "patientId": "8804e7cf-a2d8-496b-92c6-140438823b07",
+    "FP32": {
+      "base_logit": 3.8373913764953613,
+      "box_energy": 0.004942550517682015,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08763153698979592
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.151614189147949,
+      "box_energy": 0.08221659152452263,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08763153698979592
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.07575742262752429,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08763153698979592
+    }
+  },
+  {
+    "patientId": "8a0d16d4-5824-4bd6-a6b9-987e2bf71f3c",
+    "FP32": {
+      "base_logit": 2.854886293411255,
+      "box_energy": 0.032158602271363614,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10499043367346939
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.562197744846344,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10499043367346939
+    },
+    "QAT": {
+      "base_logit": 1.73854660987854,
+      "box_energy": 0.12659475522293973,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10499043367346939
+    }
+  },
+  {
+    "patientId": "8aaeb451-26b5-4192-9a82-1d7eded2e363",
+    "FP32": {
+      "base_logit": 3.7762935161590576,
+      "box_energy": 0.11604901740315601,
+      "pointing_hit": true,
+      "box_area_fraction": 0.12932477678571427
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3731863498687744,
+      "box_energy": 0.653845648208737,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12932477678571427
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12932477678571427
+    }
+  },
+  {
+    "patientId": "8ae822ae-a656-47ba-ac5b-848ce2256575",
+    "FP32": {
+      "base_logit": 4.204025745391846,
+      "box_energy": 0.2655754433491394,
+      "pointing_hit": true,
+      "box_area_fraction": 0.17305086096938777
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.20144629313701717,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17305086096938777
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.17254685574186987,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17305086096938777
+    }
+  },
+  {
+    "patientId": "8c79e5d7-7862-4db1-8d88-062abff2e172",
+    "FP32": {
+      "base_logit": 3.3153669834136963,
+      "box_energy": 0.015953792116560426,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09514508928571429
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.638004779815674,
+      "box_energy": 0.1829181906618976,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09514508928571429
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.17170065943382506,
+      "pointing_hit": true,
+      "box_area_fraction": 0.09514508928571429
+    }
+  },
+  {
+    "patientId": "8cd0b312-ea6b-43c6-b637-ccba125ee5cd",
+    "FP32": {
+      "base_logit": 4.052997589111328,
+      "box_energy": 0.15477764485846732,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14333545918367346
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.018310300789913463,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14333545918367346
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.12982912484538991,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14333545918367346
+    }
+  },
+  {
+    "patientId": "8ce28cb3-1184-4792-b774-229fa7dd633e",
+    "FP32": {
+      "base_logit": 3.684617280960083,
+      "box_energy": 0.35990015456206176,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08141342474489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.68125057220459,
+      "box_energy": 0.06972883111897543,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08141342474489796
+    },
+    "QAT": {
+      "base_logit": 4.117610454559326,
+      "box_energy": 0.004335966062829468,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08141342474489796
+    }
+  },
+  {
+    "patientId": "8cf6c451-dd08-4054-a52c-743a4236a058",
+    "FP32": {
+      "base_logit": 3.3589975833892822,
+      "box_energy": 0.11142067638031108,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05919164540816327
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.12195966352078018,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05919164540816327
+    },
+    "QAT": {
+      "base_logit": 3.614346742630005,
+      "box_energy": 0.83999966648358,
+      "pointing_hit": true,
+      "box_area_fraction": 0.05919164540816327
+    }
+  },
+  {
+    "patientId": "8d5c67de-61a3-49ee-9f57-49e13ed92ed2",
+    "FP32": {
+      "base_logit": 3.9201934337615967,
+      "box_energy": 0.016464868680197534,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06967474489795919
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.059056668020858065,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06967474489795919
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.08134505883751778,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06967474489795919
+    }
+  },
+  {
+    "patientId": "8ee69af3-04f7-4fb3-96a9-775c37234c4f",
+    "FP32": {
+      "base_logit": 4.269518852233887,
+      "box_energy": 0.28485075969159157,
+      "pointing_hit": true,
+      "box_area_fraction": 0.25143494897959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 1.0,
+      "pointing_hit": true,
+      "box_area_fraction": 0.25143494897959184
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.4481355384452967,
+      "pointing_hit": true,
+      "box_area_fraction": 0.25143494897959184
+    }
+  },
+  {
+    "patientId": "932d09e6-2597-4a6d-a7fd-f6c07de79bb0",
+    "FP32": {
+      "base_logit": 3.981516122817993,
+      "box_energy": 0.2920454264751472,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3882533482142857
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 2.691933107745032e-09,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3882533482142857
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.3639272071288811,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3882533482142857
+    }
+  },
+  {
+    "patientId": "9429988f-5216-425b-95f9-a646ba335fc2",
+    "FP32": {
+      "base_logit": 2.3895063400268555,
+      "box_energy": 0.13111647380388058,
+      "pointing_hit": true,
+      "box_area_fraction": 0.17077885841836735
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.292036771774292,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17077885841836735
+    },
+    "QAT": {
+      "base_logit": 3.8888540267944336,
+      "box_energy": 0.21552466606203335,
+      "pointing_hit": false,
+      "box_area_fraction": 0.17077885841836735
+    }
+  },
+  {
+    "patientId": "945a109f-4015-4844-a49a-500b72237ce2",
+    "FP32": {
+      "base_logit": 4.228361129760742,
+      "box_energy": 0.20168286037383534,
+      "pointing_hit": false,
+      "box_area_fraction": 0.27756297831632654
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.454335689544678,
+      "box_energy": 0.3697356040625683,
+      "pointing_hit": true,
+      "box_area_fraction": 0.27756297831632654
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.20589252890616982,
+      "pointing_hit": false,
+      "box_area_fraction": 0.27756297831632654
+    }
+  },
+  {
+    "patientId": "952d444d-b0b3-434f-bb33-59e411657688",
+    "FP32": {
+      "base_logit": -1.2514346837997437,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.083984375
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.17298391461372375,
+      "box_energy": NaN,
+      "pointing_hit": true,
+      "box_area_fraction": 0.083984375
+    },
+    "QAT": {
+      "base_logit": -1.7842978239059448,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.083984375
+    }
+  },
+  {
+    "patientId": "965e93d0-93f6-4a71-9abf-847027df3196",
+    "FP32": {
+      "base_logit": 3.9437313079833984,
+      "box_energy": 0.10164119726292732,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08161272321428571
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.108367919921875,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08161272321428571
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.020714367237291812,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08161272321428571
+    }
+  },
+  {
+    "patientId": "97d7ab4c-257f-4cf1-b582-d37ff1e2fb4e",
+    "FP32": {
+      "base_logit": 3.7180395126342773,
+      "box_energy": 0.1650522246604989,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20290577168367346
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.243448495864868,
+      "box_energy": 0.12280193675607878,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20290577168367346
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 0.2832580509084197,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20290577168367346
+    }
+  },
+  {
+    "patientId": "980f7412-072b-4cc4-846d-99fc5607d70c",
+    "FP32": {
+      "base_logit": 3.4749882221221924,
+      "box_energy": 0.19224718248779468,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11383928571428571
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.810988664627075,
+      "box_energy": 0.2772965367122477,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11383928571428571
+    },
+    "QAT": {
+      "base_logit": 4.8038787841796875,
+      "box_energy": 0.17677300567263776,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11383928571428571
+    }
+  },
+  {
+    "patientId": "99b9190e-c092-4d21-bc5f-d6c82c513c92",
+    "FP32": {
+      "base_logit": 3.5865461826324463,
+      "box_energy": 0.06815169509998732,
+      "pointing_hit": false,
+      "box_area_fraction": 0.046875
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.810988664627075,
+      "box_energy": 0.2812498546356122,
+      "pointing_hit": false,
+      "box_area_fraction": 0.046875
+    },
+    "QAT": {
+      "base_logit": 4.209112644195557,
+      "box_energy": 0.07799069694261643,
+      "pointing_hit": false,
+      "box_area_fraction": 0.046875
+    }
+  },
+  {
+    "patientId": "9d42ccce-13f6-4053-8597-988d3ca98b74",
+    "FP32": {
+      "base_logit": 4.112555503845215,
+      "box_energy": 0.12052159343951192,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14259805484693877
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.14128649283814737,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14259805484693877
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.1431696639747542,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14259805484693877
+    }
+  },
+  {
+    "patientId": "9dde630b-1f95-46e6-bcde-117eee4c7283",
+    "FP32": {
+      "base_logit": 4.104000091552734,
+      "box_energy": 0.2667649382584705,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16472018494897958
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.21001342726763716,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16472018494897958
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.12144216234827244,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16472018494897958
+    }
+  },
+  {
+    "patientId": "9de7304a-bda3-4aa7-8002-c7b1b662745d",
+    "FP32": {
+      "base_logit": 4.441296577453613,
+      "box_energy": 0.028402968331316173,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09088010204081633
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.497581958770752,
+      "box_energy": 0.15890986355987333,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09088010204081633
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.12729492007414944,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09088010204081633
+    }
+  },
+  {
+    "patientId": "9e0e8620-d08b-4704-9782-19b061a5d83b",
+    "FP32": {
+      "base_logit": 3.6038780212402344,
+      "box_energy": 0.11169907202766657,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3169642857142857
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.546170234680176,
+      "box_energy": 0.20971565290555186,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3169642857142857
+    },
+    "QAT": {
+      "base_logit": 4.117610454559326,
+      "box_energy": 0.07246403988512944,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3169642857142857
+    }
+  },
+  {
+    "patientId": "9e2df0fb-8488-4301-9e4c-8ca2457fca54",
+    "FP32": {
+      "base_logit": 3.5313193798065186,
+      "box_energy": 0.19849389556975267,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08011798469387756
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.286694288253784,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08011798469387756
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.14386392874004542,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08011798469387756
+    }
+  },
+  {
+    "patientId": "9e53a361-9507-4b07-9b3b-56bad312fb6a",
+    "FP32": {
+      "base_logit": 3.233802318572998,
+      "box_energy": 0.057725672593490415,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09506536989795919
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.0272185802459717,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09506536989795919
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.07042254164950414,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09506536989795919
+    }
+  },
+  {
+    "patientId": "9fae656b-cf66-4c4b-a5ed-1962ebcafb7d",
+    "FP32": {
+      "base_logit": 3.430122137069702,
+      "box_energy": 0.0037928748467625137,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09410873724489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.07113134197975216,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09410873724489796
+    },
+    "QAT": {
+      "base_logit": 4.8038787841796875,
+      "box_energy": 0.12115986543032436,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09410873724489796
+    }
+  },
+  {
+    "patientId": "a0b69080-fb84-49f6-a2ab-e3de1cfd2ad1",
+    "FP32": {
+      "base_logit": 3.8356735706329346,
+      "box_energy": 0.011096621869284291,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09534438775510204
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": 0.07989197465692224,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09534438775510204
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.094102422367431,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09534438775510204
+    }
+  },
+  {
+    "patientId": "a1a1b826-0de6-4d0f-b082-2eec1c456944",
+    "FP32": {
+      "base_logit": 4.091034889221191,
+      "box_energy": 0.3211431370183922,
+      "pointing_hit": true,
+      "box_area_fraction": 0.18461017219387754
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.23951340728606854,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18461017219387754
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.17181030323930144,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18461017219387754
+    }
+  },
+  {
+    "patientId": "a288ccb7-b58d-4411-a5da-6dce74957e74",
+    "FP32": {
+      "base_logit": 3.664903402328491,
+      "box_energy": 0.10400786651943147,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10028698979591837
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.06822319833347655,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10028698979591837
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.05837786387590484,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10028698979591837
+    }
+  },
+  {
+    "patientId": "a3ac5fe9-431c-4c10-8691-d0d26e6a0edd",
+    "FP32": {
+      "base_logit": 3.6984784603118896,
+      "box_energy": 0.28730361426655593,
+      "pointing_hit": false,
+      "box_area_fraction": 0.27578922193877553
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.4436985649850904,
+      "pointing_hit": true,
+      "box_area_fraction": 0.27578922193877553
+    },
+    "QAT": {
+      "base_logit": 3.934605360031128,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.27578922193877553
+    }
+  },
+  {
+    "patientId": "a52f8c02-a360-40a0-a2dc-1fd91b8f51e9",
+    "FP32": {
+      "base_logit": 4.1232194900512695,
+      "box_energy": 0.09488367028941205,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13024154974489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.625,
+      "pointing_hit": true,
+      "box_area_fraction": 0.13024154974489796
+    },
+    "QAT": {
+      "base_logit": 4.666625022888184,
+      "box_energy": 0.023026467361492046,
+      "pointing_hit": false,
+      "box_area_fraction": 0.13024154974489796
+    }
+  },
+  {
+    "patientId": "a55c56f0-ed46-4761-80cb-5472187e70cb",
+    "FP32": {
+      "base_logit": 5.511878490447998,
+      "box_energy": 0.13850164460813527,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05022321428571429
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9353840351104736,
+      "box_energy": 0.045217811946564324,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05022321428571429
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.05889421727871468,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05022321428571429
+    }
+  },
+  {
+    "patientId": "a653c489-c9e9-41ef-80ce-6a38f443ef01",
+    "FP32": {
+      "base_logit": 3.5831220149993896,
+      "box_energy": 0.14023082129665126,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08663504464285714
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 0.06893223639678565,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08663504464285714
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.10717959497633495,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08663504464285714
+    }
+  },
+  {
+    "patientId": "a6a94200-33a0-410a-9e4b-bb080cfed624",
+    "FP32": {
+      "base_logit": 3.556600332260132,
+      "box_energy": 0.17924243723611033,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1936981823979592
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.27022236660100546,
+      "pointing_hit": true,
+      "box_area_fraction": 0.1936981823979592
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.14071727329421974,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1936981823979592
+    }
+  },
+  {
+    "patientId": "a6b07082-0fb9-48a6-8c53-2c40ea901b62",
+    "FP32": {
+      "base_logit": 3.4241583347320557,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05650111607142857
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3299403190612793,
+      "box_energy": 0.1541389426868189,
+      "pointing_hit": true,
+      "box_area_fraction": 0.05650111607142857
+    },
+    "QAT": {
+      "base_logit": 4.392117500305176,
+      "box_energy": 0.06710379177376895,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05650111607142857
+    }
+  },
+  {
+    "patientId": "a85de598-dc47-445e-982b-e0db1c3d18db",
+    "FP32": {
+      "base_logit": 2.5089871883392334,
+      "box_energy": 0.2364718594041681,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09893176020408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.9407265186309814,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09893176020408163
+    },
+    "QAT": {
+      "base_logit": 3.4313418865203857,
+      "box_energy": 0.09057011578775107,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09893176020408163
+    }
+  },
+  {
+    "patientId": "a887251c-8046-4ff2-b5e5-9ef155ef94a7",
+    "FP32": {
+      "base_logit": 4.693944931030273,
+      "box_energy": 0.31933478056912956,
+      "pointing_hit": false,
+      "box_area_fraction": 0.26510682397959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.31829889961425695,
+      "pointing_hit": false,
+      "box_area_fraction": 0.26510682397959184
+    },
+    "QAT": {
+      "base_logit": 4.8038787841796875,
+      "box_energy": 0.32745942444236265,
+      "pointing_hit": false,
+      "box_area_fraction": 0.26510682397959184
+    }
+  },
+  {
+    "patientId": "a94ec882-bcc3-4c59-8c6b-2d690595a04d",
+    "FP32": {
+      "base_logit": 4.346087455749512,
+      "box_energy": 0.1298518131682287,
+      "pointing_hit": true,
+      "box_area_fraction": 0.15156648596938777
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.08400536773888656,
+      "pointing_hit": true,
+      "box_area_fraction": 0.15156648596938777
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 0.08711625174765752,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15156648596938777
+    }
+  },
+  {
+    "patientId": "a95a4817-482e-48bd-96bf-c661573e7032",
+    "FP32": {
+      "base_logit": 4.475332260131836,
+      "box_energy": 0.1892708822369011,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19001116071428573
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.108367919921875,
+      "box_energy": 0.24205562530419028,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19001116071428573
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.20703121879174302,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19001116071428573
+    }
+  },
+  {
+    "patientId": "aabdd5a1-1880-4f5b-81be-ecf8f426a077",
+    "FP32": {
+      "base_logit": 2.629146099090576,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10353555484693877
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 0.009912382826040393,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10353555484693877
+    },
+    "QAT": {
+      "base_logit": 3.8888540267944336,
+      "box_energy": 0.030388753028726772,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10353555484693877
+    }
+  },
+  {
+    "patientId": "aaf271c4-df7a-477f-a609-4dca15b54649",
+    "FP32": {
+      "base_logit": 4.148312568664551,
+      "box_energy": 0.3392084761893488,
+      "pointing_hit": true,
+      "box_area_fraction": 0.3290218431122449
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9353840351104736,
+      "box_energy": 0.3313568118194178,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3290218431122449
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.284126853415242,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3290218431122449
+    }
+  },
+  {
+    "patientId": "ab96fe46-8079-448d-a9e2-76b8e096e6ae",
+    "FP32": {
+      "base_logit": 3.165461301803589,
+      "box_energy": 0.06031744662657953,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06606744260204081
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.028645826753059583,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06606744260204081
+    },
+    "QAT": {
+      "base_logit": 4.254863739013672,
+      "box_energy": 0.07195856539410433,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06606744260204081
+    }
+  },
+  {
+    "patientId": "ab9faaf2-1f9c-49fd-9148-1ae56b695fae",
+    "FP32": {
+      "base_logit": 3.696556568145752,
+      "box_energy": 0.01955363740645295,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04681521045918367
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.03458838393349601,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04681521045918367
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.09079258650487859,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04681521045918367
+    }
+  },
+  {
+    "patientId": "ac1f192d-7a24-44c3-9175-819291bd4db9",
+    "FP32": {
+      "base_logit": 2.969374895095825,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.056640625
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3731863498687744,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.056640625
+    },
+    "QAT": {
+      "base_logit": 3.660098075866699,
+      "box_energy": 0.09648761696215007,
+      "pointing_hit": false,
+      "box_area_fraction": 0.056640625
+    }
+  },
+  {
+    "patientId": "ae00e0cf-f575-44ce-8188-a611b464eb38",
+    "FP32": {
+      "base_logit": 3.605447292327881,
+      "box_energy": 0.2519002771245992,
+      "pointing_hit": false,
+      "box_area_fraction": 0.45316485969387754
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.45316485969387754
+    },
+    "QAT": {
+      "base_logit": 4.254863739013672,
+      "box_energy": 0.5048656773869401,
+      "pointing_hit": true,
+      "box_area_fraction": 0.45316485969387754
+    }
+  },
+  {
+    "patientId": "ae03e3f2-a0e7-4c1e-a2b4-1d9463a86d2e",
+    "FP32": {
+      "base_logit": 1.1534178256988525,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3120814732142857
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.5947587490081787,
+      "box_energy": 0.8071259310790907,
+      "pointing_hit": true,
+      "box_area_fraction": 0.3120814732142857
+    },
+    "QAT": {
+      "base_logit": 1.967302680015564,
+      "box_energy": 0.30586358101610284,
+      "pointing_hit": false,
+      "box_area_fraction": 0.3120814732142857
+    }
+  },
+  {
+    "patientId": "ae094b72-b7e5-4dff-a775-8bab37b0082e",
+    "FP32": {
+      "base_logit": 3.892073154449463,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11288265306122448
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11288265306122448
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.07157629107014288,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11288265306122448
+    }
+  },
+  {
+    "patientId": "ae794223-db3f-4b8d-a307-a5cb1ac5eb57",
+    "FP32": {
+      "base_logit": 1.4314011335372925,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.036830357142857144
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.773085117340088,
+      "box_energy": 0.0023023793187086756,
+      "pointing_hit": false,
+      "box_area_fraction": 0.036830357142857144
+    },
+    "QAT": {
+      "base_logit": 3.47709321975708,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.036830357142857144
+    }
+  },
+  {
+    "patientId": "af335d18-feec-4942-9831-3e25ca20e7e3",
+    "FP32": {
+      "base_logit": 3.2072064876556396,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04430404974489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.051278539766412674,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04430404974489796
+    },
+    "QAT": {
+      "base_logit": 3.614346742630005,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04430404974489796
+    }
+  },
+  {
+    "patientId": "b021293c-4dd0-450c-b1a4-2d72cedab0a2",
+    "FP32": {
+      "base_logit": 4.481257438659668,
+      "box_energy": 0.08446835372169434,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12970344387755103
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12970344387755103
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.07986114026328733,
+      "pointing_hit": false,
+      "box_area_fraction": 0.12970344387755103
+    }
+  },
+  {
+    "patientId": "b05deb36-6273-45fb-861a-c7058330c950",
+    "FP32": {
+      "base_logit": 3.67842698097229,
+      "box_energy": 0.22071621211488784,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24521683673469388
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9353840351104736,
+      "box_energy": 0.20580901593829545,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24521683673469388
+    },
+    "QAT": {
+      "base_logit": 4.163361549377441,
+      "box_energy": 0.0710327645292562,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24521683673469388
+    }
+  },
+  {
+    "patientId": "b13ff5d7-7ba5-4cf4-9ff0-e87e87c3489c",
+    "FP32": {
+      "base_logit": 4.051082611083984,
+      "box_energy": 0.10609394514097066,
+      "pointing_hit": false,
+      "box_area_fraction": 0.21603954081632654
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.3858412216857902,
+      "pointing_hit": true,
+      "box_area_fraction": 0.21603954081632654
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.15418312562066214,
+      "pointing_hit": false,
+      "box_area_fraction": 0.21603954081632654
+    }
+  },
+  {
+    "patientId": "b18e4375-e20d-42e9-a545-a62294135c07",
+    "FP32": {
+      "base_logit": 1.7569451332092285,
+      "box_energy": 0.07385473095784185,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05058195153061224
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.8974804878234863,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05058195153061224
+    },
+    "QAT": {
+      "base_logit": 1.6927952766418457,
+      "box_energy": 0.36909453699396944,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05058195153061224
+    }
+  },
+  {
+    "patientId": "b1e65c1c-79cc-4b8b-920e-c972bc296790",
+    "FP32": {
+      "base_logit": 4.265881061553955,
+      "box_energy": 0.23058586791370783,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19140625
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.20041897362081637,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19140625
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.17675394390350965,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19140625
+    }
+  },
+  {
+    "patientId": "b29dcdc8-57c8-443a-a69c-615fa7dc9973",
+    "FP32": {
+      "base_logit": 0.012835867702960968,
+      "box_energy": 0.006275143514263066,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08727279974489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.562197744846344,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08727279974489796
+    },
+    "QAT": {
+      "base_logit": 1.098029375076294,
+      "box_energy": 0.004444798431189742,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08727279974489796
+    }
+  },
+  {
+    "patientId": "b329ead1-3d20-43af-b0d9-bc4e98ec2239",
+    "FP32": {
+      "base_logit": 4.023382186889648,
+      "box_energy": 0.14704344215883344,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2228156887755102
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3731863498687744,
+      "box_energy": 0.02976192012809943,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2228156887755102
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.3619791843087207,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2228156887755102
+    }
+  },
+  {
+    "patientId": "b49817f1-54d7-4748-a228-a9cc7834168a",
+    "FP32": {
+      "base_logit": 3.8756332397460938,
+      "box_energy": 0.3476131537803394,
+      "pointing_hit": true,
+      "box_area_fraction": 0.08908641581632654
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.021875858306885,
+      "box_energy": 0.07687283392138342,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08908641581632654
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.10214097817844252,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08908641581632654
+    }
+  },
+  {
+    "patientId": "b4f66208-8c31-433c-9f82-72104bc35112",
+    "FP32": {
+      "base_logit": 4.095233917236328,
+      "box_energy": 0.06770633858756332,
+      "pointing_hit": false,
+      "box_area_fraction": 0.021763392857142856
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.108367919921875,
+      "box_energy": 0.033754407501891334,
+      "pointing_hit": true,
+      "box_area_fraction": 0.021763392857142856
+    },
+    "QAT": {
+      "base_logit": 4.254863739013672,
+      "box_energy": 0.00582295843515401,
+      "pointing_hit": false,
+      "box_area_fraction": 0.021763392857142856
+    }
+  },
+  {
+    "patientId": "b524542b-1779-4871-9574-7ff72b296503",
+    "FP32": {
+      "base_logit": 3.7305243015289307,
+      "box_energy": 0.5843596648476737,
+      "pointing_hit": false,
+      "box_area_fraction": 0.48046875
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.36617972405887494,
+      "pointing_hit": false,
+      "box_area_fraction": 0.48046875
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.6769402032353086,
+      "pointing_hit": true,
+      "box_area_fraction": 0.48046875
+    }
+  },
+  {
+    "patientId": "b565e2e7-cc3d-4fd3-8354-0ad7655f6200",
+    "FP32": {
+      "base_logit": 4.302670478820801,
+      "box_energy": 0.0025583507875883617,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06463249362244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.021875858306885,
+      "box_energy": 0.2376238958665006,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06463249362244898
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.06727632410940193,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06463249362244898
+    }
+  },
+  {
+    "patientId": "b5a4e967-a8dc-40b1-88dd-a6685fdc26eb",
+    "FP32": {
+      "base_logit": 4.180853843688965,
+      "box_energy": 0.13081513983441498,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07224569515306123
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 0.046621221120971695,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07224569515306123
+    },
+    "QAT": {
+      "base_logit": 4.666625022888184,
+      "box_energy": 0.025975708216342142,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07224569515306123
+    }
+  },
+  {
+    "patientId": "b6158255-d002-48a7-a283-af4ad2d8874a",
+    "FP32": {
+      "base_logit": 3.6712653636932373,
+      "box_energy": 0.007039135534723786,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07850366709183673
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.19732615999766795,
+      "pointing_hit": true,
+      "box_area_fraction": 0.07850366709183673
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.05632365803350245,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07850366709183673
+    }
+  },
+  {
+    "patientId": "b617818a-6a54-4dbd-997f-26723bb46634",
+    "FP32": {
+      "base_logit": 3.8084771633148193,
+      "box_energy": 0.03126479477124493,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18893494897959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.2003675083820279,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18893494897959184
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 0.26603396890032394,
+      "pointing_hit": true,
+      "box_area_fraction": 0.18893494897959184
+    }
+  },
+  {
+    "patientId": "b6251813-a489-4cf8-b9ae-ca95fcfccb4f",
+    "FP32": {
+      "base_logit": 3.8638546466827393,
+      "box_energy": 0.3349471335403261,
+      "pointing_hit": true,
+      "box_area_fraction": 0.20454001913265307
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": 0.3051257803659364,
+      "pointing_hit": true,
+      "box_area_fraction": 0.20454001913265307
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.20890935490018586,
+      "pointing_hit": false,
+      "box_area_fraction": 0.20454001913265307
+    }
+  },
+  {
+    "patientId": "b6962866-8206-446b-92d9-a028283c2e07",
+    "FP32": {
+      "base_logit": 3.334071397781372,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09841358418367346
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.04801369747255551,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09841358418367346
+    },
+    "QAT": {
+      "base_logit": 3.797351598739624,
+      "box_energy": 0.06126937956089948,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09841358418367346
+    }
+  },
+  {
+    "patientId": "b6ab1a11-6558-4f76-bed2-3b169f820be9",
+    "FP32": {
+      "base_logit": 3.9937593936920166,
+      "box_energy": 0.18103824211152084,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11084980867346939
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.05014035394461831,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11084980867346939
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11084980867346939
+    }
+  },
+  {
+    "patientId": "b6acb029-963f-481c-81e3-f5f4f79ff7c6",
+    "FP32": {
+      "base_logit": 3.9782466888427734,
+      "box_energy": 0.1686539524784098,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16778938137755103
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16778938137755103
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.08707286674419758,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16778938137755103
+    }
+  },
+  {
+    "patientId": "b6e7d1aa-74ca-4fc1-b268-415b9e4954ce",
+    "FP32": {
+      "base_logit": 4.005263328552246,
+      "box_energy": 0.008988747584984741,
+      "pointing_hit": false,
+      "box_area_fraction": 0.150390625
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.810988664627075,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.150390625
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.11638753770264877,
+      "pointing_hit": false,
+      "box_area_fraction": 0.150390625
+    }
+  },
+  {
+    "patientId": "b7b51f82-2aa9-4375-a84f-25c52eeb0b40",
+    "FP32": {
+      "base_logit": 4.224987506866455,
+      "box_energy": 0.1480966689597686,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1270129145408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.151614189147949,
+      "box_energy": 0.13620392970305306,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1270129145408163
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.07612318733663855,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1270129145408163
+    }
+  },
+  {
+    "patientId": "b7d63692-4cef-440d-a07d-49ceca4724ae",
+    "FP32": {
+      "base_logit": 2.9473559856414795,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07354113520408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07354113520408163
+    },
+    "QAT": {
+      "base_logit": 3.2025856971740723,
+      "box_energy": 0.033697045344569215,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07354113520408163
+    }
+  },
+  {
+    "patientId": "b864ec3f-158d-42f2-a8e3-2f093c9b2345",
+    "FP32": {
+      "base_logit": 3.8925468921661377,
+      "box_energy": 0.08530755838468188,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15495455994897958
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.15229706339375904,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15495455994897958
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.0041667402848995835,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15495455994897958
+    }
+  },
+  {
+    "patientId": "b8834f0f-8ea8-4ceb-8ce5-d5dcb9569fb4",
+    "FP32": {
+      "base_logit": 0.8122705817222595,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03687021683673469
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.5568552017211914,
+      "box_energy": 0.000586532919638806,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03687021683673469
+    },
+    "QAT": {
+      "base_logit": 1.4640392065048218,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03687021683673469
+    }
+  },
+  {
+    "patientId": "b8d5cabd-d5b5-4ac4-b1d1-f0f80be47619",
+    "FP32": {
+      "base_logit": 3.010652780532837,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02228156887755102
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3731863498687744,
+      "box_energy": 0.016719732479326312,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02228156887755102
+    },
+    "QAT": {
+      "base_logit": 3.47709321975708,
+      "box_energy": 0.0011019112222950963,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02228156887755102
+    }
+  },
+  {
+    "patientId": "b900d3e4-787b-44b3-9754-88f93db99c27",
+    "FP32": {
+      "base_logit": 3.6937015056610107,
+      "box_energy": 0.14250225065999708,
+      "pointing_hit": false,
+      "box_area_fraction": 0.22560586734693877
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.248790979385376,
+      "box_energy": 0.22814120959834566,
+      "pointing_hit": true,
+      "box_area_fraction": 0.22560586734693877
+    },
+    "QAT": {
+      "base_logit": 4.163361549377441,
+      "box_energy": 0.15687363775005614,
+      "pointing_hit": false,
+      "box_area_fraction": 0.22560586734693877
+    }
+  },
+  {
+    "patientId": "b9250558-2525-459d-894d-65355b4cf432",
+    "FP32": {
+      "base_logit": 3.6549980640411377,
+      "box_energy": 0.14776819335420305,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1448700573979592
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1448700573979592
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.10027773681980087,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1448700573979592
+    }
+  },
+  {
+    "patientId": "b9a014f0-6ab0-449a-be4d-1911473dde10",
+    "FP32": {
+      "base_logit": 3.8280646800994873,
+      "box_energy": 0.0771447351865474,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15491470025510204
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.0585656762197047,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15491470025510204
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.23134437727268178,
+      "pointing_hit": true,
+      "box_area_fraction": 0.15491470025510204
+    }
+  },
+  {
+    "patientId": "ba1dd94b-afbe-4b09-a188-8ea1098d4848",
+    "FP32": {
+      "base_logit": 3.3496415615081787,
+      "box_energy": 0.00812422515595588,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02564971301020408
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.0272185802459717,
+      "box_energy": 0.04573777429402917,
+      "pointing_hit": true,
+      "box_area_fraction": 0.02564971301020408
+    },
+    "QAT": {
+      "base_logit": 3.934605360031128,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02564971301020408
+    }
+  },
+  {
+    "patientId": "ba1e3912-82c7-4e15-9c46-46fbf780b2d9",
+    "FP32": {
+      "base_logit": 2.7251474857330322,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07079081632653061
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.810988664627075,
+      "box_energy": 0.007483404661917131,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07079081632653061
+    },
+    "QAT": {
+      "base_logit": 3.614346742630005,
+      "box_energy": 0.05836469790962781,
+      "pointing_hit": true,
+      "box_area_fraction": 0.07079081632653061
+    }
+  },
+  {
+    "patientId": "bb1715b5-51ff-487d-ba71-669de8e74652",
+    "FP32": {
+      "base_logit": -2.770141363143921,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04846938775510204
+    },
+    "PTQ-perchannel": {
+      "base_logit": 0.0,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04846938775510204
+    },
+    "QAT": {
+      "base_logit": 0.86927330493927,
+      "box_energy": 0.0013586952638697874,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04846938775510204
+    }
+  },
+  {
+    "patientId": "bb189459-2735-44c6-a344-a645a9721dfb",
+    "FP32": {
+      "base_logit": 3.814340829849243,
+      "box_energy": 0.0077109768477219565,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1611926020408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 0.1121564623499196,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1611926020408163
+    },
+    "QAT": {
+      "base_logit": 4.254863739013672,
+      "box_energy": 0.1582934817824315,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1611926020408163
+    }
+  },
+  {
+    "patientId": "bbcafe04-651f-4c43-bd9c-c94d51900478",
+    "FP32": {
+      "base_logit": 3.3502614498138428,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10754145408163265
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.9407265186309814,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10754145408163265
+    },
+    "QAT": {
+      "base_logit": 3.7058491706848145,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10754145408163265
+    }
+  },
+  {
+    "patientId": "bc88fe07-10a9-4032-9a0b-21f57f10d555",
+    "FP32": {
+      "base_logit": 3.678807497024536,
+      "box_energy": 0.0264191443980098,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11061065051020408
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11061065051020408
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.1647822698570173,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11061065051020408
+    }
+  },
+  {
+    "patientId": "bca65bc9-adf1-402b-96b8-cfe195b7969d",
+    "FP32": {
+      "base_logit": 3.9973747730255127,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09207589285714286
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": NaN,
+      "pointing_hit": true,
+      "box_area_fraction": 0.09207589285714286
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.1117453118552063,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09207589285714286
+    }
+  },
+  {
+    "patientId": "bd9af100-1805-4e0a-8875-4a4b7195f0d8",
+    "FP32": {
+      "base_logit": 3.966571807861328,
+      "box_energy": 0.2051858095987143,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14983258928571427
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.151614189147949,
+      "box_energy": 0.43266743587801704,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14983258928571427
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.1733991455915287,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14983258928571427
+    }
+  },
+  {
+    "patientId": "bdb79995-00a2-4b13-bfc7-6f06f8639498",
+    "FP32": {
+      "base_logit": 4.082201957702637,
+      "box_energy": 0.15204054991187319,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10022720025510204
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4164323806762695,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10022720025510204
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.08090671952608772,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10022720025510204
+    }
+  },
+  {
+    "patientId": "be4c4017-e382-46f5-9a6e-d98f5a81ad73",
+    "FP32": {
+      "base_logit": 3.7428314685821533,
+      "box_energy": 0.14360309657173648,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2264827806122449
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": 0.07098920849701741,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2264827806122449
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.2185248392645184,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2264827806122449
+    }
+  },
+  {
+    "patientId": "be52ff75-00b4-41a1-80ba-52bdeb8a5902",
+    "FP32": {
+      "base_logit": 3.6342592239379883,
+      "box_energy": 0.10295799147700938,
+      "pointing_hit": false,
+      "box_area_fraction": 0.337093431122449
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8921380043029785,
+      "box_energy": 0.345876217972442,
+      "pointing_hit": true,
+      "box_area_fraction": 0.337093431122449
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.19492454091563083,
+      "pointing_hit": false,
+      "box_area_fraction": 0.337093431122449
+    }
+  },
+  {
+    "patientId": "be8c0087-ae1c-4b60-acb0-4b2e6157eadb",
+    "FP32": {
+      "base_logit": 4.4927520751953125,
+      "box_energy": 0.0776136122606389,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14801897321428573
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.17848635930007775,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14801897321428573
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.07356473654314657,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14801897321428573
+    }
+  },
+  {
+    "patientId": "bebdcf14-c068-400b-b006-9d4169e18fb1",
+    "FP32": {
+      "base_logit": 3.251122236251831,
+      "box_energy": 0.004439478948021618,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1935985331632653
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.156956434249878,
+      "box_energy": 0.0369929816028281,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1935985331632653
+    },
+    "QAT": {
+      "base_logit": 3.4313418865203857,
+      "box_energy": 0.25323773467442307,
+      "pointing_hit": false,
+      "box_area_fraction": 0.1935985331632653
+    }
+  },
+  {
+    "patientId": "bf70fe89-62f9-4df6-9372-71e16debdb5b",
+    "FP32": {
+      "base_logit": 3.8484671115875244,
+      "box_energy": 0.02834701695436501,
+      "pointing_hit": false,
+      "box_area_fraction": 0.30970982142857145
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.021875858306885,
+      "box_energy": 0.3400807122168032,
+      "pointing_hit": true,
+      "box_area_fraction": 0.30970982142857145
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.30970982142857145
+    }
+  },
+  {
+    "patientId": "bf842c92-c6ed-4be4-b188-c05ec8bf8dc2",
+    "FP32": {
+      "base_logit": 3.443446397781372,
+      "box_energy": 0.19665109790306665,
+      "pointing_hit": true,
+      "box_area_fraction": 0.19013073979591838
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19013073979591838
+    },
+    "QAT": {
+      "base_logit": 3.934605360031128,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19013073979591838
+    }
+  },
+  {
+    "patientId": "bfccb05a-9ac8-4879-bdc4-7aff2460093c",
+    "FP32": {
+      "base_logit": 4.424620628356934,
+      "box_energy": 0.374095388349772,
+      "pointing_hit": false,
+      "box_area_fraction": 0.27853954081632654
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.27853954081632654
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.6382981931751832,
+      "pointing_hit": false,
+      "box_area_fraction": 0.27853954081632654
+    }
+  },
+  {
+    "patientId": "c0654897-6bfe-4b7c-abd3-dda76d0fcac2",
+    "FP32": {
+      "base_logit": 3.7134909629821777,
+      "box_energy": 0.30226477124098333,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2138073979591837
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.3299403190612793,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2138073979591837
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.15202070647617785,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2138073979591837
+    }
+  },
+  {
+    "patientId": "c14d9ceb-019f-45f6-9299-281b58de57df",
+    "FP32": {
+      "base_logit": 4.184003829956055,
+      "box_energy": 0.20936911004520434,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11088966836734694
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.194859981536865,
+      "box_energy": 0.12584382439561143,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11088966836734694
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.004523026936062721,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11088966836734694
+    }
+  },
+  {
+    "patientId": "c236f38d-10dd-4f33-bbe9-c849c297806f",
+    "FP32": {
+      "base_logit": 4.148507118225098,
+      "box_energy": 0.26134190367802507,
+      "pointing_hit": false,
+      "box_area_fraction": 0.23411591198979592
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.675908088684082,
+      "box_energy": 0.03909880943516058,
+      "pointing_hit": false,
+      "box_area_fraction": 0.23411591198979592
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.19182816552642545,
+      "pointing_hit": false,
+      "box_area_fraction": 0.23411591198979592
+    }
+  },
+  {
+    "patientId": "c2cd0631-a09e-4d53-afe4-f904899392fb",
+    "FP32": {
+      "base_logit": 4.264308929443359,
+      "box_energy": 0.05078391555720685,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07826450892857142
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07826450892857142
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.05967501868650895,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07826450892857142
+    }
+  },
+  {
+    "patientId": "c2d24770-1698-4506-83d1-94e5ca8dbfc8",
+    "FP32": {
+      "base_logit": -2.424792528152466,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.046875
+    },
+    "PTQ-perchannel": {
+      "base_logit": -0.2162298858165741,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.046875
+    },
+    "QAT": {
+      "base_logit": -2.9280784130096436,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.046875
+    }
+  },
+  {
+    "patientId": "c53e60a3-2b45-40db-a910-e877f197b421",
+    "FP32": {
+      "base_logit": 3.599522352218628,
+      "box_energy": 0.3426417491290181,
+      "pointing_hit": true,
+      "box_area_fraction": 0.2881457270408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.638004779815674,
+      "box_energy": 0.27584598893940737,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2881457270408163
+    },
+    "QAT": {
+      "base_logit": 4.758127212524414,
+      "box_energy": 0.26894672222581395,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2881457270408163
+    }
+  },
+  {
+    "patientId": "c9cd4d25-9d6c-48d6-bcfe-5b1382a2065e",
+    "FP32": {
+      "base_logit": 4.6465911865234375,
+      "box_energy": 0.28944883570772634,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14560746173469388
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.0665011164188755,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14560746173469388
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.36004143799996813,
+      "pointing_hit": false,
+      "box_area_fraction": 0.14560746173469388
+    }
+  },
+  {
+    "patientId": "cb008bee-f96b-4039-b69b-46a7ad8e50c0",
+    "FP32": {
+      "base_logit": 3.3309261798858643,
+      "box_energy": 0.01417333887552407,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06584821428571429
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.16987180132063606,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06584821428571429
+    },
+    "QAT": {
+      "base_logit": 3.8888540267944336,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06584821428571429
+    }
+  },
+  {
+    "patientId": "cb82576d-18f0-4116-83a4-97098a6d42ee",
+    "FP32": {
+      "base_logit": 4.142303466796875,
+      "box_energy": 0.3071421353276768,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18349410076530612
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.20452849828016814,
+      "pointing_hit": true,
+      "box_area_fraction": 0.18349410076530612
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.169518829788686,
+      "pointing_hit": false,
+      "box_area_fraction": 0.18349410076530612
+    }
+  },
+  {
+    "patientId": "ccd24f2e-dfe9-4a26-9c84-0caa0b67cbdc",
+    "FP32": {
+      "base_logit": 2.3906710147857666,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08394451530612244
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.024399503573007807,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08394451530612244
+    },
+    "QAT": {
+      "base_logit": 3.0653321743011475,
+      "box_energy": 0.013282421015489232,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08394451530612244
+    }
+  },
+  {
+    "patientId": "cf1fc4a2-aa47-4662-9118-9da725a17e84",
+    "FP32": {
+      "base_logit": 4.381664276123047,
+      "box_energy": 0.11289889450503948,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2584701849489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2584701849489796
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.23399616966757816,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2584701849489796
+    }
+  },
+  {
+    "patientId": "cf8816d8-1032-4b78-8c15-27fbf3b1b763",
+    "FP32": {
+      "base_logit": 4.0572896003723145,
+      "box_energy": 0.003767945362382503,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06784119897959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.724496603012085,
+      "box_energy": 0.029545460715399367,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06784119897959184
+    },
+    "QAT": {
+      "base_logit": 1.2352831363677979,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06784119897959184
+    }
+  },
+  {
+    "patientId": "d10eacc0-9e8a-436c-867c-733e3fe424f5",
+    "FP32": {
+      "base_logit": 4.026141166687012,
+      "box_energy": 0.41174432935920074,
+      "pointing_hit": true,
+      "box_area_fraction": 0.10076530612244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.10108953306237474,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10076530612244898
+    },
+    "QAT": {
+      "base_logit": 4.300615310668945,
+      "box_energy": 0.0939811827873767,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10076530612244898
+    }
+  },
+  {
+    "patientId": "d173cb76-6a90-471e-bb22-dbe16573ce6c",
+    "FP32": {
+      "base_logit": 3.6883459091186523,
+      "box_energy": 0.014099836534212679,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04713408801020408
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.3245978355407715,
+      "box_energy": 0.06977114600905615,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04713408801020408
+    },
+    "QAT": {
+      "base_logit": 4.4836201667785645,
+      "box_energy": 0.023220367029848494,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04713408801020408
+    }
+  },
+  {
+    "patientId": "d187294d-3dff-4de1-9bef-90a4f4c76cef",
+    "FP32": {
+      "base_logit": 4.105618476867676,
+      "box_energy": 0.26053962910823397,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2276985012755102
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.3247841790185691,
+      "pointing_hit": true,
+      "box_area_fraction": 0.2276985012755102
+    },
+    "QAT": {
+      "base_logit": 4.8038787841796875,
+      "box_energy": 0.22569107125310986,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2276985012755102
+    }
+  },
+  {
+    "patientId": "d21e78db-5c06-4927-b177-54c4b33144ca",
+    "FP32": {
+      "base_logit": 3.592655897140503,
+      "box_energy": 0.1014012726517548,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06576849489795919
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.0846061718384977,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06576849489795919
+    },
+    "QAT": {
+      "base_logit": 3.8431029319763184,
+      "box_energy": 0.11477133056472096,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06576849489795919
+    }
+  },
+  {
+    "patientId": "d3bc87ed-6343-4196-b277-e94b01f1da40",
+    "FP32": {
+      "base_logit": 4.0301947593688965,
+      "box_energy": 0.17837669549538912,
+      "pointing_hit": false,
+      "box_area_fraction": 0.31923628826530615
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": NaN,
+      "pointing_hit": true,
+      "box_area_fraction": 0.31923628826530615
+    },
+    "QAT": {
+      "base_logit": 4.254863739013672,
+      "box_energy": 0.6527776410635301,
+      "pointing_hit": true,
+      "box_area_fraction": 0.31923628826530615
+    }
+  },
+  {
+    "patientId": "d5555a76-3191-4a05-a1d9-3e11f4c8d045",
+    "FP32": {
+      "base_logit": 3.6446175575256348,
+      "box_energy": 0.15384593788018494,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2733179209183674
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.156956434249878,
+      "box_energy": 0.5723617642466127,
+      "pointing_hit": true,
+      "box_area_fraction": 0.2733179209183674
+    },
+    "QAT": {
+      "base_logit": 3.934605360031128,
+      "box_energy": 0.21775891774392556,
+      "pointing_hit": false,
+      "box_area_fraction": 0.2733179209183674
+    }
+  },
+  {
+    "patientId": "d5d9c073-56ac-4102-abda-ef3b1f00331b",
+    "FP32": {
+      "base_logit": 2.193887233734131,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025908801020408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.4271173477172852,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025908801020408163
+    },
+    "QAT": {
+      "base_logit": 2.0130538940429688,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.025908801020408163
+    }
+  },
+  {
+    "patientId": "d6e82de1-190e-45d8-8a10-8d920b054661",
+    "FP32": {
+      "base_logit": 4.031200885772705,
+      "box_energy": 0.0017055878717215868,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05432876275510204
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.454335689544678,
+      "box_energy": 0.004720499248471351,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05432876275510204
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.014342704615769686,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05432876275510204
+    }
+  },
+  {
+    "patientId": "d82f792f-6240-4dbe-9a1a-6e3f60129828",
+    "FP32": {
+      "base_logit": 0.8445641398429871,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029416454081632654
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.76774263381958,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029416454081632654
+    },
+    "QAT": {
+      "base_logit": 2.058805227279663,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029416454081632654
+    }
+  },
+  {
+    "patientId": "d9245b95-1261-4dd6-88a8-2c9a69578b0e",
+    "FP32": {
+      "base_logit": 3.9881680011749268,
+      "box_energy": 0.07505516184390425,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10901626275510204
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.03198066229989211,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10901626275510204
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.0864686558099416,
+      "pointing_hit": false,
+      "box_area_fraction": 0.10901626275510204
+    }
+  },
+  {
+    "patientId": "d9ceeda5-836a-40a9-b517-49921ec60490",
+    "FP32": {
+      "base_logit": 3.8944854736328125,
+      "box_energy": 0.025525695329309865,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03814572704081633
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.108367919921875,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03814572704081633
+    },
+    "QAT": {
+      "base_logit": 4.0261077880859375,
+      "box_energy": 0.71875,
+      "pointing_hit": true,
+      "box_area_fraction": 0.03814572704081633
+    }
+  },
+  {
+    "patientId": "dbafd69b-c2d5-44f5-a3f2-6c347ce377d2",
+    "FP32": {
+      "base_logit": 4.137474536895752,
+      "box_energy": 0.151702597129589,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07354113520408163
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.286694288253784,
+      "box_energy": 0.12309510827664717,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07354113520408163
+    },
+    "QAT": {
+      "base_logit": 4.575122356414795,
+      "box_energy": 0.042078606786021405,
+      "pointing_hit": false,
+      "box_area_fraction": 0.07354113520408163
+    }
+  },
+  {
+    "patientId": "dbfdfa23-441c-4f30-b386-ecc3276d5552",
+    "FP32": {
+      "base_logit": 4.488539695739746,
+      "box_energy": 0.0912247482094679,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028021364795918366
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.04439366137274536,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028021364795918366
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.039135905993322985,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028021364795918366
+    }
+  },
+  {
+    "patientId": "dc995045-8ec6-4cef-ba20-350c66732a9b",
+    "FP32": {
+      "base_logit": 4.15507173538208,
+      "box_energy": 0.005603123114741387,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0595703125
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 0.005794652903077314,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0595703125
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.03302662266328839,
+      "pointing_hit": false,
+      "box_area_fraction": 0.0595703125
+    }
+  },
+  {
+    "patientId": "e0af96b5-9e91-4cc7-84c7-a3d04d4c9405",
+    "FP32": {
+      "base_logit": 1.3550810813903809,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08440290178571429
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.8595770597457886,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08440290178571429
+    },
+    "QAT": {
+      "base_logit": 2.5620687007904053,
+      "box_energy": 0.038945391420652474,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08440290178571429
+    }
+  },
+  {
+    "patientId": "e16fae2e-675c-42e0-becb-27770deacfcf",
+    "FP32": {
+      "base_logit": 2.9127275943756104,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029536033163265307
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.023295463733925145,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029536033163265307
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.02284672810866657,
+      "pointing_hit": false,
+      "box_area_fraction": 0.029536033163265307
+    }
+  },
+  {
+    "patientId": "e1eb1f53-a6e1-461d-96bc-ca7fd48b8836",
+    "FP32": {
+      "base_logit": 4.066442012786865,
+      "box_energy": 0.005560106204328539,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04811065051020408
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8488922119140625,
+      "box_energy": 0.012053571006653012,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04811065051020408
+    },
+    "QAT": {
+      "base_logit": 4.758127212524414,
+      "box_energy": 0.04600371834217515,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04811065051020408
+    }
+  },
+  {
+    "patientId": "e32be4a8-2f2c-436a-8a3c-e4e424fad060",
+    "FP32": {
+      "base_logit": 3.7525103092193604,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02451371173469388
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.151614189147949,
+      "box_energy": 0.03158603092042486,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02451371173469388
+    },
+    "QAT": {
+      "base_logit": 4.620873928070068,
+      "box_energy": 0.030832786541707662,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02451371173469388
+    }
+  },
+  {
+    "patientId": "e56a1755-f942-4585-bdb3-297f3f78fafc",
+    "FP32": {
+      "base_logit": 3.042119264602661,
+      "box_energy": 0.02080163460176009,
+      "pointing_hit": false,
+      "box_area_fraction": 0.026506696428571428
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.026506696428571428
+    },
+    "QAT": {
+      "base_logit": 3.1110832691192627,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.026506696428571428
+    }
+  },
+  {
+    "patientId": "e755dc4c-11e7-45ff-b07c-3a297a67f0ec",
+    "FP32": {
+      "base_logit": 3.7790770530700684,
+      "box_energy": 0.0016873886881709165,
+      "pointing_hit": false,
+      "box_area_fraction": 0.023596938775510203
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.719154119491577,
+      "box_energy": 0.09203682320186726,
+      "pointing_hit": false,
+      "box_area_fraction": 0.023596938775510203
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.023596938775510203
+    }
+  },
+  {
+    "patientId": "e77e5857-d114-484b-acbb-9736ffb750c3",
+    "FP32": {
+      "base_logit": 4.676324844360352,
+      "box_energy": 0.02452945258336707,
+      "pointing_hit": false,
+      "box_area_fraction": 0.051438934948979595
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.497581958770752,
+      "box_energy": 0.03939103749114179,
+      "pointing_hit": false,
+      "box_area_fraction": 0.051438934948979595
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.05637703053831119,
+      "pointing_hit": false,
+      "box_area_fraction": 0.051438934948979595
+    }
+  },
+  {
+    "patientId": "e7b3fd9c-d51f-42dd-9f90-25160990faa8",
+    "FP32": {
+      "base_logit": 3.3614022731781006,
+      "box_energy": 0.14685321733997622,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16896524234693877
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.04761887260049565,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16896524234693877
+    },
+    "QAT": {
+      "base_logit": 3.5228443145751953,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16896524234693877
+    }
+  },
+  {
+    "patientId": "e8659775-8a7f-40c1-a3a9-abdc85ba4fd4",
+    "FP32": {
+      "base_logit": 3.3378188610076904,
+      "box_energy": 0.017498916317944757,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03617267219387755
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.002906969918986431,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03617267219387755
+    },
+    "QAT": {
+      "base_logit": 4.209112644195557,
+      "box_energy": 0.02370789663888737,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03617267219387755
+    }
+  },
+  {
+    "patientId": "e9390be0-f3e1-4cd9-a3b9-72a80884caf1",
+    "FP32": {
+      "base_logit": 3.8343398571014404,
+      "box_energy": 0.36260436652326467,
+      "pointing_hit": false,
+      "box_area_fraction": 0.22568558673469388
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.589416265487671,
+      "box_energy": 0.9270830629439029,
+      "pointing_hit": true,
+      "box_area_fraction": 0.22568558673469388
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.2967750153471812,
+      "pointing_hit": false,
+      "box_area_fraction": 0.22568558673469388
+    }
+  },
+  {
+    "patientId": "eb211810-c51d-42c7-913b-d327c8ca4dd7",
+    "FP32": {
+      "base_logit": 3.797480344772339,
+      "box_energy": 0.007355038818218726,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03268494897959184
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03268494897959184
+    },
+    "QAT": {
+      "base_logit": 4.52937126159668,
+      "box_energy": 0.0057398076183425625,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03268494897959184
+    }
+  },
+  {
+    "patientId": "ebc03c6f-4bed-4b0b-a283-f0624a9955cd",
+    "FP32": {
+      "base_logit": 3.995905637741089,
+      "box_energy": 0.12814730007646366,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09935028698979592
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.065122127532959,
+      "box_energy": 0.3046465949705507,
+      "pointing_hit": false,
+      "box_area_fraction": 0.09935028698979592
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.2345524589064225,
+      "pointing_hit": true,
+      "box_area_fraction": 0.09935028698979592
+    }
+  },
+  {
+    "patientId": "ef8c6816-f060-479b-a122-fea344b21221",
+    "FP32": {
+      "base_logit": 1.45137619972229,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02965561224489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.2541333436965942,
+      "box_energy": 0.000247361136641541,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02965561224489796
+    },
+    "QAT": {
+      "base_logit": -0.04575122520327568,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.02965561224489796
+    }
+  },
+  {
+    "patientId": "f11abf44-b267-458c-ae67-e1167124f5e3",
+    "FP32": {
+      "base_logit": 2.9935410022735596,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08141342474489796
+    },
+    "PTQ-perchannel": {
+      "base_logit": 2.9407265186309814,
+      "box_energy": 0.43278151548421256,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08141342474489796
+    },
+    "QAT": {
+      "base_logit": 4.071858882904053,
+      "box_energy": 0.22097568818598937,
+      "pointing_hit": false,
+      "box_area_fraction": 0.08141342474489796
+    }
+  },
+  {
+    "patientId": "f12d7b12-0398-4533-8f55-8772cc434945",
+    "FP32": {
+      "base_logit": 3.775285482406616,
+      "box_energy": 0.12074173820607959,
+      "pointing_hit": true,
+      "box_area_fraction": 0.11447704081632654
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.021875858306885,
+      "box_energy": 0.149509504521132,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11447704081632654
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.13281260837130132,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11447704081632654
+    }
+  },
+  {
+    "patientId": "f23907b3-9638-4986-b471-b4f2873f6504",
+    "FP32": {
+      "base_logit": 4.030934810638428,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028758769132653062
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.286694288253784,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028758769132653062
+    },
+    "QAT": {
+      "base_logit": 4.758127212524414,
+      "box_energy": 0.016036153942237244,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028758769132653062
+    }
+  },
+  {
+    "patientId": "f3b1b61e-693d-4fee-b67b-fa4f09554391",
+    "FP32": {
+      "base_logit": 3.5029003620147705,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.020926339285714284
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.632662296295166,
+      "box_energy": 0.023986340249933617,
+      "pointing_hit": false,
+      "box_area_fraction": 0.020926339285714284
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.02605103061577316,
+      "pointing_hit": false,
+      "box_area_fraction": 0.020926339285714284
+    }
+  },
+  {
+    "patientId": "f638a33c-ee3e-4179-a095-4fec05ab51e5",
+    "FP32": {
+      "base_logit": 3.6832685470581055,
+      "box_energy": 0.015924863704497028,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19347895408163265
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.5029242038726807,
+      "box_energy": 0.08881570261578722,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19347895408163265
+    },
+    "QAT": {
+      "base_logit": 4.117610454559326,
+      "box_energy": 0.18749945649150587,
+      "pointing_hit": false,
+      "box_area_fraction": 0.19347895408163265
+    }
+  },
+  {
+    "patientId": "f7446ce3-2bd4-48f1-a068-522b4f531c3f",
+    "FP32": {
+      "base_logit": 3.5335755348205566,
+      "box_energy": 0.23160288048404631,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15369897959183673
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.08663797103874922,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15369897959183673
+    },
+    "QAT": {
+      "base_logit": 4.163361549377441,
+      "box_energy": 0.013586943694895706,
+      "pointing_hit": false,
+      "box_area_fraction": 0.15369897959183673
+    }
+  },
+  {
+    "patientId": "f7f3e746-b2d6-47e8-87fd-e7d9db9b1836",
+    "FP32": {
+      "base_logit": 3.820704936981201,
+      "box_energy": 0.2845790272401244,
+      "pointing_hit": true,
+      "box_area_fraction": 0.06708386479591837
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.151614189147949,
+      "box_energy": 0.10260638398032072,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06708386479591837
+    },
+    "QAT": {
+      "base_logit": 3.797351598739624,
+      "box_energy": 0.12319486438197073,
+      "pointing_hit": false,
+      "box_area_fraction": 0.06708386479591837
+    }
+  },
+  {
+    "patientId": "f919d3cb-dc68-46b6-8c29-2d3914fbaec0",
+    "FP32": {
+      "base_logit": 3.6829519271850586,
+      "box_energy": 0.2010594714336065,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24693080357142858
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.4596781730651855,
+      "box_energy": 0.21228773505990672,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24693080357142858
+    },
+    "QAT": {
+      "base_logit": 4.437869071960449,
+      "box_energy": 0.06073712394767607,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24693080357142858
+    }
+  },
+  {
+    "patientId": "f961ffa3-2df5-48ce-854a-1440df7f7a6e",
+    "FP32": {
+      "base_logit": 3.2500736713409424,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16501913265306123
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.2060741576201204,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16501913265306123
+    },
+    "QAT": {
+      "base_logit": 1.0522781610488892,
+      "box_energy": NaN,
+      "pointing_hit": false,
+      "box_area_fraction": 0.16501913265306123
+    }
+  },
+  {
+    "patientId": "f9a66a3b-9e7c-43b2-9b52-312778377251",
+    "FP32": {
+      "base_logit": 4.039095401763916,
+      "box_energy": 0.10138693638745569,
+      "pointing_hit": false,
+      "box_area_fraction": 0.035235969387755105
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9786300659179688,
+      "box_energy": 0.07037201567542858,
+      "pointing_hit": true,
+      "box_area_fraction": 0.035235969387755105
+    },
+    "QAT": {
+      "base_logit": 4.712376117706299,
+      "box_energy": 0.04984706598511947,
+      "pointing_hit": false,
+      "box_area_fraction": 0.035235969387755105
+    }
+  },
+  {
+    "patientId": "fa42a65d-581e-44bf-a8de-b89e9a6c17fb",
+    "FP32": {
+      "base_logit": 2.1455583572387695,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.036830357142857144
+    },
+    "PTQ-perchannel": {
+      "base_logit": 1.8595770597457886,
+      "box_energy": 0.03042548793086598,
+      "pointing_hit": false,
+      "box_area_fraction": 0.036830357142857144
+    },
+    "QAT": {
+      "base_logit": 2.379063606262207,
+      "box_energy": 0.04696172630548501,
+      "pointing_hit": false,
+      "box_area_fraction": 0.036830357142857144
+    }
+  },
+  {
+    "patientId": "fd301529-5fda-4251-b01d-b879cdc0bbe5",
+    "FP32": {
+      "base_logit": 3.475177764892578,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028599330357142856
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.7624001502990723,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028599330357142856
+    },
+    "QAT": {
+      "base_logit": 3.751600503921509,
+      "box_energy": 0.0,
+      "pointing_hit": false,
+      "box_area_fraction": 0.028599330357142856
+    }
+  },
+  {
+    "patientId": "fd72c1b0-9525-4bcc-b70e-15e1755c1b7a",
+    "FP32": {
+      "base_logit": 3.9071919918060303,
+      "box_energy": 0.08013184424121107,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05994897959183673
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.9353840351104736,
+      "box_energy": 0.12963654431271593,
+      "pointing_hit": true,
+      "box_area_fraction": 0.05994897959183673
+    },
+    "QAT": {
+      "base_logit": 4.3463664054870605,
+      "box_energy": 0.17625906101033428,
+      "pointing_hit": false,
+      "box_area_fraction": 0.05994897959183673
+    }
+  },
+  {
+    "patientId": "fd8de63f-e006-4e20-a937-9ecbde6e31e9",
+    "FP32": {
+      "base_logit": 3.57822322845459,
+      "box_energy": 0.029213634725146355,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24663185586734693
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.0272185802459717,
+      "box_energy": 0.1496544456076928,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24663185586734693
+    },
+    "QAT": {
+      "base_logit": 4.0261077880859375,
+      "box_energy": 0.35905272090477364,
+      "pointing_hit": false,
+      "box_area_fraction": 0.24663185586734693
+    }
+  },
+  {
+    "patientId": "fde83ad1-3d9e-4a66-8f10-bb6ead510d52",
+    "FP32": {
+      "base_logit": 4.172675132751465,
+      "box_energy": 0.08388826188595858,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11443718112244898
+    },
+    "PTQ-perchannel": {
+      "base_logit": 4.238105773925781,
+      "box_energy": 0.14918996904972728,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11443718112244898
+    },
+    "QAT": {
+      "base_logit": 4.849629878997803,
+      "box_energy": 0.10932795257517099,
+      "pointing_hit": false,
+      "box_area_fraction": 0.11443718112244898
+    }
+  },
+  {
+    "patientId": "fdf8ddd5-3794-4387-9051-6647f1952b36",
+    "FP32": {
+      "base_logit": 4.049671173095703,
+      "box_energy": 0.009419884314235034,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03188775510204082
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.8056461811065674,
+      "box_energy": 0.028397179873315827,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03188775510204082
+    },
+    "QAT": {
+      "base_logit": 4.758127212524414,
+      "box_energy": 0.04600255604714401,
+      "pointing_hit": false,
+      "box_area_fraction": 0.03188775510204082
+    }
+  },
+  {
+    "patientId": "fe972a3f-d91e-4e70-a02d-49ae29f0b188",
+    "FP32": {
+      "base_logit": 3.871666193008423,
+      "box_energy": 0.03834026082775976,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04041772959183673
+    },
+    "PTQ-perchannel": {
+      "base_logit": 3.156956434249878,
+      "box_energy": 0.05607799542841395,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04041772959183673
+    },
+    "QAT": {
+      "base_logit": 3.9803566932678223,
+      "box_energy": 0.0073529362177235345,
+      "pointing_hit": false,
+      "box_area_fraction": 0.04041772959183673
+    }
+  }
+]

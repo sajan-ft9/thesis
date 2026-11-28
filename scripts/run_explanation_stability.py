@@ -54,22 +54,33 @@ def main() -> None:
     if "qnnpack" in torch.backends.quantized.supported_engines:
         torch.backends.quantized.engine = "qnnpack"
     out_dir = ensure_dir(OUT)
-    report: dict = {"n_images": 2 * N_PER_CLASS, "seed": SEED, "fold": 0, "models": {}}
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--fold", type=int, default=0)
+    ap.add_argument("--only", default=None, help="model/variant, e.g. efficientnet_b0/PTQ-perchannel")
+    ap.add_argument("--ignore-collapse", action="store_true",
+                    help="sensitivity analysis only: include variants below COLLAPSE_AUC (separate output file)")
+    args = ap.parse_args()
+    fold = args.fold
+    only_m, only_v = args.only.split("/") if args.only else (None, None)
+    report: dict = {"n_images": 2 * N_PER_CLASS, "seed": SEED, "fold": fold, "models": {}}
 
     for model_name, cfg_file in MODELS.items():
+        if only_m and model_name != only_m:
+            continue
         cfg = load_config(f"configs/patient_split/{cfg_file}.yaml")
         samples = sample_test(cfg)
         tf = build_eval_transform(cfg)
-        fold0 = analysis["per_fold"][model_name][0]["variants"]
-        fp32, _ = load_checkpoint(Path(f"models/patient_split/{model_name}_kfold0_best.pth"), fp32_device)
+        fold0 = analysis["per_fold"][model_name][fold]["variants"]
+        fp32, _ = load_checkpoint(Path(f"models/patient_split/{model_name}_kfold{fold}_best.pth"), fp32_device)
         fp32.eval()
         variants, excluded = {}, {}
         for v in ("PTQ-default", "PTQ-perchannel", "QAT"):
-            art = Path(f"models/patient_split/ptq/{model_name}_kfold0_{v}.pt")
-            if not art.exists() or v not in fold0:
+            art = Path(f"models/patient_split/ptq/{model_name}_kfold{fold}_{v}.pt")
+            if not art.exists() or v not in fold0 or (only_v and v != only_v):
                 continue
-            if fold0[v]["test"]["auc"] < COLLAPSE_AUC:
-                excluded[v] = f"collapsed (fold-0 test AUC {fold0[v]['test']['auc']:.4f})"
+            if fold0[v]["test"]["auc"] < COLLAPSE_AUC and not args.ignore_collapse:
+                excluded[v] = f"collapsed (fold-{fold} test AUC {fold0[v]['test']['auc']:.4f})"
                 continue
             variants[v] = torch.jit.load(str(art)).eval()
         if not variants:
@@ -107,9 +118,12 @@ def main() -> None:
                         [round(c, 3) for c in summary["variants"][v]["spearman_ci95"]],
                         summary["variants"][v]["top10_iou_median"])
         report["models"][model_name] = summary
-        np.savez_compressed(out_dir / f"{model_name}_grids.npz", paths=np.array([p for p, _ in samples]),
+        tag = "" if fold == 0 else f"_fold{fold}"
+        if args.ignore_collapse:
+            tag += "_sensitivity"
+        np.savez_compressed(out_dir / f"{model_name}_grids{tag}.npz", paths=np.array([p for p, _ in samples]),
                             **{f"{v}__grid": np.stack(grids[v]) for v in grids})
-        save_json(report, out_dir / "explanation_stability_kermany.json")
+        save_json(report, out_dir / f"explanation_stability_kermany{tag}.json")
 
 
 if __name__ == "__main__":

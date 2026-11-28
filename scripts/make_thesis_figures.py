@@ -27,7 +27,7 @@ from scipy.stats import spearmanr  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from run_occlusion import PATCH, POSITIONS, SIZE, bootstrap_median_ci, load_boxes  # noqa: E402
+from run_occlusion import PATCH, POSITIONS, SIZE, load_boxes  # noqa: E402
 
 R = ROOT / "results/patient_split"
 OUT = R / "figures_thesis"
@@ -189,32 +189,43 @@ def fig_efficiency() -> None:
 
 
 # ---------------------------------------------------------------- Fig 4: explanation agreement
-def rsna_agreement(model: str, variant: str):
-    d = np.load(R / f"rq3/{model}_grids.npz")
+def rsna_agreement(model: str, variant: str, fold: int = 0):
+    d = np.load(R / (f"rq3/{model}_grids.npz" if fold == 0 else f"rq3/fold{fold}/{model}_grids.npz"))
+    if f"{variant}__grid" not in d:
+        return None
     g, gf = d[f"{variant}__grid"], d["FP32__grid"]
     rhos = np.array([spearmanr(a.ravel(), b.ravel()).statistic for a, b in zip(g, gf)
                      if np.ptp(a) > 0 and np.ptp(b) > 0])
-    return float(np.median(rhos)), bootstrap_median_ci(rhos)
+    return float(np.median(rhos))
+
+
+def kermany_agreement(model: str, variant: str, fold: int = 0):
+    name = "explanation_stability_kermany.json" if fold == 0 else f"explanation_stability_kermany_fold{fold}.json"
+    v = json.loads((R / "explanation_stability" / name).read_text())["models"][model]["variants"].get(variant)
+    return v["spearman_median"] if v else None
 
 
 def fig_agreement() -> None:
-    kerm = json.loads((R / "explanation_stability/explanation_stability_kermany.json").read_text())["models"]
+    """Amendment F: one dot per fold (median over 300 images); bar = median over folds."""
     configs = [("efficientnet_b0", "PTQ-perchannel"), ("efficientnet_b0", "QAT"),
                ("resnet18", "PTQ-default"), ("resnet18", "PTQ-perchannel")]
     labels = [f"{MLABEL[m]}  {VLABEL[v].replace(chr(10), ' ')}" for m, v in configs]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.4), sharey=True)
     rows = []
     ypos = np.arange(len(configs))[::-1]
-    for ax, (title, getter) in zip(axes, [
-        ("In-domain: Kermany test (n = 300)",
-         lambda m, v: (kerm[m]["variants"][v]["spearman_median"], kerm[m]["variants"][v]["spearman_ci95"])),
-        ("External: RSNA adult (n = 300)", rsna_agreement)]):
+    for ax, (title, getter) in zip(axes, [("In-domain: Kermany test (n = 300)", kermany_agreement),
+                                          ("External: RSNA adult (n = 300)", rsna_agreement)]):
         for y, (m, v) in zip(ypos, configs):
-            med, ci = getter(m, v)
-            ax.plot(ci, [y, y], color=VCOLOR[v], linewidth=2, solid_capstyle="round", zorder=2)
-            ax.scatter([med], [y], s=34, color=VCOLOR[v], edgecolor="white", linewidth=1, zorder=3)
-            rows.append({"set": title.split(":")[0], "model": m, "variant": v, "median_spearman": round(med, 4),
-                         "ci_lo": round(ci[0], 4), "ci_hi": round(ci[1], 4)})
+            vals = [(k, getter(m, v, k)) for k in range(5)]
+            vals = [(k, x) for k, x in vals if x is not None]
+            xs = [x for _, x in vals]
+            med = float(np.median(xs))
+            ax.plot([min(xs), max(xs)], [y, y], color=VCOLOR[v], linewidth=1, alpha=0.6, zorder=1)
+            ax.scatter(xs, [y] * len(xs), s=14, color=VCOLOR[v], alpha=0.75, edgecolor="none", zorder=2)
+            ax.plot([med, med], [y - 0.28, y + 0.28], color=VCOLOR[v], linewidth=2.4, zorder=3)
+            for k, x in vals:
+                rows.append({"set": title.split(":")[0], "model": m, "variant": v, "fold": k,
+                             "median_spearman": round(x, 4)})
         ax.set_xlim(0, 1)
         ax.set_title(title, fontsize=8.5)
         ax.grid(axis="y", visible=False)
@@ -222,8 +233,8 @@ def fig_agreement() -> None:
     axes[0].set_yticklabels(labels, fontsize=7.5)
     fig.supxlabel("Agreement of INT8 occlusion map with the same model's FP32 map (median Spearman ρ)",
                   fontsize=8.5, y=0.02)
-    fig.text(0.5, -0.08, "Occlusion maps, fold 0; dot = median over images, line = 95% bootstrap CI.",
-             ha="center", color=INK2, fontsize=7.5)
+    fig.text(0.5, -0.08, "Occlusion maps; dot = one fold (median over images), bar = median over folds. "
+             "Folds where a variant's test AUC < 0.90 are excluded.", ha="center", color=INK2, fontsize=7.5)
     fig.tight_layout()
     save(fig, "fig4_explanation_agreement", rows)
 

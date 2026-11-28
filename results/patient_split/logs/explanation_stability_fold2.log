@@ -1,0 +1,7 @@
+13:56:52 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold2_best.pth (best epoch 13)
+14:15:40 | INFO    | expl_stability | efficientnet_b0 PTQ-perchannel rho 0.185 [0.161, 0.212] IoU 0.081
+14:15:41 | INFO    | expl_stability | efficientnet_b0 QAT rho 0.184 [0.167, 0.201] IoU 0.081
+14:15:41 | INFO    | inference | Loaded resnet18 checkpoint from models/patient_split/resnet18_kfold2_best.pth (best epoch 8)
+14:43:46 | INFO    | expl_stability | resnet18 PTQ-default rho 0.660 [0.603, 0.728] IoU 0.250
+14:43:46 | INFO    | expl_stability | resnet18 PTQ-perchannel rho 0.888 [0.871, 0.902] IoU 0.536
+14:43:46 | INFO    | inference | Loaded mobilenetv3_small checkpoint from models/patient_split/mobilenetv3_small_kfold2_best.pth (best epoch 13)

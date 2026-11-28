@@ -1,0 +1,20 @@
+{
+  "model": "efficientnet_b0",
+  "fold": 3,
+  "checkpoint": "models/patient_split/sensitivity_f3/efficientnet_b0_kfold3_best.pth",
+  "backend": "qnnpack",
+  "calibration_images": 512,
+  "n": {
+    "val": 1041,
+    "test": 624,
+    "rsna": 2000
+  },
+  "variant_status": {
+    "FP32": "ok",
+    "PTQ-default": "ok",
+    "PTQ-perchannel": "ok"
+  },
+  "saved_int8_artifacts": {},
+  "seconds": 780.3,
+  "torch": "2.12.0"
+}

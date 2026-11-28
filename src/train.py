@@ -178,6 +178,8 @@ def train(cfg: Config, data: DataBundle | None = None) -> dict[str, Any]:
             )
             scheduler = build_scheduler(optimizer, cfg)
             logger.info("[epoch %d] backbone unfrozen; lr reset", epoch)
+            if cfg.train.reset_patience_on_unfreeze:
+                no_improve = 0
 
         lr_now = optimizer.param_groups[0]["lr"]
         tr_loss, tr_m, _, _ = run_epoch(

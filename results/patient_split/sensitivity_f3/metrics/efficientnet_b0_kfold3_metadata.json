@@ -1,0 +1,120 @@
+{
+  "experiment_name": "efficientnet_b0_kfold3",
+  "timestamp_utc": "2026-11-28T13:59:50Z",
+  "git_sha": "7f16b9b",
+  "seed": 45,
+  "library_versions": {
+    "python": "3.12.13",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "torch": "2.12.0",
+    "torchvision": "0.27.0",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.0",
+    "timm": "1.0.27"
+  },
+  "config": {
+    "seed": 45,
+    "device": "auto",
+    "experiment_name": "efficientnet_b0_kfold3",
+    "data": {
+      "root": "data/raw/kermany_original/chest_xray",
+      "train_dirname": "train",
+      "test_dirname": "test",
+      "val_split": 0.2,
+      "img_size": 224,
+      "batch_size": 32,
+      "num_workers": 2,
+      "pin_memory": true,
+      "deduplicate": true,
+      "group_by_patient": true
+    },
+    "transforms": {
+      "norm_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "norm_std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "train": {
+        "resize": 256,
+        "random_crop": true,
+        "horizontal_flip": 0.5,
+        "rotation_degrees": 10,
+        "brightness": 0.2,
+        "contrast": 0.2
+      },
+      "eval": {
+        "resize": 224
+      }
+    },
+    "model": {
+      "name": "efficientnet_b0",
+      "pretrained": true,
+      "freeze_stages": 5,
+      "hidden_dim": 256,
+      "dropout_head": 0.3,
+      "dropout_classifier": 0.2
+    },
+    "train": {
+      "epochs": 20,
+      "lr": 0.0003,
+      "lr_min": 1e-06,
+      "weight_decay": 0.0001,
+      "warmup_epochs": 3,
+      "unfreeze_epoch": 8,
+      "unfreeze_lr_scale": 0.1,
+      "label_smoothing": 0.05,
+      "early_stopping_patience": 7,
+      "reset_patience_on_unfreeze": true,
+      "grad_clip": 1.0,
+      "amp": true,
+      "monitor": "val_auc"
+    },
+    "evaluate": {
+      "bootstrap_n": 1000,
+      "bootstrap_alpha": 0.05,
+      "threshold": 0.5
+    },
+    "benchmark": {
+      "warmup": 10,
+      "repeats": 50,
+      "throughput_batch_size": 32,
+      "device": "cpu"
+    },
+    "quantize": {
+      "backend": "auto",
+      "calibration_batches": 16
+    },
+    "explain": {
+      "method": "gradcampp",
+      "num_per_category": 4
+    },
+    "paths": {
+      "models_dir": "models/patient_split/sensitivity_f3",
+      "results_dir": "/Users/sajan/sajan/thesis/results/patient_split/sensitivity_f3"
+    }
+  },
+  "best_epoch": 2,
+  "best_val_score": 0.9934572705000722,
+  "monitor": "val_auc",
+  "dataset_stats": {
+    "train": {
+      "Normal": 1078,
+      "Pneumonia": 3087
+    },
+    "val": {
+      "Normal": 270,
+      "Pneumonia": 771
+    },
+    "test": {
+      "Normal": 234,
+      "Pneumonia": 390
+    }
+  },
+  "checkpoint": "models/patient_split/sensitivity_f3/efficientnet_b0_kfold3_best.pth",
+  "device": "mps"
+}

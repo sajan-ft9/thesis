@@ -1,0 +1,2 @@
+18:56:20 | INFO    | inference | Loaded efficientnet_b0 checkpoint from models/patient_split/efficientnet_b0_kfold3_best.pth (best epoch 2)
+19:07:13 | INFO    | expl_stability | efficientnet_b0 PTQ-perchannel rho 0.092 [0.071, 0.12] IoU 0.079

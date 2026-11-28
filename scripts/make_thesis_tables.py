@@ -375,62 +375,112 @@ Model & Variant & size (MB) & single image & batch 32 & mean & p95 \\
 
 
 # --------------------------------------------------------------------------- RQ3
+def rq3_fold(k: int) -> tuple[dict, dict, dict]:
+    """RSNA summary, RSNA grids (per model) and Kermany summary for fold k (Amendment F)."""
+    rdir = R / "rq3" if k == 0 else R / f"rq3/fold{k}"
+    rs = json.loads((rdir / "rq3_summary.json").read_text())["models"]
+    grids = {m: rdir / f"{m}_grids.npz" for m in rs}
+    kname = "explanation_stability_kermany.json" if k == 0 else f"explanation_stability_kermany_fold{k}.json"
+    ke = json.loads((R / "explanation_stability" / kname).read_text())["models"]
+    return rs, grids, ke
+
+
 def rq3() -> None:
+    """Explanations under INT8, all five folds (Amendment F): per-fold values, then median and range."""
     from run_occlusion import bootstrap_median_ci
     from scipy.stats import spearmanr
 
-    rs = json.loads((R / "rq3/rq3_summary.json").read_text())["models"]
-    ke = json.loads((R / "explanation_stability/explanation_stability_kermany.json").read_text())["models"]
-    rows = []
+    folds = [rq3_fold(k) for k in range(5)]
+    rs0 = folds[0][0]
+
+    def rsna_rho(gpath, v):
+        d = np.load(gpath)
+        g, gf = d[f"{v}__grid"], d["FP32__grid"]
+        r = np.array([spearmanr(a.ravel(), b.ravel()).statistic for a, b in zip(g, gf)
+                      if np.ptp(a) > 0 and np.ptp(b) > 0])
+        return float(np.median(r)), bootstrap_median_ci(r)
+
+    def mr(xs, fmt=f3):  # median (min--max)
+        return f"{fmt(float(np.median(xs)))} ({fmt(min(xs))}--{fmt(max(xs))})"
+
+    rows, ps, per_fold = [], [], {}
     for m in ("efficientnet_b0", "resnet18", "mobilenetv3_small"):
         first = True
         for v in VARIANTS:
-            s = rs[m]["variants"].get(v)
-            if not s:
-                if v in rs[m].get("excluded_variants", {}):
-                    rows.append(f"{MNAME[m] if first else ''} & {VNAME[v]} & \\multicolumn{{5}}{{c}}{{excluded (collapsed)}} \\\\")
+            present = [k for k, (rs, _, _) in enumerate(folds) if v in rs[m]["variants"]]
+            if not present:
+                if any(v in rs[m].get("excluded_variants", {}) for rs, _, _ in folds):
+                    rows.append(f"{MNAME[m] if first else ''} & {VNAME[v]} & \\multicolumn{{6}}{{c}}{{excluded (collapsed in every fold)}} \\\\")
                     first = False
                 continue
-            k = MKEY[m] + VKEY[v]
-            N(k + "BoxE", f3(s["box_energy_median"]))
-            N(k + "Hit", f"{100 * s['pointing_hit_rate']:.0f}")
+            k_ = MKEY[m] + VKEY[v]
+            box = [folds[k][0][m]["variants"][v]["box_energy_median"] for k in present]
+            hit = [100 * folds[k][0][m]["variants"][v]["pointing_hit_rate"] for k in present]
+            N(k_ + "BoxE", f3(float(np.median(box))))
+            N(k_ + "Hit", f"{np.median(hit):.0f}")
+            nf = f"{len(present)}"
             if v == "FP32":
-                rows.append(f"{MNAME[m] if first else ''} & {VNAME[v]} & {f3(s['box_energy_median'])} & -- & "
-                            f"{100 * s['pointing_hit_rate']:.0f}\\% & -- & -- \\\\")
+                rows.append(f"{MNAME[m] if first else ''} & {VNAME[v]} & {nf} & {mr(box)} & -- & "
+                            f"{np.median(hit):.0f}\\% & -- & -- \\\\")
             else:
-                d = np.load(R / f"rq3/{m}_grids.npz")
-                g, gf = d[f"{v}__grid"], d["FP32__grid"]
-                rhos = np.array([spearmanr(a.ravel(), b.ravel()).statistic for a, b in zip(g, gf)
-                                 if np.ptp(a) > 0 and np.ptp(b) > 0])
-                rci = bootstrap_median_ci(rhos)
-                kk = ke[m]["variants"][v]
-                ci = s["box_energy_median_diff_ci95"]
-                N(k + "dBoxE", sgn(s["box_energy_median_diff_vs_fp32"]))
-                N(k + "RhoRsna", f2(float(np.median(rhos))))
-                N(k + "RhoKer", f2(kk["spearman_median"]))
-                N(k + "RhoKerLo", f2(kk["spearman_ci95"][0]))
-                N(k + "RhoKerHi", f2(kk["spearman_ci95"][1]))
-                rows.append(f"{MNAME[m] if first else ''} & {VNAME[v]} & {f3(s['box_energy_median'])} & "
-                            f"{sgn(s['box_energy_median_diff_vs_fp32'])} [{sgn(ci[0])}, {sgn(ci[1])}] & "
-                            f"{100 * s['pointing_hit_rate']:.0f}\\% & "
-                            f"{np.median(rhos):.2f} [{rci[0]:.2f}, {rci[1]:.2f}] & "
-                            f"{kk['spearman_median']:.2f} [{kk['spearman_ci95'][0]:.2f}, {kk['spearman_ci95'][1]:.2f}] \\\\")
+                d = [folds[k][0][m]["variants"][v]["box_energy_median_diff_vs_fp32"] for k in present]
+                cis = [folds[k][0][m]["variants"][v]["box_energy_median_diff_ci95"] for k in present]
+                ps += [folds[k][0][m]["variants"][v]["wilcoxon_p"] for k in present]
+                same = sum(1 for dd, c in zip(d, cis) if (c[0] > 0 or c[1] < 0) and np.sign(dd) == np.sign(np.median(d)))
+                rr = [rsna_rho(folds[k][1][m], v) for k in present]
+                kr = [folds[k][2][m]["variants"][v] for k in present]
+                rho_r = [x[0] for x in rr]
+                rho_k = [x["spearman_median"] for x in kr]
+                per_fold[(m, v)] = {"folds": present, "rsna": rr,
+                                    "kermany": [(x["spearman_median"], x["spearman_ci95"]) for x in kr]}
+                N(k_ + "dBoxE", sgn(float(np.median(d))))
+                N(k_ + "dBoxESig", f"{same}")
+                N(k_ + "NF", nf)
+                N(k_ + "RhoRsna", f2(float(np.median(rho_r))))
+                N(k_ + "RhoRsnaMin", f2(min(rho_r)))
+                N(k_ + "RhoRsnaMax", f2(max(rho_r)))
+                N(k_ + "RhoKer", f2(float(np.median(rho_k))))
+                N(k_ + "RhoKerMin", f2(min(rho_k)))
+                N(k_ + "RhoKerMax", f2(max(rho_k)))
+                rows.append(f"{MNAME[m] if first else ''} & {VNAME[v]} & {nf} & {mr(box)} & "
+                            f"{sgn(float(np.median(d)))} ({same}/{nf}) & {np.median(hit):.0f}\\% & "
+                            f"{mr(rho_r, f2)} & {mr(rho_k, f2)} \\\\")
             first = False
         rows.append("\\addlinespace")
-    N("ChanceBox", f3(rs["efficientnet_b0"]["variants"]["FP32"]["chance_box_area_median"]))
-    ps = [v["wilcoxon_p"] for m in rs.values() for v in m["variants"].values() if "wilcoxon_p" in v]
+    N("ChanceBox", f3(rs0["efficientnet_b0"]["variants"]["FP32"]["chance_box_area_median"]))
     N("RqThreeMaxP", "< 0.001" if max(ps) < 0.001 else f"= {max(ps):.3f}")
+
+    # Pre-specified D-1 rule, checked per fold: EfficientNet INT8 Kermany CI entirely below the
+    # ResNet-18 per-channel CI of the same fold.
+    ok, tot = 0, 0
+    res = dict(zip(per_fold[("resnet18", "PTQ-perchannel")]["folds"], per_fold[("resnet18", "PTQ-perchannel")]["kermany"]))
+    for v in ("PTQ-perchannel", "QAT"):
+        for k, (_, ci) in zip(per_fold[("efficientnet_b0", v)]["folds"], per_fold[("efficientnet_b0", v)]["kermany"]):
+            tot += 1
+            ok += ci[1] < res[k][1][0]
+    N("DOneRuleMet", f"{ok}")
+    N("DOneRuleTotal", f"{tot}")
+    effmax = max(max(x[0] for x in per_fold[("efficientnet_b0", v)]["kermany"]) for v in ("PTQ-perchannel", "QAT"))
+    N("EffRhoKerMaxAll", f2(effmax))
+
+    sens = R / "explanation_stability/explanation_stability_kermany_fold3_sensitivity.json"
+    if sens.exists():
+        sv = json.loads(sens.read_text())["models"]["efficientnet_b0"]["variants"]["PTQ-perchannel"]
+        N("EffPtqcRhoKerFthree", f2(sv["spearman_median"]))
+    an = json.loads((R / "analysis/ptq_analysis.json").read_text())
+    N("EffPtqcAucFthree", f3(an["per_fold"]["efficientnet_b0"][3]["variants"]["PTQ-perchannel"]["test"]["auc"]))
+
     write("tab_rq3", r"""\begin{table}[htbp]
 \centering
-\caption{Explanations under INT8 (fold 0, occlusion maps). Box energy: median share of positive attribution inside the radiologist boxes (RSNA, $n=300$; chance $=$ median box-area fraction, """ + f3(rs["efficientnet_b0"]["variants"]["FP32"]["chance_box_area_median"]) + r"""). $\Delta$: median paired difference to FP32 with 95\% bootstrap CI. Agreement: median Spearman $\rho$ between the INT8 and FP32 occlusion grids of the same model, with 95\% bootstrap CI, on RSNA and in-domain on Kermany test images ($n=300$).}
+\caption{Explanations under INT8, all five folds (occlusion maps, $n=300$ images per set and fold). Each entry is the median over folds of the per-fold value, with the range over folds in parentheses; $k$ is the number of folds (a variant is excluded in a fold where its test AUC is below 0.90). Box energy: median share of positive attribution inside the radiologist boxes (RSNA; chance $=$ median box-area fraction, """ + f3(rs0["efficientnet_b0"]["variants"]["FP32"]["chance_box_area_median"]) + r"""). $\Delta$: median over folds of the per-fold median paired difference to FP32, with the number of folds whose 95\% bootstrap CI excludes zero in that direction. Agreement: median Spearman $\rho$ between the INT8 and FP32 occlusion grids of the same model, on RSNA and in-domain on Kermany test images.}
 \label{tab:rq3}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llccccc@{}}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
- & & \multicolumn{3}{c}{Localisation (RSNA)} & \multicolumn{2}{c}{Agreement with FP32 map} \\
-\cmidrule(lr){3-5}\cmidrule(l){6-7}
-Model & Variant & Box energy & $\Delta$ vs FP32 & Pointing hit & RSNA & Kermany \\
+ & & & \multicolumn{3}{c}{Localisation (RSNA)} & \multicolumn{2}{c}{Agreement with FP32 map} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-8}
+Model & Variant & $k$ & Box energy & $\Delta$ vs FP32 & Hit & RSNA & Kermany \\
 \midrule
 """ + "\n".join(rows[:-1]) + r"""
 \bottomrule

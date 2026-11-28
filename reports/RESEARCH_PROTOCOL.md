@@ -277,6 +277,42 @@ are averaged over folds. Reported: 90% and 95% percentile CIs. **Equivalence (TO
 the 90% CI lies entirely inside the §6 margins. The same bootstrap gives a CI for the
 specificity difference between the two leading INT8 models of RQ2.
 
+### Amendment F — explanation stability on all five folds (2026-11-28, before running)
+
+Exploratory; extends Amendment D-1 from fold 0 to folds 0–4. INT8 artefacts for folds 1–4 are
+built and saved: PTQ variants are rebuilt deterministically (same calibration sample) and checked
+against the stored test logits; EfficientNet-B0 QAT is re-run with the §5.5 procedure into
+`results/patient_split/ptq_rerun/` (the reported QAT results are not replaced), and each re-run's
+test AUC is compared with the original run. Kermany in-domain FP32-vs-INT8 agreement (same 300
+images, same occlusion settings) is then computed per fold and summarised by the median over
+folds and the per-fold range. Interpretation rule unchanged from D-1, now required in each fold.
+
+**F-2 (added 2026-11-28 after the Kermany fold runs, before running F-2).** The RQ3 RSNA analysis
+(box energy, pointing hit, agreement; §5.7 settings unchanged) is likewise run on folds 1–4 with
+each fold's own FP32 and INT8 models; a variant is excluded in a fold where its test AUC < 0.90.
+Reported: median over folds of the per-fold values, the range, and for box-energy differences the
+number of folds whose 95% bootstrap CI excludes zero.
+
+**F-3 (added 2026-11-28, after results; sensitivity checks).** (a) EfficientNet-B0 PTQ-perchannel
+is excluded in fold 3 by the collapse rule (test AUC 0.895); its Kermany agreement is computed
+anyway and reported separately (`*_fold3_sensitivity.*`), not pooled. (b) A training-log check
+found that EfficientNet-B0 fold 3 early-stopped at epoch 9, one epoch after the backbone unfreeze,
+because the patience counter is not reset at the unfreeze (the only one of 15 models stopped
+before fine-tuning ran). That fold was retrained with the counter reset
+(`scripts/sensitivity_fold3_retrain.py`, `train.reset_patience_on_unfreeze`); the protocol runs
+keep the original behaviour.
+
+**Results of Amendment F.** All 12 rebuilt PTQ artefacts reproduce the stored test logits exactly
+(max |diff| 0.0); the four EfficientNet-B0 QAT re-runs reproduce the original test AUCs to four
+decimals (`results/patient_split/analysis/fold_artifacts.json`). The D-1 interpretation rule holds
+in 9 of 9 fold-wise comparisons. Box-energy shifts keep their direction but are significant in
+3/4 (EfficientNet-B0 PTQ-perchannel), 3/5 (QAT) and 4/5 folds (ResNet-18 both PTQ variants) only,
+so the fold-0 statement "all paired differences significant" is withdrawn. F-3(a): ρ = 0.09.
+F-3(b): with the reset, fine-tuning ran to epoch 14 but validation AUC never exceeded the epoch-2
+value (0.9935 vs ≤ 0.9874), so the selection rule again chose epoch 2; the checkpoint and its
+FP32/PTQ test logits are bit-identical to the protocol run, and QAT/explanations were not repeated
+(`results/patient_split/sensitivity_f3/sensitivity_f3_summary.json`).
+
 ## 10. Known limitations (stated in advance)
 
 Single backend (`qnnpack`, ARM CPU) — no x86/`fbgemm` or physical edge device; RSNA is

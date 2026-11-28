@@ -1,0 +1,113 @@
+{
+  "fold": 4,
+  "n_images": 300,
+  "patch": 32,
+  "stride": 16,
+  "models": {
+    "efficientnet_b0": {
+      "excluded_variants": {},
+      "variants": {
+        "FP32": {
+          "box_energy_median": 0.14329648888993435,
+          "box_energy_mean": 0.18068855890557786,
+          "pointing_hit_rate": 0.26,
+          "chance_box_area_median": 0.09510522959183673
+        },
+        "PTQ-perchannel": {
+          "box_energy_median": 0.09082546815565257,
+          "box_energy_mean": 0.1304839957229526,
+          "pointing_hit_rate": 0.11,
+          "chance_box_area_median": 0.09510522959183673,
+          "paired_n": 294,
+          "box_energy_median_diff_vs_fp32": -0.03746432857734858,
+          "box_energy_median_diff_ci95": [
+            -0.05381857714973767,
+            -0.017601154070131887
+          ],
+          "wilcoxon_p": 9.068524063592326e-09,
+          "agreement_spearman_median": 0.13410943702821185,
+          "agreement_spearman_n": 300,
+          "n_constant_occlusion_grid": 0,
+          "n_no_positive_attribution": 6,
+          "agreement_top10_iou_median": 0.08108108108108109
+        },
+        "QAT": {
+          "box_energy_median": 0.08072391661544488,
+          "box_energy_mean": 0.12521447273694394,
+          "pointing_hit_rate": 0.08333333333333333,
+          "chance_box_area_median": 0.09510522959183673,
+          "paired_n": 284,
+          "box_energy_median_diff_vs_fp32": -0.0398060362363815,
+          "box_energy_median_diff_ci95": [
+            -0.05739124841561058,
+            -0.023679208463220004
+          ],
+          "wilcoxon_p": 2.2968639137993882e-10,
+          "agreement_spearman_median": 0.12088800690828111,
+          "agreement_spearman_n": 300,
+          "n_constant_occlusion_grid": 0,
+          "n_no_positive_attribution": 16,
+          "agreement_top10_iou_median": 0.10204081632653061
+        }
+      }
+    },
+    "resnet18": {
+      "excluded_variants": {},
+      "variants": {
+        "FP32": {
+          "box_energy_median": 0.11001841719104508,
+          "box_energy_mean": 0.14569934045592092,
+          "pointing_hit_rate": 0.19,
+          "chance_box_area_median": 0.09510522959183673
+        },
+        "PTQ-default": {
+          "box_energy_median": 0.20671462617290948,
+          "box_energy_mean": 0.22067638756321406,
+          "pointing_hit_rate": 0.2633333333333333,
+          "chance_box_area_median": 0.09510522959183673,
+          "paired_n": 299,
+          "box_energy_median_diff_vs_fp32": 0.056507730734622785,
+          "box_energy_median_diff_ci95": [
+            0.027699132318366487,
+            0.07258049511389406
+          ],
+          "wilcoxon_p": 1.510111473833873e-14,
+          "agreement_spearman_median": 0.30429432489712405,
+          "agreement_spearman_n": 300,
+          "n_constant_occlusion_grid": 0,
+          "n_no_positive_attribution": 1,
+          "agreement_top10_iou_median": 0.14087301587301587
+        },
+        "PTQ-perchannel": {
+          "box_energy_median": 0.13156139908531458,
+          "box_energy_mean": 0.168431295436378,
+          "pointing_hit_rate": 0.20333333333333334,
+          "chance_box_area_median": 0.09510522959183673,
+          "paired_n": 300,
+          "box_energy_median_diff_vs_fp32": 0.011843580097770132,
+          "box_energy_median_diff_ci95": [
+            0.0049265391791044775,
+            0.017445653874025822
+          ],
+          "wilcoxon_p": 9.624157412365372e-09,
+          "agreement_spearman_median": 0.7624450430724677,
+          "agreement_spearman_n": 300,
+          "n_constant_occlusion_grid": 0,
+          "n_no_positive_attribution": 0,
+          "agreement_top10_iou_median": 0.42857142857142855
+        }
+      }
+    },
+    "mobilenetv3_small": {
+      "excluded_variants": {},
+      "variants": {
+        "FP32": {
+          "box_energy_median": 0.06422048624565116,
+          "box_energy_mean": 0.1042888058751029,
+          "pointing_hit_rate": 0.10333333333333333,
+          "chance_box_area_median": 0.09510522959183673
+        }
+      }
+    }
+  }
+}

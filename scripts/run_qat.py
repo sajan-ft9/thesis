@@ -124,7 +124,8 @@ def fine_tune(qat: nn.Module, train_loader, label_smoothing: float, name: str) -
     return epoch_log
 
 
-def run_fold(cfg, fold: int, all_train, test_samples, split, rsna, out_dir: Path) -> dict:
+def run_fold(cfg, fold: int, all_train, test_samples, split, rsna, out_dir: Path,
+             save_artifact: bool | None = None) -> dict:
     from torch.ao.quantization import QConfigMapping
     from torch.ao.quantization.quantize_fx import convert_fx, prepare_qat_fx
 
@@ -168,7 +169,7 @@ def run_fold(cfg, fold: int, all_train, test_samples, split, rsna, out_dir: Path
     np.savez_compressed(npz_path, **stored)
 
     saved = None
-    if fold == 0:
+    if (fold == 0) if save_artifact is None else save_artifact:
         saved = save_int8(int8, ensure_dir(Path(cfg.paths.models_dir) / "ptq") / f"{name}_QAT.pt")
 
     info_path = out_dir / f"{name}.json"

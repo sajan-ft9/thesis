@@ -1,0 +1,58 @@
+{
+  "ptq": {
+    "efficientnet_b0/fold1/PTQ-perchannel": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "efficientnet_b0/fold2/PTQ-perchannel": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "efficientnet_b0/fold3/PTQ-perchannel": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "efficientnet_b0/fold4/PTQ-perchannel": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "resnet18/fold1/PTQ-default": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "resnet18/fold1/PTQ-perchannel": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "resnet18/fold2/PTQ-default": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "resnet18/fold2/PTQ-perchannel": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "resnet18/fold3/PTQ-default": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "resnet18/fold3/PTQ-perchannel": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "resnet18/fold4/PTQ-default": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    },
+    "resnet18/fold4/PTQ-perchannel": {
+      "max_abs_logit_diff_vs_stored": 0.0
+    }
+  },
+  "qat": {
+    "efficientnet_b0_kfold1": {
+      "auc_original": 0.9722057856673241,
+      "auc_rerun": 0.9722057856673241
+    },
+    "efficientnet_b0_kfold2": {
+      "auc_original": 0.967800788954635,
+      "auc_rerun": 0.967800788954635
+    },
+    "efficientnet_b0_kfold3": {
+      "auc_original": 0.9592044707429324,
+      "auc_rerun": 0.9592044707429324
+    },
+    "efficientnet_b0_kfold4": {
+      "auc_original": 0.9719866316020161,
+      "auc_rerun": 0.9719866316020161
+    }
+  }
+}

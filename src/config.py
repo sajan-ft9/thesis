@@ -89,6 +89,7 @@ class TrainConfig:
     unfreeze_lr_scale: float = 0.1
     label_smoothing: float = 0.05
     early_stopping_patience: int = 7
+    reset_patience_on_unfreeze: bool = False  # Amendment F sensitivity only; protocol runs used False
     grad_clip: float = 1.0
     amp: bool = True
     monitor: str = "val_auc"

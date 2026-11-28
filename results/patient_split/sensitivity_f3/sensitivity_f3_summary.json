@@ -1,0 +1,16 @@
+{
+  "fold": 3,
+  "model": "efficientnet_b0",
+  "reset_patience_on_unfreeze": true,
+  "finding": "With the patience counter reset at the unfreeze, fine-tuning ran epochs 8-14; validation AUC never exceeded the epoch-2 value (0.9935; best after unfreeze 0.9874), so the pre-specified selection rule again chose epoch 2. The selected checkpoint is identical to the protocol checkpoint (max abs weight difference 0.0) and its FP32/PTQ-default/PTQ-perchannel test logits are identical (max abs difference 0.0). QAT and explanation steps were therefore not repeated: they start from an identical model.",
+  "log": "results/patient_split/logs/sensitivity_f3.log",
+  "best_epoch": 2,
+  "val_auc_epoch2": 0.9935,
+  "best_val_auc_after_unfreeze": 0.9874,
+  "max_abs_weight_diff": 0.0,
+  "max_abs_test_logit_diff": {
+    "FP32": 0.0,
+    "PTQ-default": 0.0,
+    "PTQ-perchannel": 0.0
+  }
+}
