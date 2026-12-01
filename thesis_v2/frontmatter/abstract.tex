@@ -2,44 +2,31 @@
 \begin{center}{\fontsize{14}{17}\selectfont\bfseries ABSTRACT\par}\end{center}
 \vspace{0.6cm}
 
-\textbf{Background:} Lightweight convolutional networks for pneumonia detection on chest
-X-rays are trained, selected, calibrated and explained in 32-bit floating point (FP32),
-but are deployed as 8-bit integer (INT8) models to fit the memory of low-cost hardware.
-Whether the evidence gathered in FP32 still describes the deployed model is rarely
-checked.
-
-\textbf{Objective:} To test whether model choice, probability calibration and explanations
-established in FP32 transfer to the INT8 model that is actually deployed, and whether
-lost reliability can be restored.
-
-\textbf{Methods:} EfficientNet-B0, ResNet-18 and MobileNetV3-Small were trained with
-patient-grouped five-fold cross-validation on the original Kermany pediatric data
-(\TrainPool{} training images, \Patients{} patients); an image-level split would have placed
-\LeakPct\% of validation images with a training patient. Each model was converted with
-post-training quantization (PyTorch default and per-channel configurations) and, for two
-architectures, quantization-aware training (QAT). Only converted INT8 models were scored,
-on the official test set ($n=\TestN$) and \RsnaN{} adult RSNA images, at a decision
-threshold fixed on FP32 validation data. Size, latency and peak memory were measured on a
-CPU; occlusion explanations were compared with each model's FP32 explanation and with
-radiologist-drawn boxes. All rules were fixed in a protocol before results existed.
-
-\textbf{Results:} In FP32 the three models reached ROC-AUC \EffFpAuc, \ResFpAuc{} and
-\MnvFpAuc. INT8 effects depended on architecture. ResNet-18 with per-channel PTQ was formally
-equivalent to its FP32 model (AUC \ResPtqcAuc, specificity \ResPtqcSpec). EfficientNet-B0 lost
-specificity under post-training quantization (\EffFpSpec{} to \EffPtqcSpec) and largely
-recovered it with QAT (AUC \EffQatAuc, specificity \EffQatSpec; equivalence narrowly not shown),
-but QAT did not restore its
-explanations: agreement with the FP32 maps was \EffQatRhoKer{} on Kermany images (median over five folds), against
-\ResPtqcRhoKer{} for ResNet-18. MobileNetV3-Small collapsed under every INT8 method; on a
-diagnostic fold its QAT model reached AUC \DiagFakeAuc{} in simulation but \DiagConvAuc{}
-after conversion. The best
-FP32 model was not the best INT8 model, and file size did not predict runtime memory
-(EfficientNet-B0 INT8: \EffQatSize~MB, \EffQatRamOne~MB; ResNet-18 INT8: \ResPtqcSize~MB,
-\ResPtqcRamOne~MB per image).
-
-\textbf{Conclusion:} FP32 evidence does not reliably transfer to the deployed INT8 model.
-Model selection, calibration and explanations should be re-validated on the converted
-model itself, and simulated QAT accuracy should not be reported in its place.
+\noindent
+Lightweight convolutional neural networks for pneumonia detection on chest X-rays are trained,
+selected, calibrated and explained in 32-bit floating point (FP32), but are deployed as 8-bit
+integer (INT8) models on low-cost hardware. Whether the evidence gathered in FP32 still holds
+for the deployed integer model is rarely tested. This thesis examines whether model ranking,
+probability calibration and explanations transfer from FP32 to INT8, and whether
+quantization-aware training (QAT) restores what post-training quantization (PTQ) loses.
+EfficientNet-B0, ResNet-18 and MobileNetV3-Small were trained with patient-grouped five-fold
+cross-validation on the pediatric Kermany dataset (\TrainPool{} images, \Patients{} patients),
+since an image-level split would have placed \LeakPct\% of validation images with a training
+patient. Each model was converted with two PTQ configurations and, for two architectures, with
+QAT, and only the converted integer models were evaluated, on the official test set
+($n=\TestN$) and on \RsnaN{} adult RSNA images, at a decision threshold fixed on FP32
+validation data and under rules registered before any result was seen. All three FP32 models
+reached ROC-AUC between \ResFpAuc{} and \EffFpAuc, but their INT8 behaviour differed. ResNet-18 with per-channel
+PTQ was statistically equivalent to its FP32 model (AUC \ResPtqcAuc, specificity
+\ResPtqcSpec). EfficientNet-B0 lost specificity (\EffFpSpec{} to \EffPtqcSpec) and calibration
+(expected calibration error \EffFpEce{} to \EffPtqcEce) under PTQ; QAT largely restored its
+predictions (AUC \EffQatAuc, specificity \EffQatSpec) but not its explanations, whose occlusion
+maps agreed with the FP32 maps at a median Spearman $\rho$ of only \EffQatRhoKer{} over five
+folds, against \ResPtqcRhoKer{} for ResNet-18. MobileNetV3-Small failed under every INT8 method,
+and on a diagnostic fold its QAT model scored AUC \DiagFakeAuc{} in simulation but \DiagConvAuc{} after conversion.
+The best FP32 model was not the best INT8 model, and file size did not predict runtime memory.
+FP32 evidence therefore does not reliably transfer to the deployed model: model selection,
+calibration and explanations should be re-validated on the converted INT8 model itself.
 
 \vspace{0.4cm}
 \noindent\textbf{Keywords:} pneumonia detection, chest X-ray, INT8 quantization,

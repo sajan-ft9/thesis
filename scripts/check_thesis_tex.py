@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 T = Path(__file__).resolve().parents[1] / (sys.argv[1] if len(sys.argv) > 1 else "thesis_v2")
-STD_UPPER = {"LaTeX", "TeX", "Huge", "Large", "LARGE", "Delta", "UrlBreaks",
+STD_UPPER = {"Bigl", "Bigr", "Bigg", "Biggl", "Biggr", "LaTeX", "TeX", "Huge", "Large", "LARGE", "Delta", "UrlBreaks",
              "IEEEauthorblockN", "IEEEauthorblockA"}
 # Numbers quoted from cited literature or licences (not results of this study).
 QUOTED = {"70.5", "1.8", "4.0"}

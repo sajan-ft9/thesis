@@ -76,17 +76,126 @@ their radiologist boxes (drawn on $1024\times1024$ images) scale by $224/1024$.
 
 \section{Description of Algorithms/Mathematical Models}
 
-\subsection{Models and training}
+\subsection{Models}
 
-EfficientNet-B0, ResNet-18 and MobileNetV3-Small, pretrained on ImageNet, share one binary
-head: batch normalization, dropout (0.3), a 256-unit linear layer with ReLU, dropout (0.2) and
-a single output logit. All three are trained with the same recipe: AdamW (learning rate
-$3\times10^{-4}$, weight decay $10^{-4}$), batch size 32, binary cross-entropy with label
-smoothing 0.05, gradient clipping at 1.0, three warm-up epochs followed by cosine decay, the
-first five backbone stages frozen until epoch 8 (then unfrozen with the learning rate scaled
-by 0.1), at most 20 epochs, and early stopping on validation AUC with patience 7.
+Three convolutional neural networks (CNNs) were chosen because they represent the three
+building blocks most widely used in lightweight medical-imaging models and because each is
+known to react differently to quantization: plain residual convolutions (ResNet-18),
+depthwise-separable blocks with squeeze-and-excitation designed by compound scaling
+(EfficientNet-B0), and depthwise-separable blocks designed by neural architecture search for
+mobile CPUs (MobileNetV3-Small). All three were taken from \texttt{torchvision} with weights
+pretrained on ImageNet and adapted to the binary task by transfer learning.
+
+\textbf{ResNet-18} \cite{he2016} is a stack of residual blocks. Each block learns a residual
+mapping $\mathcal{F}$ that is added to its input through an identity shortcut,
+\begin{equation}
+\mathbf{y}=\mathcal{F}(\mathbf{x},\{W_i\})+\mathbf{x},
+\end{equation}
+where $\mathcal{F}$ consists of two $3\times3$ convolutions, each followed by batch
+normalization, with a ReLU between them and after the addition. A $7\times7$ stem convolution and
+max pooling are followed by four stages of two blocks each (64, 128, 256 and 512 channels) and
+global average pooling, which yields a 512-dimensional feature vector.
+
+\textbf{EfficientNet-B0} \cite{tan2019} is built from mobile inverted bottleneck (MBConv)
+blocks. Each block expands the channels with a $1\times1$ convolution, filters each channel
+separately with a $3\times3$ or $5\times5$ depthwise convolution, re-weights the channels with a
+squeeze-and-excitation (SE) module and projects back with a $1\times1$ convolution; a residual
+shortcut is used when input and output shapes match. The activation is SiLU (Swish),
+$\operatorname{SiLU}(x)=x\,\sigma(x)$. The SE module computes channel weights
+\begin{equation}
+\mathbf{s}=\sigma\!\bigl(W_2\,\delta(W_1\,\operatorname{GAP}(\mathbf{U}))\bigr),\qquad
+\tilde{\mathbf{U}}_c=s_c\,\mathbf{U}_c ,
+\end{equation}
+where $\operatorname{GAP}$ is global average pooling, $\delta$ a non-linearity and $\sigma$ the
+sigmoid. The network has seven MBConv stages found by architecture search and scaled jointly in
+depth, width and resolution, and ends in a 1280-dimensional feature vector.
+
+\textbf{MobileNetV3-Small} \cite{howard2019} also uses inverted residual blocks with depthwise
+convolutions and, in some blocks, SE modules, but its layout was found by platform-aware
+architecture search for mobile CPUs. It replaces Swish by the cheaper hard-swish,
+\begin{equation}
+\operatorname{h\text{-}swish}(x)=x\,\frac{\operatorname{ReLU6}(x+3)}{6},
+\end{equation}
+and ends in a 576-dimensional feature vector.
+
+\textbf{Classification head.} In every model, the original ImageNet classifier was replaced by
+the same binary head, applied to the pooled feature vector $\mathbf{h}$:
+batch normalization, dropout ($p=0.3$), a 256-unit linear layer with ReLU, dropout ($p=0.2$) and
+a linear layer with one output logit $z$. The predicted probability of pneumonia is
+\begin{equation}
+\hat{p}=\sigma(z)=\frac{1}{1+e^{-z}},\qquad
+z=\mathbf{w}_2^{\top}\,\operatorname{ReLU}\!\bigl(W_1\operatorname{BN}(\mathbf{h})+\mathbf{b}_1\bigr)+b_2 .
+\end{equation}
+Table~\ref{tab:models} summarises the three models.
+
+\begin{table}[htbp]
+\centering
+\caption{Models used in this study (with the binary head). Trainable parameters are those
+updated in the first training phase, while the first five backbone stages are frozen.}
+\label{tab:models}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Building block & Features & Parameters & Trainable (phase 1) \\
+\midrule
+ResNet-18 & Residual block & 512 & 11,309,121 & 8,526,337 \\
+EfficientNet-B0 & MBConv + SE, SiLU & 1280 & 4,338,301 & 4,029,641 \\
+MobileNetV3-Small & Inv.\ residual + SE, h-swish & 576 & 1,076,129 & 1,051,905 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training procedure}
+
+All three models were trained with one recipe, so that differences between them come from the
+architecture and not from tuning. Training is done separately in each of the five folds, with
+the fold's training patients for learning and its validation patients for model selection;
+the official test set is never used during training. The random seed of fold $k$ is $42+k$.
+Training ran on the Apple M1 GPU (PyTorch MPS backend).
+
+\textbf{Loss.} The loss is binary cross-entropy on the logit, with label smoothing
+$\varepsilon=0.05$, which softens the targets towards 0.5 and reduces over-confidence on noisy
+labels:
+\begin{equation}
+\tilde{y}=y(1-\varepsilon)+\tfrac{\varepsilon}{2},\qquad
+\mathcal{L}=-\frac{1}{N}\sum_{i=1}^{N}\Bigl[\tilde{y}_i\log\sigma(z_i)+(1-\tilde{y}_i)\log\bigl(1-\sigma(z_i)\bigr)\Bigr].
+\end{equation}
+
+\textbf{Optimiser and schedule.} AdamW is used (learning rate $\eta_0=3\times10^{-4}$, weight
+decay $10^{-4}$, batch size 32, gradient-norm clipping at 1.0). The learning rate rises linearly
+over $E_w=3$ warm-up epochs and then follows a cosine decay towards $\eta_{\min}=10^{-6}$ over the
+$E=20$ epochs:
+\begin{equation}
+\eta(e)=
+\begin{cases}
+\eta_0\,\dfrac{e+1}{E_w}, & e<E_w,\\[2mm]
+\max\!\Bigl(\eta_{\min},\ \tfrac{\eta_0}{2}\bigl(1+\cos\tfrac{\pi(e-E_w)}{E-E_w}\bigr)\Bigr), & e\geq E_w .
+\end{cases}
+\end{equation}
+
+\textbf{Two-phase transfer learning.} In the first phase the first five backbone stages are
+frozen, so that the pretrained low-level filters are kept while the head and the deeper stages
+adapt to chest X-rays. At epoch 8 the whole network is unfrozen and training continues with a new
+optimiser whose learning rate is scaled by 0.1, so that the pretrained weights are only
+fine-tuned.
+
+\textbf{Model selection.} After every epoch the model is evaluated on the fold's validation set;
+the checkpoint with the highest validation ROC-AUC is kept, and training stops early when the
+validation AUC has not improved for 7 epochs. The kept checkpoint is the FP32 model of that fold
+and the starting point of every INT8 variant. In summary, for each architecture and each fold
+$k=1,\dots,5$:
+\begin{enumerate}[noitemsep]
+\item Build the ImageNet-pretrained backbone with the binary head; freeze the first five stages.
+\item Train with augmentation, the smoothed loss and the warm-up/cosine schedule; unfreeze all
+  layers at epoch 8 with the learning rate scaled by 0.1.
+\item Keep the checkpoint with the best validation AUC; stop after 7 epochs without improvement.
+\item Fix the decision threshold on this FP32 model's validation outputs
+  (Section~\ref{sec:opoint}) and quantize it (Section~\ref{sec:quant}).
+\end{enumerate}
 
 \subsection{INT8 quantization}
+\label{sec:quant}
 
 An affine 8-bit quantizer maps a real value $x$ to an integer
 \begin{equation}

@@ -333,6 +333,214 @@ def fig_mnv3() -> None:
     fig.tight_layout()
     save(fig, "fig6_mobilenetv3_diagnostic", rows)
 
+# ================================================================ Thesis: one panel per image
+# Drawn at the printed size (text width 6.1 in) with 10 pt text so nothing is shrunk; the
+# combined figures above are kept for the paper.
+BIG = {"font.size": 10, "axes.titlesize": 11, "axes.labelsize": 10, "xtick.labelsize": 9.5,
+       "ytick.labelsize": 9.5, "legend.fontsize": 9.5}
+
+
+def _pooled(m: str, v: str):
+    y, p = [], []
+    for k in range(5):
+        d = np.load(R / f"ptq/{m}_kfold{k}.npz")
+        y.append(d["labels__test"])
+        p.append(sig(d[f"{v}__test"]))
+    return np.concatenate(y), np.concatenate(p)
+
+
+def thesis_rq1(analysis: dict) -> None:
+    metrics = [("auc", "ROC-AUC", (0.2, 1.0)), ("ece", "ECE (lower = better)", (0, 0.4)),
+               ("spec", "Specificity", (0, 1.0))]
+    short = {"FP32": "FP32", "PTQ-default": "PTQ\ndef.", "PTQ-perchannel": "PTQ\nper-ch.", "QAT": "QAT"}
+    rng = np.random.default_rng(0)
+    with plt.rc_context(BIG):
+        for m in MODELS:
+            folds = analysis["per_fold"][m]
+            fig, axes = plt.subplots(1, 3, figsize=(6.1, 2.9))
+            for ax, (key, label, lim) in zip(axes, metrics):
+                fp_mean = None
+                for xi, v in enumerate(VARIANTS):
+                    if v not in folds[0]["variants"]:
+                        ax.text(xi, lim[0] + 0.03 * (lim[1] - lim[0]), "not\nrun", ha="center", va="bottom",
+                                color=INK2, fontsize=8.5)
+                        continue
+                    t = [f["variants"][v]["test"] for f in folds]
+                    vals = np.array([x["auc"] if key == "auc" else x["ece"] if key == "ece"
+                                     else x["deployed"]["specificity"] for x in t])
+                    if v == "FP32":
+                        fp_mean = vals.mean()
+                    ax.scatter(xi + rng.uniform(-0.12, 0.12, len(vals)), vals, s=30, color=VCOLOR[v],
+                               edgecolor="white", linewidth=0.8, zorder=3)
+                    ax.plot([xi - 0.28, xi + 0.28], [vals.mean()] * 2, color=INK, linewidth=2, zorder=4)
+                if fp_mean is not None:
+                    ax.axhline(fp_mean, color=RULE, linewidth=1, zorder=1)
+                ax.set_ylim(*lim)
+                ax.set_xlim(-0.6, len(VARIANTS) - 0.4)
+                ax.set_xticks(range(len(VARIANTS)))
+                ax.set_xticklabels([short[v] for v in VARIANTS], fontsize=8.5)
+                ax.grid(axis="x", visible=False)
+                ax.set_title(label, fontsize=10)
+            fig.tight_layout()
+            save(fig, f"thesis_fig_rq1_{m}", [])
+
+
+def thesis_reliability() -> None:
+    show = {"efficientnet_b0": ["FP32", "PTQ-perchannel", "QAT"],
+            "resnet18": ["FP32", "PTQ-default", "PTQ-perchannel"],
+            "mobilenetv3_small": ["FP32", "PTQ-perchannel", "QAT"]}
+    edges = np.linspace(0, 1, 11)
+    with plt.rc_context(BIG):
+        for m in MODELS:
+            fig, ax = plt.subplots(figsize=(4.6, 4.2))
+            ax.plot([0, 1], [0, 1], color=RULE, linewidth=1, zorder=1, label="Perfect calibration")
+            for v in show[m]:
+                y, p = _pooled(m, v)
+                xs, ys = [], []
+                for lo, hi in zip(edges[:-1], edges[1:]):
+                    mask = (p >= lo) & ((p < hi) if hi < 1 else (p <= hi))
+                    if mask.sum() >= 20:
+                        xs.append(p[mask].mean())
+                        ys.append(y[mask].mean())
+                single = len(xs) == 1 and v != "QAT"
+                ax.plot(xs, ys, color=VCOLOR[v], linewidth=2.2, marker="o", markersize=11 if single else 5.5,
+                        markerfacecolor="white" if single else VCOLOR[v],
+                        markeredgecolor=VCOLOR[v] if single else "white", markeredgewidth=1.8 if single else 0.8,
+                        label=VLABEL[v].replace("\n", " "), zorder=2 if single else 3)
+            ax.set_xlim(0, 1)
+            ax.set_ylim(0, 1)
+            ax.set_aspect("equal")
+            ax.set_xlabel("Predicted probability of pneumonia")
+            ax.set_ylabel("Observed frequency of pneumonia")
+            ax.legend(loc="upper left")
+            fig.tight_layout()
+            save(fig, f"thesis_fig_reliability_{m}", [])
+
+
+def thesis_efficiency() -> None:
+    eff = json.loads((R / "efficiency/efficiency.json").read_text())
+    b1 = json.loads((R / "efficiency/memory_batch1.json").read_text())["models"]
+    configs = [("efficientnet_b0", "FP32"), ("efficientnet_b0", "QAT"), ("resnet18", "FP32"),
+               ("resnet18", "PTQ-perchannel"), ("mobilenetv3_small", "FP32")]
+    labels = [f"{MLABEL[m]} {VLABEL[v].replace(chr(10), ' ')}" for m, v in configs]
+    panels = [("size", "File size (MB)", lambda m, v: eff[m][v]["size_mb"]),
+              ("memory", "Peak memory increase, single image (MB)", lambda m, v: b1[m][v]["total_mb"]),
+              ("latency", "Latency, single image (ms)", lambda m, v: eff[m][v]["latency_mean_ms"])]
+    ypos = np.arange(len(configs))[::-1]
+    with plt.rc_context(BIG):
+        for key, title, get in panels:
+            fig, ax = plt.subplots(figsize=(6.1, 2.3))
+            vals = [get(m, v) for m, v in configs]
+            ax.barh(ypos, vals, height=0.6, color=[VCOLOR[v] for _, v in configs], zorder=3)
+            for y, val in zip(ypos, vals):
+                ax.text(val + max(vals) * 0.01, y, f"{val:.1f}", va="center", fontsize=9, color=INK)
+            ax.set_yticks(ypos)
+            ax.set_yticklabels(labels)
+            ax.set_xlabel(title)
+            ax.set_xlim(0, max(vals) * 1.15)
+            ax.grid(axis="y", visible=False)
+            fig.tight_layout()
+            save(fig, f"thesis_fig_efficiency_{key}", [])
+
+
+def thesis_agreement() -> None:
+    configs = [("efficientnet_b0", "PTQ-perchannel"), ("efficientnet_b0", "QAT"),
+               ("resnet18", "PTQ-default"), ("resnet18", "PTQ-perchannel")]
+    labels = [f"{MLABEL[m]} {VLABEL[v].replace(chr(10), ' ')}" for m, v in configs]
+    ypos = np.arange(len(configs))[::-1]
+    with plt.rc_context(BIG):
+        for key, getter in (("kermany", kermany_agreement), ("rsna", rsna_agreement)):
+            fig, ax = plt.subplots(figsize=(6.1, 2.4))
+            for y, (m, v) in zip(ypos, configs):
+                xs = [x for x in (getter(m, v, k) for k in range(5)) if x is not None]
+                med = float(np.median(xs))
+                ax.plot([min(xs), max(xs)], [y, y], color=VCOLOR[v], linewidth=1.2, alpha=0.6, zorder=1)
+                ax.scatter(xs, [y] * len(xs), s=30, color=VCOLOR[v], alpha=0.8, edgecolor="none", zorder=2)
+                ax.plot([med, med], [y - 0.3, y + 0.3], color=VCOLOR[v], linewidth=3, zorder=3)
+            ax.set_xlim(0, 1)
+            ax.set_yticks(ypos)
+            ax.set_yticklabels(labels)
+            ax.set_xlabel("Median Spearman ρ between INT8 and FP32 occlusion maps")
+            ax.grid(axis="y", visible=False)
+            fig.tight_layout()
+            save(fig, f"thesis_fig_agreement_{key}", [])
+
+
+def thesis_examples() -> None:
+    eff = np.load(R / "rq3/efficientnet_b0_grids.npz")
+    res = np.load(R / "rq3/resnet18_grids.npz")
+    pids = list(eff["patient_ids"])
+    rho = np.array([spearmanr(a.ravel(), b.ravel()).statistic if np.ptp(a) > 0 and np.ptp(b) > 0 else np.nan
+                    for a, b in zip(eff["PTQ-perchannel__grid"], eff["FP32__grid"])])
+    med = np.nanmedian(rho)
+    pick = list(np.argsort(np.abs(np.nan_to_num(rho, nan=9) - med))[:3])
+    boxes = load_boxes()
+    cols = [("X-ray and radiologist boxes", None, None),
+            ("EfficientNet-B0 FP32", eff, "FP32"), ("EfficientNet-B0 PTQ per-channel", eff, "PTQ-perchannel"),
+            ("EfficientNet-B0 QAT", eff, "QAT"), ("ResNet-18 FP32", res, "FP32"),
+            ("ResNet-18 PTQ per-channel", res, "PTQ-perchannel")]
+    cmap = LinearSegmentedColormap.from_list("blue_seq", ["#ffffff", "#9ec5f4", "#2a78d6", "#104281"])
+    with plt.rc_context(BIG):
+        for n, i in enumerate(pick, 1):
+            pid = pids[i]
+            img = np.asarray(Image.open(ROOT / f"data/processed/rsna_external/PNEUMONIA/{pid}.png").convert("L"))
+            fig, axes = plt.subplots(2, 3, figsize=(6.1, 4.4))
+            for ax, (title, src, v) in zip(axes.ravel(), cols):
+                ax.imshow(img, cmap="gray", vmin=0, vmax=255)
+                if src is not None:
+                    amap = np.clip(grid_to_map(src[f"{v}__grid"][i]), 0, None)
+                    if amap.max() > 0:
+                        amap = amap / amap.max()
+                    ax.imshow(amap, cmap=cmap, alpha=0.6, vmin=0, vmax=1)
+                for x, y, w, h in boxes[pid]:
+                    ax.add_patch(Rectangle((x, y), w, h, fill=False, edgecolor="#e34948", linewidth=1.4))
+                ax.set_xticks([])
+                ax.set_yticks([])
+                ax.grid(False)
+                for sp in ax.spines.values():
+                    sp.set_visible(False)
+                ax.set_title(title, fontsize=9)
+            fig.tight_layout()
+            save(fig, f"thesis_fig_examples_case{n}", [])
+
+
+def thesis_mnv3() -> None:
+    d = json.loads((R / "diagnostics/mnv3_diagnostic.json").read_text())
+    bars = [("FP32", d["FP32"]["test"]["auc"], "FP32", False),
+            ("QAT\nsimulated", d["D1"]["fake_quant_eval"]["test"]["auc"], "QAT", True),
+            ("QAT\ndeployed", d["D1"]["converted_int8"]["test"]["auc"], "QAT", False),
+            ("PTQ per-channel\ndeployed", d["D2"]["none (PTQ-perchannel)"]["test"]["auc"], "PTQ-perchannel", False)]
+    with plt.rc_context(BIG):
+        fig, a = plt.subplots(figsize=(6.1, 2.8))
+        for x, (lab, val, v, hatch) in enumerate(bars):
+            a.bar(x, val, width=0.55, color="white" if hatch else VCOLOR[v], edgecolor=VCOLOR[v],
+                  hatch="////" if hatch else None, linewidth=1.4, zorder=3)
+            a.text(x, val + 0.02, f"{val:.3f}", ha="center", va="bottom", fontsize=9)
+        a.axhline(0.5, color=RULE, linewidth=1)
+        a.set_xticks(range(len(bars)))
+        a.set_xticklabels([x[0] for x in bars])
+        a.set_ylim(0, 1.08)
+        a.set_ylabel("Test ROC-AUC")
+        a.grid(axis="x", visible=False)
+        fig.tight_layout()
+        save(fig, "thesis_fig_mnv3_simulated", [])
+
+        ks = list(range(len(d["D3"])))
+        aucs = [d["D3"][f"blocks 0..{k} INT8"]["test"]["auc"] for k in ks]
+        fig, b = plt.subplots(figsize=(6.1, 2.8))
+        b.axhline(d["FP32"]["test"]["auc"], color=VCOLOR["FP32"], linewidth=1.4)
+        b.text(len(ks) - 1, d["FP32"]["test"]["auc"] - 0.03, "FP32", color=INK2, ha="right", va="top")
+        b.axhline(0.5, color=RULE, linewidth=1)
+        b.text(len(ks) - 1, 0.52, "chance", color=INK2, ha="right", va="bottom")
+        b.plot(ks, aucs, color=VCOLOR["PTQ-perchannel"], linewidth=2.2, marker="o", markersize=6,
+               markeredgecolor="white", markeredgewidth=0.8, zorder=3)
+        b.set_xticks(ks)
+        b.set_xlabel("Last feature block quantized (blocks 0 to k in INT8, the rest in FP32)")
+        b.set_ylabel("Test ROC-AUC")
+        b.set_ylim(0, 1)
+        fig.tight_layout()
+        save(fig, "thesis_fig_mnv3_depth", [])
+
 
 def main() -> None:
     analysis = json.loads((R / "analysis/ptq_analysis.json").read_text())
@@ -342,6 +550,12 @@ def main() -> None:
     fig_agreement()
     fig_examples()
     fig_mnv3()
+    thesis_rq1(analysis)
+    thesis_reliability()
+    thesis_efficiency()
+    thesis_agreement()
+    thesis_examples()
+    thesis_mnv3()
 
 
 if __name__ == "__main__":

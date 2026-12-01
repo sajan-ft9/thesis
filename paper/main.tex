@@ -30,7 +30,7 @@ Institute of Science and Technology, Tribhuvan University, Lalitpur, Nepal}}
 \begin{abstract}
 Lightweight convolutional networks for pneumonia detection on chest X-rays are selected,
 calibrated and explained in 32-bit floating point (FP32) but deployed as 8-bit integer (INT8)
-models. We test whether this FP32 evidence transfers to the deployed model. EfficientNet-B0,
+models. This study tests whether that FP32 evidence transfers to the deployed model. EfficientNet-B0,
 ResNet-18 and MobileNetV3-Small were trained with patient-grouped five-fold cross-validation on
 the pediatric Kermany dataset, converted with post-training quantization (PTQ) in two
 configurations and with quantization-aware training (QAT), and evaluated only as converted
@@ -57,7 +57,7 @@ Pneumonia killed 740{,}180 children under five in 2019 \cite{who2022}, and chest
 reading expertise is scarce where the burden is highest. Lightweight CNNs make automated
 screening feasible on low-cost hardware \cite{benmalek2025}, usually after
 conversion to 8-bit integers, which shrinks models about fourfold and speeds up CPU inference
-\cite{jacob2018,krishnamoorthi2018}. Quantization also changes the arithmetic of every layer, so
+\cite{jacob2018}. Quantization also changes the arithmetic of every layer, so
 the deployed model is not the model that was evaluated. Yet the model choice, the decision
 threshold, the probability calibration and the explanations shown to clinicians are all
 established in FP32.
@@ -67,29 +67,44 @@ classifiers in an architecture-dependent way and that QAT recovers them \cite{oz
 Whether the FP32 model choice and the FP32 explanations survive, and whether accuracy measured
 on a simulated (fake-quantized) QAT model matches the deployed integer model, have not been
 tested for pediatric CXR. This paper tests all of them in one pre-specified evaluation in which
-only converted INT8 models are scored. We show that QAT can restore a model's predictions
+only converted INT8 models are scored. The results show that QAT can restore a model's predictions
 without restoring its explanations, document a case in which a QAT model that is healthy in
 simulation fails after conversion, measure explanation drift against radiologist-marked
 pathology, and report runtime memory separately from file size.
 
 \section{Related Work}
 
-PTQ at 8 bits with per-channel weights usually stays close to float accuracy
-\cite{krishnamoorthi2018,nagel2021}, but depthwise-separable networks are a known exception:
-MobileNetV1 collapses under standard 8-bit quantization \cite{sheng2018}, which Nagel et al.\
-attribute to uneven per-channel ranges and correct with cross-layer equalization
-\cite{nagel2019}. INT8 can reverse the FP32 order of models \cite{kotla2026}, and PTQ changes
-Grad-CAM explanations, with ResNet-18 stable and EfficientNet-B0 the most fragile, on non-medical
-data \cite{rabbi2026}. Saliency maps localise CXR pathology poorly even in FP32
-\cite{arun2021,saporta2022}. Splitting medical images rather than patients inflates accuracy
-\cite{tampu2022}, and CXR models exploit site-specific cues \cite{zech2018}. For pediatric
-pneumonia, lightweight CNNs have been benchmarked and run on edge hardware \cite{benmalek2025},
-without evaluating calibration, explanations or quantization effects on them.
+INT8 PTQ with per-channel weights usually stays close to float accuracy \cite{jacob2018,nagel2019},
+but these results report top-1 accuracy on natural images and do not examine calibration or
+explanations. Depthwise-separable networks are a known exception: MobileNetV1 collapses under
+standard 8-bit quantization \cite{sheng2018}, which Nagel et al.\ attribute to uneven per-channel
+ranges and correct with cross-layer equalization \cite{nagel2019}; both studies are limited to
+ImageNet classifiers. For medical images, Ozdemir and Li showed that INT8 PTQ degrades
+discrimination and calibration in an architecture-dependent way and that QAT recovers them
+\cite{ozdemir2026}, but did not examine whether the FP32 model choice or the explanations survive.
+INT8 can reverse the FP32 ranking of models \cite{kotla2026}, a result so far shown on mammography
+only, and PTQ changes Grad-CAM explanations, with ResNet-18 stable and EfficientNet-B0 the most
+fragile \cite{rabbi2026}, on non-medical data and without radiologist ground truth. Saliency maps
+localise CXR pathology poorly even in FP32 \cite{arun2021,saporta2022}, but both benchmarks
+evaluate floating-point models only. Splitting medical images rather than patients inflates
+accuracy \cite{tampu2022}, and CXR models exploit site-specific cues \cite{zech2018}; many
+pediatric CXR studies still split the Kermany data by image. Lightweight CNNs for pediatric
+pneumonia have been benchmarked and run on edge hardware \cite{benmalek2025}, without evaluating
+calibration, explanations or the effect of quantization on them.
 
 \section{Methods}
 
+\subsection{Differences from prior work}
+The design addresses the gaps above in six ways: (i) folds are split by patient, not by image;
+(ii) only converted integer models are scored, never fake-quantized simulations; (iii) the
+decision threshold is fixed on FP32 validation data and carried over unchanged to INT8, as in
+deployment; (iv) calibration, model ranking and explanations are evaluated together with
+discrimination; (v) explanation drift is measured both against the model's own FP32 map and
+against radiologist boxes, in-domain and on external data; and (vi) all decision rules were fixed
+in a protocol before any result existed.
+
 \subsection{Data and patient-grouped splits}
-We used the original Kermany release \cite{kermany2018}, whose file names identify the patient:
+The original Kermany release \cite{kermany2018} was used, whose file names identify the patient:
 \TrainPool{} training images from \Patients{} patients after removing \TrainDups{} duplicates,
 and the official test set ($n=\TestN$; \TestNormal{} normal, \TestPneu{} pneumonia). Folds were
 built with stratified group $k$-fold ($k=5$) by patient; an image-level split would have placed
@@ -104,21 +119,48 @@ early stopping on validation AUC). Each fold's checkpoint was converted with PyT
 \texttt{qnnpack} backend in three ways: PTQ with PyTorch's default configuration (as in
 \cite{ozdemir2026}), PTQ with per-channel weights and histogram activation ranges, and, for
 EfficientNet-B0 and MobileNetV3-Small, QAT (three epochs from the per-channel PTQ starting point,
-then conversion). Calibration used 512 validation images.
+then conversion). Calibration used 512 validation images. A real value $x$ is mapped to an
+8-bit integer $q$ with scale $s$ and zero point $z$, and is recovered approximately as $\hat{x}$:
+\begin{equation}
+q=\operatorname{clamp}\!\left(\left\lfloor x/s \right\rceil + z,\; q_{\min},\, q_{\max}\right),
+\qquad \hat{x}=s\,(q-z).
+\label{eq:quant}
+\end{equation}
+Per-tensor quantization uses one $(s,z)$ per weight tensor; per-channel quantization uses one
+symmetric scale $s_c$ (with $z=0$) per output channel $c$, $s_c=\max|W_c|/127$.
 
 \subsection{Evaluation protocol}
 Research questions, hypotheses and decision rules were fixed in a protocol before any result
 existed; later changes are logged. The decision threshold is the highest FP32 validation
-threshold with sensitivity $\geq 0.95$, carried over unchanged to every INT8 variant, as in
-deployment. We report ROC-AUC, top-label ECE (10 bins), and specificity and sensitivity at that
-threshold. An INT8 variant is \emph{within margins} if, on fold means, $\Delta$AUC $\geq -0.01$,
+threshold that keeps sensitivity at or above 0.95, carried over unchanged to every INT8 variant,
+as in deployment:
+\begin{equation}
+t^{*}=\max\left\{\,t \;:\; \mathrm{Sens}^{\mathrm{FP32}}_{\mathrm{val}}(t)\geq 0.95\,\right\}.
+\label{eq:thr}
+\end{equation}
+ROC-AUC, specificity and sensitivity at $t^{*}$, and the top-label expected calibration error
+are reported, with $n$ predictions grouped into $B=10$ equal-width confidence bins $\mathcal{B}_b$:
+\begin{equation}
+\mathrm{ECE}=\sum_{b=1}^{B}\frac{|\mathcal{B}_b|}{n}\,\bigl|\operatorname{acc}(\mathcal{B}_b)-\operatorname{conf}(\mathcal{B}_b)\bigr|.
+\label{eq:ece}
+\end{equation} An INT8 variant is \emph{within margins} if, on fold means, $\Delta$AUC $\geq -0.01$,
 $\Delta$ECE $\leq +0.02$ and $\Delta$specificity $\geq -0.05$; it is \emph{collapsed} if mean
-AUC $<0.90$. Models are ranked by mean specificity among those with AUC $\geq 0.90$, size
+AUC $<0.90$. Formal equivalence uses two one-sided tests: with $\Delta=m_{\mathrm{INT8}}-m_{\mathrm{FP32}}$
+for metric $m$ and margin $\delta_m$, a variant is equivalent if the 90\% bootstrap CI of $\Delta$
+lies entirely inside the margin (e.g.\ $\mathrm{CI}_{90}(\Delta\mathrm{AUC})\subset[-0.01,\infty)$).
+Models are ranked by mean specificity among those with AUC $\geq 0.90$, size
 $<50$~MB and peak RAM $<2$~GB. Post-hoc recalibration (temperature scaling and threshold
 re-selection on the quantized model's validation outputs) was tested without retraining.
-Explanations are occlusion maps ($32\times32$ patch, stride 16), computed on the real INT8
-model; we report their Spearman agreement with the same model's FP32 map and the share of
-attribution inside radiologist boxes. Efficiency was measured on an Apple M1 CPU in isolated
+Explanations are occlusion maps computed on the real INT8 model: for each of the $13\times13$
+positions $p$ of a $32\times32$ zero patch (stride 16), the attribution is the drop of the logit
+$f$ when the patch $x_{(p)}$ is occluded, and pixel attributions $a_i$ average the overlapping
+patches. Agreement is the Spearman correlation of the INT8 and FP32 grids, and box energy is the
+share of positive attribution inside the radiologist boxes $\mathcal{R}$:
+\begin{gather}
+g_p=f(x)-f\bigl(x_{(p)}\bigr),\qquad
+E=\frac{\sum_{i\in\mathcal{R}}a_i^{+}}{\sum_{i}a_i^{+}},\label{eq:occ}\\
+\rho=\operatorname{Spearman}\bigl(g^{\mathrm{INT8}},\,g^{\mathrm{FP32}}\bigr).\label{eq:rho}
+\end{gather} Efficiency was measured on an Apple M1 CPU in isolated
 processes on an idle machine (median of five runs).
 
 \section{Results}
@@ -274,7 +316,7 @@ training recipe and seed, the validation set was easier than the test set, the e
 analysis used coarse occlusion maps, and radiologist boxes were available only for
 adult images. Cross-layer equalization \cite{nagel2019} was not tested for MobileNetV3-Small.
 
-\section{Conclusion}
+\section{Conclusion and Future Work}
 
 FP32 evidence about lightweight pneumonia classifiers does not reliably transfer to their INT8
 deployment. ResNet-18 carried its behaviour over, EfficientNet-B0 needed QAT for its predictions
@@ -283,18 +325,22 @@ selection, decision thresholds, calibration and explanations should be re-establ
 converted integer model, and simulated QAT accuracy should not be reported in its place. Code,
 protocol and all result files are released with the study.
 
+Future work should (i) repeat the evaluation on a physical edge device and on the x86
+\texttt{fbgemm} backend, (ii) test cross-layer equalization and other range-balancing methods on
+MobileNetV3-Small, (iii) add an explanation-preserving term to the QAT objective so that
+predictions and explanations are restored together, and (iv) evaluate explanations against
+in-domain pediatric localisation labels and in a clinical reader study.
+
 \begin{thebibliography}{99}
 \bibitem{who2022} World Health Organization, ``Pneumonia in children,'' Fact sheet, Nov.~2022. [Online]. Available: \url{https://www.who.int/news-room/fact-sheets/detail/pneumonia}
 \bibitem{kermany2018} D.~S. Kermany \emph{et al.}, ``Identifying medical diagnoses and treatable diseases by image-based deep learning,'' \emph{Cell}, vol.~172, no.~5, pp.~1122--1131, 2018.
 \bibitem{benmalek2025} E.~Benmalek \emph{et al.}, ``Edge-based real-time diagnosis of pediatric pneumonia using lightweight CNNs and chest X-rays,'' \emph{Res. Biomed. Eng.}, vol.~41, art.~60, 2025.
 \bibitem{jacob2018} B.~Jacob \emph{et al.}, ``Quantization and training of neural networks for efficient integer-arithmetic-only inference,'' in \emph{Proc. IEEE/CVF CVPR}, 2018, pp.~2704--2713.
-\bibitem{krishnamoorthi2018} R.~Krishnamoorthi, ``Quantizing deep convolutional networks for efficient inference: A whitepaper,'' arXiv:1806.08342, 2018.
 \bibitem{ozdemir2026} O.~B. Ozdemir and R.~Li, ``Bridging the reliability gap: INT8 quantization effects on discrimination and calibration in medical imaging,'' in \emph{Proc. CHIL}, PMLR vol.~333, 2026, pp.~952--965.
-\bibitem{nagel2021} M.~Nagel \emph{et al.}, ``A white paper on neural network quantization,'' arXiv:2106.08295, 2021.
 \bibitem{sheng2018} T.~Sheng \emph{et al.}, ``A quantization-friendly separable convolution for MobileNets,'' in \emph{EMC$^2$ Workshop at ASPLOS}, 2018.
 \bibitem{nagel2019} M.~Nagel, M.~van Baalen, T.~Blankevoort, and M.~Welling, ``Data-free quantization through weight equalization and bias correction,'' in \emph{Proc. IEEE/CVF ICCV}, 2019, pp.~1325--1334.
-\bibitem{kotla2026} A.~Kotla and J.~T. Gomez, ``Detecting unreliable classifications from quantized models,'' arXiv:2610.18575, 2026.
-\bibitem{rabbi2026} K.~K. Rabbi, M.~Z.~A.~Z. Farabe, and M.~S. Rahman, ``Same predictions, different reasons: The effect of quantization on model explanations,'' arXiv:2607.22872, 2026.
+\bibitem{kotla2026} A.~Kotla and J.~T. Gomez, ``Detecting unreliable classifications from quantized models,'' arXiv preprint arXiv:2610.18575, 2026.
+\bibitem{rabbi2026} K.~K. Rabbi, M.~Z.~A.~Z. Farabe, and M.~S. Rahman, ``Same predictions, different reasons: The effect of quantization on model explanations,'' arXiv preprint arXiv:2607.22872, 2026.
 \bibitem{arun2021} N.~Arun \emph{et al.}, ``Assessing the trustworthiness of saliency maps for localizing abnormalities in medical imaging,'' \emph{Radiol. Artif. Intell.}, vol.~3, no.~6, e200267, 2021.
 \bibitem{saporta2022} A.~Saporta \emph{et al.}, ``Benchmarking saliency methods for chest X-ray interpretation,'' \emph{Nat. Mach. Intell.}, vol.~4, pp.~867--878, 2022.
 \bibitem{tampu2022} I.~E. Tampu, A.~Eklund, and N.~Haj-Hosseini, ``Inflation of test accuracy due to data leakage in deep learning-based classification of OCT images,'' \emph{Sci. Data}, vol.~9, art.~580, 2022.

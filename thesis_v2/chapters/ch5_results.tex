@@ -24,15 +24,41 @@ training run to the next.
 
 \subsection{RQ1: what INT8 quantization does}
 
-Figure~\ref{fig:rq1} shows every fold; Tables~\ref{tab:rq1abs} and~\ref{tab:rq1delta} give
-the means and the changes from FP32.
+Figures~\ref{fig:rq1}--\ref{fig:rq1mnv} show every fold, one figure per model;
+Tables~\ref{tab:rq1abs} and~\ref{tab:rq1delta} give the means and the changes from FP32.
+
+\textbf{How to read Figures~\ref{fig:rq1}--\ref{fig:rq1mnv}.} Each figure has three panels: ROC-AUC
+(higher is better), ECE (lower is better) and specificity at the deployed threshold (higher is
+better). Within a panel, each column is one precision variant; each coloured dot is one of the
+five cross-validation folds, evaluated on the same official test set ($n=\TestN$); the black bar
+is the mean over folds, and the grey horizontal line marks the FP32 mean, so a variant that
+preserves the FP32 behaviour has its dots on that line. ``Not run'' marks a variant that was not
+part of the design for that model.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{fig1_rq1_quantization_effects}
-\caption{Effect of each INT8 method on ROC-AUC, ECE and specificity at the deployed
-operating point, per fold (official test set).}
+\includegraphics[width=\linewidth]{thesis_fig_rq1_efficientnet_b0}
+\caption{EfficientNet-B0: ROC-AUC, ECE and specificity of each variant on the official test set,
+one dot per fold. Default PTQ collapses; per-channel PTQ keeps AUC but loses calibration and
+specificity, unevenly across folds; QAT returns close to FP32.}
 \label{fig:rq1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{thesis_fig_rq1_resnet18}
+\caption{ResNet-18: ROC-AUC, ECE and specificity of each variant on the official test set, one
+dot per fold. Both PTQ configurations stay close to FP32 (QAT was not needed and not run).}
+\label{fig:rq1res}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{thesis_fig_rq1_mobilenetv3_small}
+\caption{MobileNetV3-Small: ROC-AUC, ECE and specificity of each variant on the official test
+set, one dot per fold. Every INT8 variant, including QAT, collapses: specificity is close to
+zero, i.e.\ almost every image is called pneumonia.}
+\label{fig:rq1mnv}
 \end{figure}
 
 \input{tables/tab_rq1_absolute}
@@ -60,15 +86,67 @@ into a usable model, and not for MobileNetV3-Small, where neither configuration 
 supported for EfficientNet-B0: per-channel PTQ changes AUC by \EffPtqcdAuc{} but multiplies ECE
 by about four. For ResNet-18 neither quantity degrades.
 
-\textbf{Calibration in detail.} Figure~\ref{fig:reliability} shows that per-channel PTQ makes
-EfficientNet-B0 overestimate the probability of pneumonia across the whole range (its curve
-lies below the diagonal), while its QAT version tracks the FP32 curve. MobileNetV3-Small's INT8 models place almost every prediction above 0.9.
+\textbf{Calibration in detail.} ECE summarises calibration in one number;
+reliability diagrams (Figures~\ref{fig:reliability}--\ref{fig:relmnv}) show where it goes wrong.
+The test predictions of all five folds are pooled and grouped into ten equal-width bins of
+predicted probability; for each bin with at least 20 predictions, the mean predicted probability
+(horizontal axis) is plotted against the fraction of those images that truly show pneumonia
+(vertical axis). A perfectly calibrated model lies on the grey diagonal. A point \emph{below} the
+diagonal means the model is over-confident about pneumonia (for that group of images it predicts
+a higher probability of pneumonia than the fraction of them that actually have it); a point \emph{above} it means the model
+under-estimates pneumonia. Most predictions fall into the lowest and the highest bin, so the
+middle bins rest on fewer images and are noisier, and ECE, which weights each bin by its size, is
+driven mainly by the two extreme bins.
+
+\textbf{EfficientNet-B0} (Figure~\ref{fig:reliability}). The FP32 curve follows the diagonal
+closely in the extreme bins and dips below it in the middle. Per-channel PTQ moves the whole curve
+far below the diagonal: images given a pneumonia probability in the middle of the range are in fact
+almost all normal. Quantization has shifted the model's outputs upwards, so normal images receive
+high pneumonia probabilities; at the threshold fixed on FP32 this is exactly what lowers
+specificity from \EffFpSpec{} to \EffPtqcSpec. After QAT the curve lies close to the FP32 curve
+again, which matches the recovery of ECE (\EffQatEce) and specificity (\EffQatSpec).
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{fig2_reliability}
-\caption{Reliability diagrams on the official test set, five folds pooled.}
+\includegraphics[width=0.72\linewidth]{thesis_fig_reliability_efficientnet_b0}
+\caption{Reliability diagram of EfficientNet-B0 on the official test set (five folds pooled).
+Per-channel PTQ (green) lies far below the diagonal, i.e.\ it overestimates the probability of
+pneumonia; QAT (yellow) restores the FP32 curve (blue).}
 \label{fig:reliability}
+\end{figure}
+
+\textbf{ResNet-18} (Figure~\ref{fig:relres}). The per-channel PTQ curve is almost
+indistinguishable from the FP32 curve, so per-channel quantization preserves not only the ECE value
+but the shape of the model's probability estimates. Both lie somewhat below the diagonal in the
+middle bins, a mild over-confidence that ResNet-18 already has in FP32. Default PTQ changes the
+shape: its curve lies above the diagonal in the lower and middle range, i.e.\ it under-estimates
+pneumonia for uncertain images. Its ECE still stays within the margin because these middle bins
+hold few predictions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{thesis_fig_reliability_resnet18}
+\caption{Reliability diagram of ResNet-18 on the official test set (five folds pooled).
+Per-channel PTQ (green) reproduces the FP32 curve (blue); default PTQ (orange) changes its shape
+and under-estimates pneumonia for uncertain images.}
+\label{fig:relres}
+\end{figure}
+
+\textbf{MobileNetV3-Small} (Figure~\ref{fig:relmnv}). The FP32 model is the least well calibrated of
+the three in the middle range (its curve lies below the diagonal), although its extreme bins are
+reliable. Its INT8 models no longer produce a spread of probabilities at all: per-channel PTQ
+places every bin with enough predictions above 0.9, so only one point (ring) remains, and QAT
+leaves only two points at the top of the range. In both cases more than a third of the images
+given a pneumonia probability above 0.9 are in fact normal, which is the collapse seen in
+Figure~\ref{fig:rq1mnv}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{thesis_fig_reliability_mobilenetv3_small}
+\caption{Reliability diagram of MobileNetV3-Small on the official test set (five folds pooled).
+Both INT8 variants put almost every prediction above 0.9, so per-channel PTQ (green ring) is a
+single point, which coincides with the top point of QAT (yellow).}
+\label{fig:relmnv}
 \end{figure}
 
 \textbf{External data.} On the adult RSNA subset (Table~\ref{tab:rsna}), the same pattern holds.
@@ -106,8 +184,23 @@ proxy for the memory a model needs, and the speed gain from INT8 depends on the 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{fig3_efficiency}
-\caption{File size, single-image peak memory increase and latency of the deployable models.}
+\begin{subfigure}{\linewidth}\centering
+\includegraphics[width=\linewidth]{thesis_fig_efficiency_size}
+\caption{File size of the saved TorchScript model.}
+\end{subfigure}\par\medskip
+\begin{subfigure}{\linewidth}\centering
+\includegraphics[width=\linewidth]{thesis_fig_efficiency_memory}
+\caption{Peak memory increase while classifying one image.}
+\end{subfigure}\par\medskip
+\begin{subfigure}{\linewidth}\centering
+\includegraphics[width=\linewidth]{thesis_fig_efficiency_latency}
+\caption{Mean latency for one image.}
+\end{subfigure}
+\caption{Efficiency of the deployable models (fold-0 models, Apple M1 CPU, \texttt{qnnpack},
+median of five isolated runs on an idle machine). Blue: FP32; yellow: QAT; green: per-channel PTQ.
+MobileNetV3-Small has no usable INT8 model. Panels (a) and (b) together show that a smaller file
+does not mean less memory: EfficientNet-B0 QAT has the smallest INT8 file but needs more memory
+than ResNet-18 per-channel PTQ.}
 \label{fig:efficiency}
 \end{figure}
 
@@ -158,20 +251,64 @@ explanation further from FP32 than per-channel PTQ does ($\rho$ \EffQatRhoKer{} 
 \EffPtqcRhoKer{} in-domain, medians over folds), while restoring AUC, ECE and specificity
 (Section~\ref{sec:rq4}).
 
+Figure~\ref{fig:agreement} shows these agreement values fold by fold. Each row is one INT8
+model; each dot is one fold, whose value is the median Spearman $\rho$ over its 300 images; the
+thick bar is the median over folds. A value of 1 means the INT8 model ranks the image regions
+exactly as its FP32 version does, and a value near 0 means the two explanations are unrelated.
+The ResNet-18 rows sit far to the right in both panels, and the EfficientNet-B0 rows far to the
+left, with no overlap between the two models in any fold.
+
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{fig4_explanation_agreement}
-\caption{Agreement between each INT8 model's occlusion map and the same model's FP32 map,
-in-domain (Kermany) and on adult RSNA images. Each dot is one fold; the bar marks the median over folds.}
+\begin{subfigure}{\linewidth}\centering
+\includegraphics[width=\linewidth]{thesis_fig_agreement_kermany}
+\caption{In-domain: Kermany pediatric test images ($n=300$ per fold).}
+\end{subfigure}\par\medskip
+\begin{subfigure}{\linewidth}\centering
+\includegraphics[width=\linewidth]{thesis_fig_agreement_rsna}
+\caption{External: adult RSNA Lung-Opacity images ($n=300$ per fold).}
+\end{subfigure}
+\caption{Agreement between each INT8 model's occlusion map and the same model's FP32 map. Dot:
+one fold (median over images); bar: median over folds. Folds in which a variant's test AUC is
+below 0.90 are excluded.}
 \label{fig:agreement}
+\end{figure}
+
+Figures~\ref{fig:examples}--\ref{fig:examples3} show three RSNA cases, chosen by a rule fixed in
+advance: the three images whose EfficientNet-B0 FP32--INT8 agreement is closest to the median, so
+they are typical rather than selected to make a point. The first panel is the X-ray with the
+radiologists' boxes (red); the other panels overlay each model's occlusion map, where darker blue
+means that hiding that region lowers the pneumonia score more, i.e.\ the model relies on it more.
+Each map is normalised to its own maximum. The figures show the pattern of
+Table~\ref{tab:rq3}. In all three cases the two ResNet-18 maps (FP32 and per-channel PTQ) look
+alike, whereas the three EfficientNet-B0 maps differ from one another. Case~3
+(Figure~\ref{fig:examples3}) shows this most clearly: the EfficientNet-B0 FP32 map concentrates
+inside one of the radiologist boxes, the per-channel PTQ map moves its weight to the other lung,
+and the QAT map is almost empty. In
+the other two cases much of the attribution of every model falls outside the boxes, in line
+with the low box energy of the FP32 models.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{thesis_fig_examples_case1}
+\caption{Example case 1 (RSNA, fold-0 models): X-ray with radiologist boxes (red) and the
+occlusion maps of EfficientNet-B0 (FP32, per-channel PTQ, QAT) and ResNet-18 (FP32, per-channel
+PTQ). Darker blue: stronger reliance of the model on that region.}
+\label{fig:examples}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{fig5_explanation_examples}
-\caption{Occlusion maps for three RSNA Lung-Opacity cases, selected by a rule fixed in advance
-(closest to the median EfficientNet-B0 FP32--INT8 agreement), fold-0 models.}
-\label{fig:examples}
+\includegraphics[width=\linewidth]{thesis_fig_examples_case2}
+\caption{Example case 2 (RSNA, fold-0 models); panels as in Figure~\ref{fig:examples}.}
+\label{fig:examples2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{thesis_fig_examples_case3}
+\caption{Example case 3 (RSNA, fold-0 models); panels as in Figure~\ref{fig:examples}.}
+\label{fig:examples3}
 \end{figure}
 
 \subsection{RQ4: can reliability be restored?}
@@ -213,14 +350,34 @@ ECE change up to \ResPtqddEceHi), and EfficientNet-B0 with QAT narrowly fails on
 \label{sec:mnv3}
 
 An exploratory diagnostic on fold~0 (Appendix~B) separated simulation from deployment and
-localised the failure (Figure~\ref{fig:mnv3}).
+localised the failure (Figures~\ref{fig:mnv3} and~\ref{fig:mnv3depth}).
+
+Figure~\ref{fig:mnv3} compares four models of the same fold on test ROC-AUC. The hatched bar is the
+QAT model \emph{before} conversion, when integer arithmetic is only simulated in floating point;
+the bar next to it is the same model \emph{after} conversion, as it would actually be deployed.
+The gap between these two bars is the central finding of this diagnostic: the simulated model is
+almost as good as FP32, the deployed one is not.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{fig6_mobilenetv3_diagnostic}
-\caption{MobileNetV3-Small, fold 0: (a) the QAT model before conversion (simulated) and after
-conversion to integer arithmetic; (b) per-channel PTQ with only feature blocks $0..k$ quantized.}
+\includegraphics[width=\linewidth]{thesis_fig_mnv3_simulated}
+\caption{MobileNetV3-Small, fold 0, test ROC-AUC: FP32, the QAT model in simulation (hatched,
+fake-quantized) and after conversion to integer arithmetic, and per-channel PTQ. Grey line:
+chance (AUC 0.5).}
 \label{fig:mnv3}
+\end{figure}
+
+Figure~\ref{fig:mnv3depth} quantizes the network step by step. At step $k$, feature blocks 0 to
+$k$ run in INT8 and the rest stay in FP32. If the damage accumulated gradually with depth, the
+curve would decline slowly from the FP32 line; instead it drops at the very first step, so
+quantizing block~0 alone is enough to break the model.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{thesis_fig_mnv3_depth}
+\caption{MobileNetV3-Small, fold 0, per-channel PTQ with only feature blocks $0$ to $k$ quantized
+(the rest in FP32): test ROC-AUC against $k$. Blue line: FP32; grey line: chance.}
+\label{fig:mnv3depth}
 \end{figure}
 
 \begin{itemize}[leftmargin=*]
